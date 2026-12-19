@@ -50,6 +50,17 @@
     header h1 { margin: 10px 0 4px; font-size: 24px; line-height: 1.2; font-weight: 800; }
     header p { margin: 0; font-size: 13px; color: #ccfbf1; line-height: 1.45; }
     main { flex: 1; padding: 16px 14px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .zalo-warn {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #991b1b;
+      line-height: 1.48;
+    }
+    .zalo-warn.show { display: block; }
     .install-box {
       display: none;
       background: #fffbeb;
@@ -225,6 +236,10 @@
     </header>
 
     <main>
+      <div id="zaloWarn" class="zalo-warn">
+        <b>⚠️ Bạn đang mở trong Zalo nên chưa thấy mục Cài đặt ứng dụng!</b><br />
+        Hãy chạm dấu <b>…</b> (góc trên phải) → chọn <b>Mở bằng trình duyệt</b> để cài biểu tượng App và lưu điểm ổn định nhé.
+      </div>
       <div id="installBox" class="install-box">
         <div class="txt"><b>Cài lên điện thoại</b> để mở nhanh toàn màn hình như ứng dụng thật.</div>
         <button type="button" id="btnInstall" class="btn-install">Cài App</button>
@@ -272,6 +287,7 @@
       </div>
 
       <div id="iosTip" class="tip">
+        • <b>Nếu mở từ Zalo:</b> Chạm dấu <b>…</b> (góc trên phải) → chọn <b>Mở bằng trình duyệt</b>.<br />
         <b>Mẹo cài App trên điện thoại:</b><br />
         • <b>Android (Chrome):</b> Chạm dấu <b>⋮</b> → <b>Cài đặt ứng dụng / Thêm vào màn hình chính</b>.<br />
         • <b>iPhone (Safari):</b> Chạm nút <b>Chia sẻ</b> → <b>Thêm vào Màn hình chính</b>.
@@ -304,6 +320,11 @@
       g12: { title: 'Toán 12 Mr.Minh', url: 'https://script.google.com/macros/s/AKfycbxwA-ZhPT-jCYIMlgBnXSU5zVr0XmFKLqDGiVD5E-88rrrtgH1Iqs1NHFrKF-5jRS-J4g/exec' }
     };
 
+    /* Tự nhận diện Zalo để bật hộp cảnh báo đỏ */
+    if (/Zalo/i.test(navigator.userAgent || '')) {
+      const zw = document.getElementById('zaloWarn');
+      if (zw) zw.classList.add('show');
+    }
     let noticeTimer = null;
     function showNotice(msg) {
       const el = document.getElementById('notice');
