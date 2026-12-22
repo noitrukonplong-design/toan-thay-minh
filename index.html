@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Toán Thầy Minh" />
-  <title>Toán Thầy Minh — THPT 10, 11, 12 (KNTT)</title>
+  <meta name="apple-mobile-web-app-title" content="Toán Mr. Minh" />
+  <title>Toán Mr. Minh — THPT 10, 11, 12 (KNTT)</title>
 
   <!-- Khai báo PWA & Biểu tượng ứng dụng -->
   <link rel="manifest" href="./manifest.json" />
@@ -111,21 +111,18 @@
       height: 60px;
       border-radius: 17px;
       overflow: hidden;
-      background: linear-gradient(135deg, #312e81 0%, #1d4ed8 100%);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 24px;
-      font-weight: 900;
-      color: #ffffff;
+      padding: 6px;
     }
 
-    .brand-logo img {
+    .brand-logo svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
     }
 
@@ -291,11 +288,33 @@
 
     /* ================= THẺ KHỐI 12 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
     .g12-card {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #3b82f6 100%);
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 58%, #6366f1 100%);
       border-radius: 22px;
       padding: 15px 15px;
       color: #ffffff;
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.26);
+      box-shadow: 0 12px 24px rgba(67, 56, 202, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* ================= THẺ KHỐI 11 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
+    .g11-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 62%, #2563eb 100%);
+      border-radius: 22px;
+      padding: 15px 15px;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* ================= THẺ KHỐI 10 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
+    .g10-card {
+      background: linear-gradient(135deg, #0891b2 0%, #06b6d4 62%, #22d3ee 100%);
+      border-radius: 22px;
+      padding: 15px 15px;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(6, 182, 212, 0.26);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -495,9 +514,9 @@
       transition: transform 0.1s ease;
     }
     .gv-btn:active { transform: scale(0.97); }
-    .gv-btn.g10b { background: #0f766e; }
-    .gv-btn.g11b { background: #6d28d9; }
-    .gv-btn.g12b { background: #1d4ed8; }
+    .gv-btn.g10b { background: #0891b2; }
+    .gv-btn.g11b { background: #0284c7; }
+    .gv-btn.g12b { background: #4338ca; }
     .gv-btn.save { background: #b45309; width: 100%; }
 
     .gv-field {
@@ -658,12 +677,17 @@
     <!-- Hero Header -->
     <header class="hero">
       <div class="hero-top">
-        <div class="brand-logo" id="brandLogo">
-          <img src="./icon-192.png" alt="Logo Toán Thầy Minh" onerror="this.remove(); document.getElementById('brandLogo').textContent='M';" />
+        <div class="brand-logo" id="brandLogo" title="Toán Mr. Minh">
+          <!-- Logo SVG đồng bộ 100% với logo TOÁN MR. MINH (3 nét Tím Indigo - Xanh dương - Xanh Cyan) -->
+          <svg viewBox="0 0 120 82" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Toán Mr. Minh">
+            <polygon points="8,76 28,28 48,76" fill="#4338ca"/>
+            <polygon points="34,12 58,12 86,76 62,76 46,38 38,38" fill="#0284c7"/>
+            <polygon points="68,12 92,12 114,76 90,76 76,38 70,38" fill="#06b6d4"/>
+          </svg>
         </div>
         <div style="min-width:0;">
           <span class="hero-badge">PTDTNT THPT MĂNG ĐEN • KNTT</span>
-          <h1>Toán Thầy Minh</h1>
+          <h1>Toán Mr. Minh</h1>
           <div style="font-size:11.5px; font-weight:700; color:#bae6fd; letter-spacing:0.3px;">Tự học – Vươn xa</div>
         </div>
       </div>
@@ -714,6 +738,17 @@
           </div>
         </div>
         <div class="g12-actions">
+          <button type="button" class="g12-btn" onclick="openApp('g12t1', false)">
+            Tập 1 • HK 1 →
+            <span>Chương I–III (Bài 1–10)</span>
+          </button>
+          <button type="button" class="g12-btn" onclick="openApp('g12t2', false)">
+            Tập 2 • HK 2 →
+            <span>Chương IV–VI (Bài 11–19)</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Khối 11 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 đồng bộ Khối 12) -->
       <div class="g11-card">
         <div class="g12-head">
@@ -729,6 +764,17 @@
           </div>
         </div>
         <div class="g12-actions">
+          <button type="button" class="g12-btn" onclick="openApp('g11t1', false)">
+            Tập 1 • HK 1 →
+            <span>Chương I–V (Bài 1–17)</span>
+          </button>
+          <button type="button" class="g12-btn" onclick="openApp('g11t2', false)">
+            Tập 2 • HK 2 →
+            <span>Chương VI–IX (Bài 18–33)</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Khối 10 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 đồng bộ Khối 11 & 12) -->
       <div class="g10-card">
         <div class="g12-head">
@@ -845,7 +891,7 @@
 
     <footer>
       Tổ Toán – Tin • Trường PTDTNT THPT Măng Đen<br />
-      © 2026 Toán Thầy Minh — Bản thử nghiệm nội bộ
+      © 2026 Toán Mr. Minh — Bản thử nghiệm nội bộ
     </footer>
   </div>
 
