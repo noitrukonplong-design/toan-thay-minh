@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5b21b6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Toán 11 — Tập 2" />
+  <title>Toán 11 KNTT — Tập 2 (Chương VI–IX &amp; Đề TX 15')</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Thư viện KaTeX hiển thị công thức toán chuẩn SGK -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #ede9fe 0%, #f1f5f9 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(76, 29, 149, 0.14);
+      position: relative;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 540px) {
+      body { padding: 16px 10px; }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.85);
+      }
+      .bottom-nav { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .katex { font-size: 1.04em; }
+    .katex-display { margin: 0.4em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .svg-box {
+      margin-top: 8px;
+      padding: 10px 8px;
+      background: #faf5ff;
+      border: 1px solid #d8b4fe;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .svg-caption { font-size: 10.5px; font-weight: 700; color: #5b21b6; text-align: center; }
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px 8px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: #6d28d9; background: #f5f3ff; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 84px;
+      max-width: 92vw;
+      background: #2e1065;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.28);
+      display: none;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="bg-gradient-to-br from-slate-900 via-purple-900 to-violet-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="goCatalog()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base font-black shrink-0" title="Về mục lục">←</button>
+        <div class="min-w-0 flex-1 text-center">
+          <div id="headerTitle" class="text-[15px] font-black truncate leading-tight">Toán 11 — Tập 2 (KNTT)</div>
+          <div id="headerSub" class="text-[11px] text-purple-100 truncate">Toán Thầy Minh • Tự học – Vươn xa</div>
+        </div>
+        <div class="shrink-0">
+          <button type="button" onclick="cycleFont()" class="w-9 h-9 rounded-xl bg-white/15 text-xs font-black" title="Đổi cỡ chữ">Aa</button>
+        </div>
+      </div>
+      <div id="examTimerBar" class="hidden mt-2.5 flex items-center justify-between bg-rose-600/95 border border-rose-300/40 px-3 py-1.5 rounded-xl text-xs font-extrabold">
+        <span>⏱️ Kiểm tra TX 15 phút</span>
+        <span id="examTimerText" class="text-sm font-black tracking-wider">15:00</span>
+      </div>
+    </header>
+
+    <main id="appMain" class="flex-1 p-3.5"></main>
+
+    <nav class="bottom-nav">
+      <button type="button" id="navCatalog" class="nav-btn active" onclick="switchTab('catalog')"><span class="text-lg leading-none">📚</span><span>Mục lục</span></button>
+      <button type="button" id="navTheory" class="nav-btn" onclick="switchTab('theory')"><span class="text-lg leading-none">💡</span><span>Lý thuyết</span></button>
+      <button type="button" id="navQuiz" class="nav-btn" onclick="switchTab('quiz')"><span class="text-lg leading-none">✍️</span><span>Luyện tập</span></button>
+      <button type="button" id="navResult" class="nav-btn" onclick="switchTab('result')"><span class="text-lg leading-none">🏆</span><span>Kết quả</span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const VOLUME_LABEL = 'Toán 11 KNTT — Tập 2';
+    const STORE_KEY = 'toan11_tap2_mrminh_v1';
+
+    const CHAPTERS = [
+      { id: 'c6', code: 'CHƯƠNG VI', title: 'Hàm số mũ và hàm số lôgarit', sub: 'Lũy thừa, lôgarit, hàm số & PT/BPT + Đề TX6 (15 phút)' },
+      { id: 'c7', code: 'CHƯƠNG VII', title: 'Quan hệ vuông góc trong không gian', sub: 'Đường ⊥ Mặt, góc, khoảng cách & thể tích + Đề TX7 (15 phút)' },
+      { id: 'c8', code: 'CHƯƠNG VIII', title: 'Các quy tắc tính xác suất', sub: 'Biến cố hợp, giao, độc lập & quy tắc cộng/nhân + Đề TX8 (15 phút)' },
+      { id: 'c9', code: 'CHƯƠNG IX', title: 'Đạo hàm', sub: 'Định nghĩa, quy tắc tính, bảng đạo hàm & y″ + Đề TX9 (15 phút)' }
+    ];
+
+    /* ==================== HÌNH VẼ SVG CHUẨN SGK TOÁN 11 TẬP 2 ==================== */
+    const SVG_EXP_LOG = '<div class="svg-box"><svg viewBox="0 0 280 96" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="2" y="2" width="276" height="92" rx="8" fill="#fff"/>'
+      + '<line x1="20" y1="68" x2="260" y2="68" stroke="#64748b" stroke-width="1.1"/>'
+      + '<line x1="110" y1="10" x2="110" y2="88" stroke="#64748b" stroke-width="1.1"/>'
+      + '<path d="M 35 65 Q 95 62 110 48 T 170 14" fill="none" stroke="#6d28d9" stroke-width="2.1"/>'
+      + '<path d="M 114 86 Q 124 44 235 24" fill="none" stroke="#dc2626" stroke-width="2.1"/>'
+      + '<circle cx="110" cy="48" r="2.8" fill="#6d28d9"/><text x="90" y="45" font-size="8" font-weight="800" fill="#6d28d9">(0;1)</text>'
+      + '<circle cx="130" cy="68" r="2.8" fill="#dc2626"/><text x="128" y="80" font-size="8" font-weight="800" fill="#dc2626">(1;0)</text>'
+      + '<text x="176" y="22" font-size="8.5" font-weight="800" fill="#6d28d9">y = aˣ (a&gt;1)</text>'
+      + '<text x="200" y="42" font-size="8.5" font-weight="800" fill="#dc2626">y = logₐx</text>'
+      + '</svg><div class="svg-caption">Đồ thị $y = a^x$ (qua $(0;1)$) và $y = \\log_a x$ (qua $(1;0)$) với $a &gt; 1$</div></div>';
+
+    const SVG_PERP_B23 = '<div class="svg-box"><svg viewBox="0 0 280 112" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<polygon points="44,88 194,88 238,56 88,56" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>'
+      + '<line x1="138" y1="74" x2="138" y2="14" stroke="#dc2626" stroke-width="2.2"/>'
+      + '<line x1="88" y1="74" x2="188" y2="74" stroke="#334155" stroke-width="1.3" stroke-dasharray="3 2"/>'
+      + '<line x1="112" y1="62" x2="164" y2="84" stroke="#334155" stroke-width="1.3" stroke-dasharray="3 2"/>'
+      + '<rect x="138" y="64" width="9" height="10" fill="none" stroke="#dc2626" stroke-width="1.2"/>'
+      + '<text x="145" y="22" font-size="9" font-weight="900" fill="#dc2626">d</text>'
+      + '<text x="188" y="70" font-size="8.5" font-weight="700">a</text>'
+      + '<text x="166" y="85" font-size="8.5" font-weight="700">b</text>'
+      + '<text x="64" y="82" font-size="9" font-weight="800" fill="#5b21b6">(P)</text>'
+      + '</svg><div class="svg-caption">$d \\perp a,\\ d \\perp b$ ($a, b$ cắt nhau trong $(P)$) $\\Rightarrow d \\perp (P)$</div></div>';
+
+    const SVG_TANGENT_B31 = '<div class="svg-box"><svg viewBox="0 0 280 96" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="2" y="2" width="276" height="92" rx="8" fill="#fff"/>'
+      + '<path d="M 38 78 Q 130 8 232 48" fill="none" stroke="#6d28d9" stroke-width="2"/>'
+      + '<line x1="58" y1="62" x2="210" y2="12" stroke="#dc2626" stroke-width="1.8"/>'
+      + '<circle cx="134" cy="37" r="3.2" fill="#dc2626"/>'
+      + '<text x="130" y="54" font-size="8.5" font-weight="800" fill="#dc2626">M₀(x₀; y₀)</text>'
+      + '<text x="176" y="18" font-size="8.5" font-weight="800" fill="#dc2626">Tiếp tuyến: k = f′(x₀)</text>'
+      + '</svg><div class="svg-caption">Hệ số góc tiếp tuyến tại $M_0(x_0; y_0)$ là $k = f\'(x_0)$</div></div>';
+
+    function mcq(id, lvl, prompt, options, correct, hint, sol, ref) { return { id, type: 'mcq', level: lvl, prompt, options, correct, hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function tf(id, lvl, prompt, items, hint, ref) { return { id, type: 'tf', level: lvl, prompt, items, hint: hint || '', ref: ref || '' }; }
+    function sh(id, lvl, prompt, answer, placeholder, hint, sol, ref) { return { id, type: 'short', level: lvl, prompt, answer, placeholder: placeholder || 'Nhập số', hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function mt(id, lvl, prompt, pairs, hint, ref) { return { id, type: 'match', level: lvl, prompt, pairs, hint: hint || '', ref: ref || '' }; }
+
+    const MODULES = [
+      /* ==================== CHƯƠNG VI: MŨ & LÔGARIT ==================== */
+      {
+        id: 'b18', ch: 'c6', kind: 'lesson', num: 'B18–19',
+        title: 'Bài 18–19: Lũy thừa & Lôgarit',
+        desc: 'Tính chất lũy thừa số mũ thực, định nghĩa và quy tắc tính lôgarit.',
+        theory: [
+          { t: 'Quy tắc lũy thừa & Lôgarit chuẩn SGK', b: 'Với $a, b &gt; 0,\\ a \\ne 1,\\ M, N &gt; 0$:<br/>• $a^m\\cdot a^n = a^{m+n}$; &nbsp; $\\dfrac{a^m}{a^n} = a^{m-n}$; &nbsp; $(a^m)^n = a^{mn}$.<br/>• $\\log_a b = c \\Leftrightarrow a^c = b$.<br/>• $\\log_a(MN) = \\log_a M + \\log_a N$; &nbsp; $\\log_a\\dfrac{M}{N} = \\log_a M - \\log_a N$.<br/>• $\\log_a(M^\\alpha) = \\alpha\\log_a M$; &nbsp; $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$.', tip: '$\\ln x = \\log_e x$ (cơ số $e \\approx 2,718$); $\\log x = \\log_{10} x$.' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Tính giá trị của biểu thức $\\log_2 8$.', 3, 'Nhập số', '$2^3 = 8$.', '$3$.'),
+          sh('q2', 'NB', 'Tính giá trị của biểu thức $\\log_3 81$.', 4, 'Nhập số', '$3^4 = 81$.', '$4$.'),
+          mcq('q3', 'NB', 'Với $a, b &gt; 0$, khẳng định nào đúng?', ['$\\log_2(ab) = \\log_2 a + \\log_2 b$', '$\\log_2(a+b) = \\log_2 a + \\log_2 b$', '$\\log_2(ab) = \\log_2 a\\cdot\\log_2 b$', '$\\log_2\\dfrac{a}{b} = \\dfrac{\\log_2 a}{\\log_2 b}$'], 'A', 'Tích thành tổng.', 'Chọn <b>A</b>.'),
+          sh('q4', 'TH', 'Tính giá trị $P = \\log_2 12 - \\log_2 3$.', 2, 'Nhập số', '$\\log_2\\dfrac{12}{3} = \\log_2 4$.', '$2$.'),
+          sh('q5', 'TH', 'Tính $Q = 2^{\\log_2 7}$.', 7, 'Nhập số', 'Dùng $a^{\\log_a b} = b$.', '$7$.'),
+          tf('q6', 'NB', 'Xét tính đúng/sai ($a &gt; 0, a \\ne 1$):', [
+            ['$\\log_a 1 = 0$.', true, 'Đúng vì $a^0 = 1$.'],
+            ['$\\log_a a = 1$.', true, 'Đúng.'],
+            ['$\\log_a(a^3) = 3$.', true, 'Đúng.'],
+            ['$\\log_2(-4) = -2$.', false, 'Sai! Số trong lôgarit phải dương.']
+          ], 'Chú ý điều kiện $b &gt; 0$.')
+        ]
+      },
+      {
+        id: 'b20', ch: 'c6', kind: 'lesson', num: 'B20–21',
+        title: 'Bài 20–21: Hàm số & Phương trình mũ – lôgarit',
+        desc: 'Tính đơn điệu, tập xác định, phương trình và bất phương trình cơ bản.',
+        theory: [
+          { t: 'Hàm số mũ & Hàm số lôgarit', b: '• $y = a^x$: TXĐ $\\mathbb{R}$, TGT $(0; +\\infty)$, luôn đi qua $(0; 1)$.<br/>• $y = \\log_a x$: TXĐ $(0; +\\infty)$, TGT $\\mathbb{R}$, luôn đi qua $(1; 0)$.<br/>• Với <b>$a &gt; 1$</b>: cả hai đều <b>đồng biến</b>.<br/>• Với <b>$0 &lt; a &lt; 1$</b>: cả hai đều <b>nghịch biến</b>.' + SVG_EXP_LOG, tip: 'Giải BPT mũ/lôgarit: cơ số <b>$0 &lt; a &lt; 1$</b> nhớ <b>đổi chiều bất phương trình</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Hàm số nào dưới đây <b>nghịch biến</b> trên $\\mathbb{R}$?', ['$y = \\left(\\dfrac{1}{2}\\right)^x$', '$y = 2^x$', '$y = 3^x$', '$y = e^x$'], 'A', 'Chọn cơ số $0 &lt; a &lt; 1$.', 'Chọn <b>A</b>.'),
+          sh('q2', 'NB', 'Giải phương trình $2^x = 16$. Tìm $x$.', 4, 'Nhập số', '$2^4 = 16$.', '$x = 4$.'),
+          sh('q3', 'NB', 'Giải phương trình $\\log_3 x = 2$. Tìm $x$.', 9, 'Nhập số', '$x = 3^2$.', '$x = 9$.'),
+          sh('q4', 'TH', 'Giải phương trình $3^{x-1} = 27$. Tìm $x$.', 4, 'Nhập số', '$x - 1 = 3$.', '$x = 4$.'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['Tập xác định của $y = \\log_2 x$ là $(0; +\\infty)$.', true, 'Đúng.'],
+            ['Đồ thị $y = 3^x$ luôn đi qua điểm $(0; 1)$.', true, 'Đúng.'],
+            ['Phương trình $2^x = -1$ có nghiệm thực.', false, 'Sai! Vì $2^x &gt; 0$ với mọi $x$.'],
+            ['$\\log_2 x &gt; 3 \\Leftrightarrow x &gt; 8$.', true, 'Cơ số $2 &gt; 1$ giữ nguyên chiều.']
+          ], 'Nhớ điều kiện $x &gt; 0$.')
+        ]
+      },
+      {
+        id: 'tx6', ch: 'c6', kind: 'exam', num: 'Đề TX6', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương VI (15 phút)',
+        desc: '6 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Tính $\\log_2 32$.', 5, 'Nhập số', '', '$2^5 = 32$.', 'b18'),
+          sh('q2', 'NB', 'Giải phương trình $5^x = 25$.', 2, 'Nhập số', '', '$x = 2$.', 'b20'),
+          sh('q3', 'TH', 'Tính $\\log_3 18 - \\log_3 2$.', 2, 'Nhập số', '', '$\\log_3 9 = 2$.', 'b18'),
+          sh('q4', 'TH', 'Giải phương trình $\\log_2(x - 1) = 3$.', 9, 'Nhập số', '', '$x - 1 = 8 \\Rightarrow x = 9$.', 'b20'),
+          mcq('q5', 'NB', 'Hàm số $y = \\log_{0,5} x$ có tính chất:', ['Nghịch biến trên $(0; +\\infty)$', 'Đồng biến trên $(0; +\\infty)$', 'TXĐ là $\\mathbb{R}$', 'Đi qua $(0; 1)$'], 'A', '', 'Vì $0 &lt; 0,5 &lt; 1$.', 'b20'),
+          tf('q6', 'VD', 'Xét tính đúng/sai:', [
+            ['$3^0 = 1$.', true, 'Đúng.'],
+            ['$\\log_5 1 = 0$.', true, 'Đúng.'],
+            ['$2^{x+1} = 8 \\Leftrightarrow x = 2$.', true, 'Đúng.'],
+            ['$\\log_2 x^2 = 2\\log_2 x$ với mọi $x \\ne 0$.', false, 'Sai! Phải có trị tuyệt đối $2\\log_2|x|$.']
+          ], '', 'b18')
+        ]
+      },
+
+      /* ==================== CHƯƠNG VII: QUAN HỆ VUÔNG GÓC ==================== */
+      {
+        id: 'b22', ch: 'c7', kind: 'lesson', num: 'B22–27',
+        title: 'Bài 22–27: Quan hệ vuông góc & Thể tích',
+        desc: 'Đường ⊥ mặt, hai mặt phẳng vuông góc, góc, khoảng cách và thể tích khối chóp/lăng trụ.',
+        theory: [
+          { t: 'Điều kiện Đường ⊥ Mặt & Hai mặt phẳng ⊥ nhau', b: '• Nếu $d$ vuông góc với <b>2 đường thẳng cắt nhau</b> nằm trong $(P)$ thì <b>$d \\perp (P)$</b>.<br/>• Hai mặt phẳng vuông góc khi mặt này chứa đường thẳng vuông góc với mặt kia.' + SVG_PERP_B23, tip: 'Luôn kiểm tra <b>2 đường cắt nhau</b> khi chứng minh $d \\perp (P)$!' },
+          { t: 'Công thức thể tích khối chóp & lăng trụ', b: '• <b>Khối chóp:</b> $V = \\dfrac{1}{3} S_{\\text{đáy}} \\cdot h$.<br/>• <b>Khối lăng trụ:</b> $V = S_{\\text{đáy}} \\cdot h$.<br/>• <b>Khối hộp chữ nhật:</b> $V = a\\cdot b\\cdot c$.', tip: 'Rất nhiều bạn quên hệ số <b>$\\dfrac{1}{3}$</b> khi tính thể tích khối chóp!' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Khối chóp có diện tích đáy $S = 12$ và chiều cao $h = 5$. Tính thể tích $V$.', 20, 'Nhập số', '$V = \\dfrac{1}{3}\\cdot 12\\cdot 5$.', '$20$.'),
+          sh('q2', 'NB', 'Khối lăng trụ có diện tích đáy $S = 9$ và chiều cao $h = 4$. Tính thể tích $V$.', 36, 'Nhập số', '$V = S\\cdot h$.', '$36$.'),
+          mcq('q3', 'NB', 'Hình lập phương cạnh $a$ có thể tích bằng:', ['$a^3$', '$\\dfrac{1}{3}a^3$', '$6a^2$', '$4a^2$'], 'A', '', 'Chọn <b>A</b>.'),
+          tf('q4', 'NB', 'Xét tính đúng/sai:', [
+            ['$V_{\\text{chóp}} = \\dfrac{1}{3}Sh$.', true, 'Đúng.'],
+            ['$V_{\\text{lăng trụ}} = Sh$.', true, 'Đúng.'],
+            ['Đường vuông góc với 2 đường song song trong $(P)$ thì vuông góc $(P)$.', false, 'Sai! Phải là 2 đường <b>cắt nhau</b>.'],
+            ['Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ luôn thuộc $[0^\\circ; 90^\\circ]$.', true, 'Đúng.']
+          ], 'Ôn kỹ điều kiện đường vuông góc mặt.')
+        ]
+      },
+      {
+        id: 'tx7', ch: 'c7', kind: 'exam', num: 'Đề TX7', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương VII (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Thể tích khối chóp có $S = 15,\\ h = 6$ là:', 30, 'Nhập số', '', '$\\dfrac{1}{3}\\cdot 15\\cdot 6 = 30$.', 'b22'),
+          sh('q2', 'NB', 'Thể tích khối hộp chữ nhật kích thước $2; 3; 5$ là:', 30, 'Nhập số', '', '$2\\cdot 3\\cdot 5 = 30$.', 'b22'),
+          sh('q3', 'TH', 'Khối lập phương cạnh $a = 3$ có thể tích là:', 27, 'Nhập số', '', '$3^3 = 27$.', 'b22'),
+          mcq('q4', 'NB', 'Góc giữa hai đường thẳng vuông góc bằng:', ['$90^\\circ$', '$0^\\circ$', '$180^\\circ$', '$45^\\circ$'], 'A', '', 'Chọn <b>A</b>.', 'b22'),
+          tf('q5', 'VD', 'Xét tính đúng/sai:', [
+            ['$d \\perp (P)$ thì $d$ vuông góc mọi đường nằm trong $(P)$.', true, 'Đúng.'],
+            ['$V_{\\text{chóp}} = Sh$.', false, 'Sai! Thiếu $\\dfrac{1}{3}$.'],
+            ['Hai đường thẳng cùng vuông góc $(P)$ thì song song nhau (nếu phân biệt).', true, 'Đúng.'],
+            ['$V_{\\text{lập phương}} = a^3$.', true, 'Đúng.']
+          ], '', 'b22')
+        ]
+      },
+
+      /* ==================== CHƯƠNG VIII: XÁC SUẤT ==================== */
+      {
+        id: 'b28', ch: 'c8', kind: 'lesson', num: 'B28–30',
+        title: 'Bài 28–30: Quy tắc cộng & nhân xác suất',
+        desc: 'Biến cố hợp, biến cố giao, xung khắc và biến cố độc lập.',
+        theory: [
+          { t: 'Quy tắc cộng & quy tắc nhân', b: '• <b>Quy tắc cộng (chung):</b> $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.<br/>• Nếu $A, B$ <b>xung khắc</b>: $P(A \\cup B) = P(A) + P(B)$.<br/>• Nếu $A, B$ <b>độc lập</b>: <b>$P(A \\cap B) = P(A)\\cdot P(B)$</b>.', tip: 'Chữ <i>“hoặc”</i> thường gợi ý biến cố hợp ($\\cup$); chữ <i>“và / đồng thời”</i> thường gợi ý biến cố giao ($\\cap$)!' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Hai biến cố độc lập có $P(A) = 0,4$ và $P(B) = 0,5$. Tính $P(A \\cap B)$.', 0.2, 'Ví dụ: 0,2', '$0,4 \\times 0,5$.', '$0,2$.'),
+          sh('q2', 'NB', 'Hai biến cố xung khắc có $P(A) = 0,3$ và $P(B) = 0,4$. Tính $P(A \\cup B)$.', 0.7, 'Ví dụ: 0,7', '$0,3 + 0,4$.', '$0,7$.'),
+          sh('q3', 'TH', 'Cho $P(A) = 0,5;\\ P(B) = 0,4;\\ P(A \\cap B) = 0,1$. Tính $P(A \\cup B)$.', 0.8, 'Ví dụ: 0,8', '$0,5 + 0,4 - 0,1$.', '$0,8$.')
+        ]
+      },
+      {
+        id: 'tx8', ch: 'c8', kind: 'exam', num: 'Đề TX8', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương VIII (15 phút)',
+        desc: '4 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Cho $A, B$ độc lập có $P(A) = 0,6;\\ P(B) = 0,5$. Tính $P(A \\cap B)$.', 0.3, 'Ví dụ: 0,3', '', '$0,3$.', 'b28'),
+          sh('q2', 'NB', 'Cho $A, B$ xung khắc có $P(A) = 0,25;\\ P(B) = 0,35$. Tính $P(A \\cup B)$.', 0.6, 'Ví dụ: 0,6', '', '$0,6$.', 'b28'),
+          sh('q3', 'TH', 'Cho $P(A) = 0,4;\\ P(B) = 0,5;\\ P(A \\cap B) = 0,2$. Tính $P(A \\cup B)$.', 0.7, 'Ví dụ: 0,7', '', '$0,7$.', 'b28'),
+          tf('q4', 'VD', 'Xét tính đúng/sai:', [
+            ['$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.', true, 'Đúng.'],
+            ['$A, B$ độc lập $\\Rightarrow P(AB) = P(A)\\cdot P(B)$.', true, 'Đúng.'],
+            ['Xác suất có thể bằng $1,2$.', false, 'Sai! Luôn thuộc $[0; 1]$.'],
+            ['$A, B$ xung khắc $\\Rightarrow P(AB) = 0$.', true, 'Đúng.']
+          ], '', 'b28')
+        ]
+      },
+
+      /* ==================== CHƯƠNG IX: ĐẠO HÀM ==================== */
+      {
+        id: 'b31', ch: 'c9', kind: 'lesson', num: 'B31–33',
+        title: 'Bài 31–33: Đạo hàm, tiếp tuyến & đạo hàm cấp hai',
+        desc: 'Bảng đạo hàm cơ bản, quy tắc tính, phương trình tiếp tuyến và ý nghĩa y″.',
+        theory: [
+          { t: 'Bảng đạo hàm cơ bản & quy tắc', b: '• $(c)\' = 0$; &nbsp; $(x^n)\' = nx^{n-1}$; &nbsp; $(\\sqrt{x})\' = \\dfrac{1}{2\\sqrt{x}}$.<br/>• $(\\sin x)\' = \\cos x$; &nbsp; $(\\cos x)\' = -\\sin x$; &nbsp; $(e^x)\' = e^x$; &nbsp; $(\\ln x)\' = \\dfrac{1}{x}$.<br/>• <b>Tiếp tuyến tại $M_0(x_0; y_0)$:</b> $$y = f\'(x_0)(x - x_0) + y_0$$' + SVG_TANGENT_B31, tip: 'Đạo hàm cấp hai $y\'\' = (y\')\'$; trong chuyển động, gia tốc $a(t) = s\'\'(t)$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Đạo hàm của hàm số $y = x^3$ là:', ['$3x^2$', '$x^2$', '$3x$', '$x^3$'], 'A', '', 'Chọn <b>A</b>.'),
+          sh('q2', 'NB', 'Tính hệ số góc tiếp tuyến của $y = x^2$ tại điểm $x_0 = 3$.', 6, 'Nhập số', '$y\' = 2x$.', '$y\'(3) = 6$.'),
+          sh('q3', 'TH', 'Cho $y = x^3 - 2x^2 + 1$. Tính $y\'\'(1)$.', 2, 'Nhập số', '$y\' = 3x^2 - 4x \\Rightarrow y\'\' = 6x - 4$.', '$y\'\'(1) = 2$.'),
+          mcq('q4', 'NB', 'Đạo hàm của hàm số $y = \\cos x$ là:', ['$-\\sin x$', '$\\sin x$', '$-\\cos x$', '$\\cos x$'], 'A', '', 'Chọn <b>A</b>.'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['$(e^x)\' = e^x$.', true, 'Đúng.'],
+            ['$(\\ln x)\' = \\dfrac{1}{x}$.', true, 'Đúng.'],
+            ['$(\\sin x)\' = -\\cos x$.', false, 'Sai! Phải là $\\cos x$.'],
+            ['$(5)\' = 0$.', true, 'Đúng.']
+          ], 'Ôn kỹ dấu đạo hàm lượng giác.')
+        ]
+      },
+      {
+        id: 'tx9', ch: 'c9', kind: 'exam', num: 'Đề TX9', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương IX (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Cho $f(x) = 2x^2 + 3x$. Tính $f\'(1)$.', 7, 'Nhập số', '', '$4x + 3 \\Rightarrow 7$.', 'b31'),
+          sh('q2', 'NB', 'Hệ số góc tiếp tuyến của $y = x^3$ tại $x_0 = 2$ là:', 12, 'Nhập số', '', '$3\\cdot 2^2 = 12$.', 'b31'),
+          sh('q3', 'TH', 'Cho $y = x^4$. Tính $y\'\'(1)$.', 12, 'Nhập số', '', '$y\'\' = 12x^2 \\Rightarrow 12$.', 'b31'),
+          mcq('q4', 'NB', 'Đạo hàm của $y = \\sqrt{x}$ ($x &gt; 0$) là:', ['$\\dfrac{1}{2\\sqrt{x}}$', '$\\dfrac{1}{\\sqrt{x}}$', '$2\\sqrt{x}$', '$\\dfrac{1}{2}x$'], 'A', '', 'Chọn <b>A</b>.', 'b31'),
+          tf('q5', 'VD', 'Xét tính đúng/sai:', [
+            ['$(\\sin x)\' = \\cos x$.', true, 'Đúng.'],
+            ['$(x^2)\' = 2x$.', true, 'Đúng.'],
+            ['$y\'\'$ là đạo hàm của $y\'$.', true, 'Đúng.'],
+            ['$(e^x)\' = x e^{x-1}$.', false, 'Sai! $(e^x)\' = e^x$.']
+          ], '', 'b31')
+        ]
+      }
+    ];
+
+    /* ==================== TRẠNG THÁI, CHẤM BÀI & RENDER ==================== */
+    let state = loadState(), timerHandle = null, remainingSec = 0;
+    function getDefaultState() { return { activeTab: 'catalog', activeId: 'b18', expanded: { c6: true, c7: true, c8: false, c9: false }, fontSize: 'md', studentName: '', studentClass: '11A1', progress: {}, examHistory: [] }; }
+    function loadState() { try { const r = localStorage.getItem(STORE_KEY); return r ? Object.assign(getDefaultState(), JSON.parse(r)) : getDefaultState(); } catch (e) { return getDefaultState(); } }
+    function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function ensureProg(id) { if (!state.progress[id]) state.progress[id] = { ans: {}, submitted: false, score: 0, right: 0, wrongRefs: [], shuffleMap: {} }; return state.progress[id]; }
+    function getModule(id) { return MODULES.find(m => m.id === id) || MODULES[0]; }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2800); }
+    function cycleFont() { const o = ['sm','md','lg']; state.fontSize = o[(o.indexOf(state.fontSize)+1)%3]; saveState(); showToast('Cỡ chữ: ' + state.fontSize.toUpperCase()); render(); }
+    function fontCls() { return state.fontSize === 'sm' ? 'text-xs' : (state.fontSize === 'lg' ? 'text-[15.5px]' : 'text-[13.5px]'); }
+    function stopExamTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } const b = document.getElementById('examTimerBar'); if (b) b.classList.add('hidden'); }
+    function startExamTimer(min, id) {
+      stopExamTimer(); remainingSec = (min || 15) * 60;
+      const b = document.getElementById('examTimerBar'), t = document.getElementById('examTimerText');
+      if (b) b.classList.remove('hidden');
+      const u = () => { if (t) t.textContent = String(Math.floor(remainingSec/60)).padStart(2,'0') + ':' + String(remainingSec%60).padStart(2,'0'); };
+      u();
+      timerHandle = setInterval(() => { remainingSec--; if (remainingSec <= 0) { stopExamTimer(); showToast('Hết giờ! Hệ thống tự nộp bài.'); submitExam(id); } else u(); }, 1000);
+    }
+    function openModule(id, tab) {
+      const m = getModule(id); state.activeId = id;
+      if (m.kind === 'exam') {
+        const p = ensureProg(id); state.activeTab = 'quiz';
+        if (!p.submitted) {
+          p.ans = {}; p.shuffleMap = {};
+          m.questions.forEach(q => { if (q.type === 'mcq') { const a = q.options.map((_, i) => i); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } p.shuffleMap[q.id] = a; } });
+          startExamTimer(m.durationMin || 15, id);
+        } else stopExamTimer();
+      } else { stopExamTimer(); state.activeTab = tab || 'theory'; }
+      saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goCatalog() { stopExamTimer(); state.activeTab = 'catalog'; saveState(); render(); }
+    function switchTab(t) { if (t !== 'quiz') stopExamTimer(); state.activeTab = t; saveState(); render(); }
+    function toggleCh(cid) { state.expanded[cid] = !state.expanded[cid]; saveState(); render(); }
+    function checkSingle(mid, qid) {
+      const m = getModule(mid), q = m.questions.find(x => x.id === qid); if (!q) return;
+      const p = ensureProg(mid), a = p.ans[qid] || {}; let ratio = 0;
+      if (q.type === 'mcq') { if (!a.val) { showToast('Hãy chọn 1 đáp án nhé!'); return; } ratio = a.val === q.correct ? 1 : 0; }
+      else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'); if (!raw) { showToast('Hãy nhập đáp số!'); return; } const num = Number(raw); ratio = (!isNaN(num) && Math.abs(num - Number(q.answer)) < 0.02) ? 1 : 0; }
+      else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); ratio = ok / q.items.length; }
+      else if (q.type === 'match') { let ok = 0, mm = a.match || {}; q.pairs.forEach((pr,i) => { if (mm[i] === pr[1]) ok++; }); ratio = ok / q.pairs.length; }
+      a.checked = true; a.ratio = ratio; p.ans[qid] = a; saveState();
+      showToast(ratio === 1 ? 'Chính xác tuyệt đối!' : (ratio > 0 ? 'Đúng ' + Math.round(ratio*100) + '%' : 'Chưa đúng — xem gợi ý nhé!'));
+      render();
+    }
+    function submitExam(eid) {
+      stopExamTimer(); const m = getModule(eid), p = ensureProg(eid); let pts = 0; const wr = new Set();
+      m.questions.forEach(q => {
+        const a = p.ans[q.id] || {}; let r = 0;
+        if (q.type === 'mcq') r = a.val === q.correct ? 1 : 0;
+        else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'), n = Number(raw); r = (raw !== '' && !isNaN(n) && Math.abs(n - Number(q.answer)) < 0.02) ? 1 : 0; }
+        else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); r = ok / q.items.length; }
+        a.checked = true; a.ratio = r; p.ans[q.id] = a; pts += r; if (r < 1 && q.ref) wr.add(q.ref);
+      });
+      const sc = Math.round(((pts / m.questions.length) * 10) * 4) / 4;
+      p.submitted = true; p.score = sc; p.right = Math.round(pts*10)/10; p.wrongRefs = Array.from(wr);
+      state.examHistory.unshift({ id: m.id, num: m.num, score: sc, date: new Date().toLocaleDateString('vi-VN') });
+      saveState(); showToast('Đã chấm điểm: ' + sc + ' / 10'); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function retakeExam(eid) { const p = ensureProg(eid); p.submitted = false; p.ans = {}; saveState(); openModule(eid, 'quiz'); }
+    function setMcq(mid, qid, l) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: l }); saveState(); render(); }
+    function setShort(mid, qid, v) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: v }); saveState(); }
+    function setTf(mid, qid, i, b) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.tf = Object.assign({}, a.tf||{}, { [i]: b }); p.ans[qid] = a; saveState(); render(); }
+    function setMatch(mid, qid, i, v) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.match = Object.assign({}, a.match||{}, { [i]: v }); p.ans[qid] = a; saveState(); }
+    function renderCatalog() {
+      let tq = 0, te = 0; MODULES.forEach(m => { tq += m.questions.length; if (m.kind === 'exam') te++; });
+      const chHtml = CHAPTERS.map(ch => {
+        const list = MODULES.filter(m => m.ch === ch.id), open = !!state.expanded[ch.id];
+        const items = list.map(m => {
+          const ex = m.kind === 'exam', p = ensureProg(m.id);
+          return '<button type="button" onclick="openModule(\''+m.id+'\')" class="w-full text-left p-3 rounded-2xl border '+(ex?'bg-rose-50 border-rose-200':'bg-white border-slate-200')+' flex items-center gap-3">'
+            + '<div class="w-11 h-11 rounded-xl flex items-center justify-center text-[10px] font-black shrink-0 '+(ex?'bg-rose-600 text-white':'bg-purple-100 text-purple-800')+'">'+m.num.replace('Đề ','')+'</div>'
+            + '<div class="min-w-0 flex-1"><div class="text-[13px] font-extrabold '+(ex?'text-rose-900':'text-slate-900')+'">'+m.title+'</div><div class="text-[11px] text-slate-500 truncate">'+m.questions.length+' câu • '+m.desc+'</div></div>'
+            + (ex && p.submitted ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">'+p.score+' đ</span>' : '<span class="text-slate-400 text-xs font-bold">→</span>')
+            + '</button>';
+        }).join('');
+        return '<div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"><button type="button" onclick="toggleCh(\''+ch.id+'\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between bg-purple-50/60"><div><div class="text-[10.5px] font-black text-purple-700">'+ch.code+'</div><div class="text-[13.5px] font-extrabold text-slate-900">'+ch.title+'</div><div class="text-[11px] text-slate-500">'+ch.sub+'</div></div><span class="text-xs font-black text-slate-500">'+(open?'▲':'▼')+'</span></button>'+(open?'<div class="p-3 space-y-2 border-t border-slate-100">'+items+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in"><div class="grid grid-cols-3 gap-2"><div class="bg-white border border-purple-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-purple-800">5</b><span class="text-[10px] font-bold text-slate-500">Chuyên đề</span></div><div class="bg-white border border-rose-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-rose-600">'+te+'</b><span class="text-[10px] font-bold text-slate-500">Đề TX 15\'</span></div><div class="bg-white border border-emerald-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-emerald-700">'+tq+'</b><span class="text-[10px] font-bold text-slate-500">Câu hỏi</span></div></div>'+chHtml+'</div>';
+    }
+    function renderTheory(m) {
+      if (m.kind === 'exam') return '<div class="bg-white rounded-3xl p-5 text-center border border-slate-200 space-y-3 fade-in"><div class="text-3xl">⏱️</div><div class="font-black">'+m.title+'</div><button type="button" onclick="openModule(\''+m.id+'\',\'quiz\')" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-sm font-extrabold">Bắt đầu làm đề ngay</button></div>';
+      return '<div class="space-y-3 fade-in">'+(m.theory||[]).map((t,i)=>'<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2"><div class="inline-block px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10.5px] font-extrabold">Thẻ '+(i+1)+' • '+t.t+'</div><div class="'+fontCls()+' leading-relaxed text-slate-800">'+t.b+'</div>'+(t.tip?'<div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-[11.5px] text-amber-900"><b>💡 Mẹo nhớ:</b> '+t.tip+'</div>':'')+'</div>').join('')+'<button type="button" onclick="switchTab(\'quiz\')" class="w-full py-3.5 rounded-2xl bg-purple-700 text-white text-sm font-extrabold shadow-md">Sang phần Luyện tập ('+m.questions.length+' câu) →</button></div>';
+    }
+    function renderQuiz(m) {
+      const p = ensureProg(m.id), ex = m.kind === 'exam', lock = ex && !p.submitted;
+      const head = (ex && p.submitted)
+        ? '<div class="bg-gradient-to-br from-emerald-700 to-teal-600 text-white rounded-3xl p-4 text-center space-y-2"><div class="text-xs font-bold">KẾT QUẢ KIỂM TRA TX</div><div class="text-4xl font-black">'+p.score+'<span class="text-lg"> / 10</span></div><div class="text-xs">Đạt '+p.right+'/'+m.questions.length+' câu</div>'+(p.wrongRefs.length?'<div class="flex flex-wrap justify-center gap-1.5">'+p.wrongRefs.map(r=>'<button type="button" onclick="openModule(\''+r+'\',\'theory\')" class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">Ôn lại '+r.toUpperCase()+' →</button>').join('')+'</div>':'')+'<button type="button" onclick="retakeExam(\''+m.id+'\')" class="mt-1 px-4 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold">↺ Làm lại đề</button></div>'
+        : (ex ? '<div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs text-rose-900"><b>Chế độ kiểm tra:</b> Đã tạm khóa Gợi ý &amp; xáo đáp án A/B/C/D.</div>' : '');
+      const qs = m.questions.map((q,idx) => {
+        const a = p.ans[q.id]||{}, sc = !!a.checked; let body = '';
+        if (q.type === 'mcq') {
+          const L = ['A','B','C','D'], ord = (p.shuffleMap && p.shuffleMap[q.id]) ? p.shuffleMap[q.id] : q.options.map((_,i)=>i);
+          body = '<div class="space-y-2 mt-2">'+ord.map((oi,di)=>{ const ol=L[oi], sel=a.val===ol; let c='bg-slate-50 border-slate-200 text-slate-800'; if(sc && ol===q.correct) c='bg-emerald-50 border-emerald-500 text-emerald-900 font-bold'; else if(sc && sel) c='bg-rose-50 border-rose-400 text-rose-900'; else if(sel) c='bg-purple-50 border-purple-500 text-purple-900 font-bold'; return '<button type="button" '+(p.submitted?'disabled':'')+' onclick="setMcq(\''+m.id+'\',\''+q.id+'\',\''+ol+'\')" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs flex gap-2 items-center '+c+'"><span class="w-6 h-6 rounded-lg bg-white border flex items-center justify-center font-black shrink-0">'+L[di]+'</span><span>'+q.options[oi]+'</span></button>'; }).join('')+'</div>';
+        } else if (q.type === 'short') {
+          body = '<div class="mt-2"><input type="text" '+(p.submitted?'disabled':'')+' value="'+(a.val||'')+'" oninput="setShort(\''+m.id+'\',\''+q.id+'\',this.value)" placeholder="'+q.placeholder+'" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50"/></div>';
+        } else if (q.type === 'tf') {
+          const tm = a.tf||{};
+          body = '<div class="space-y-2 mt-2">'+q.items.map((it,i)=>{ const v=tm[i]; return '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs"><div><b>'+String.fromCharCode(97+i)+')</b> '+it[0]+'</div><div class="flex gap-2"><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',true)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===true?'bg-purple-600 text-white border-purple-600':'bg-white text-slate-700')+'">Đúng</button><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',false)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===false?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-700')+'">Sai</button></div>'+(sc?'<div class="text-[11px] font-semibold '+(v===it[1]?'text-emerald-700':'text-rose-700')+'">'+(v===it[1]?'✓ ':'✗ ')+it[2]+'</div>':'')+'</div>'; }).join('')+'</div>';
+        }
+        const bl = q.level==='NB'?'bg-emerald-100 text-emerald-800':(q.level==='TH'?'bg-purple-100 text-purple-800':'bg-amber-100 text-amber-800');
+        return '<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm"><div class="flex justify-between mb-1.5"><span class="text-[11px] font-black text-slate-500">CÂU '+(idx+1)+'</span><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold '+bl+'">'+q.level+'</span></div><div class="'+fontCls()+' font-semibold text-slate-900 leading-relaxed">'+q.prompt+'</div>'+body+(!ex?'<div class="mt-3 flex gap-2"><button type="button" onclick="checkSingle(\''+m.id+'\',\''+q.id+'\')" class="flex-1 py-2 rounded-xl bg-purple-700 text-white text-xs font-extrabold">Kiểm tra</button>'+(q.hint?'<button type="button" onclick="showToast(\'Gợi ý: '+q.hint.replace(/'/g,'')+'\')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">💡 Gợi ý</button>':'')+'</div>':'')+(sc&&q.sol?'<div class="mt-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900"><b>Giải nhanh:</b> '+q.sol+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in">'+head+qs+(lock?'<button type="button" onclick="submitExam(\''+m.id+'\')" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-sm font-extrabold shadow-md">📤 Nộp bài &amp; Chấm điểm (thang 10)</button>':'')+'</div>';
+    }
+    function renderResult() {
+      const h = state.examHistory.length===0 ? '<div class="text-xs text-slate-500 text-center py-4">Chưa có lịch sử làm Đề TX.</div>' : state.examHistory.map(x=>'<div class="flex justify-between p-2.5 rounded-xl bg-slate-50 border text-xs"><div><b>'+x.num+'</b> • <span class="text-slate-500">'+x.date+'</span></div><span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 font-black">'+x.score+' / 10</span></div>').join('');
+      return '<div class="space-y-3 fade-in"><div class="bg-white rounded-3xl p-4 border space-y-2.5"><div class="text-xs font-black text-slate-700">THÔNG TIN HỌC SINH</div><input type="text" value="'+(state.studentName||'')+'" oninput="state.studentName=this.value;saveState();" placeholder="Nhập họ và tên..." class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/><input type="text" value="'+(state.studentClass||'')+'" oninput="state.studentClass=this.value;saveState();" placeholder="Lớp (vd: 11A1)" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/></div><div class="bg-white rounded-3xl p-4 border space-y-2"><div class="text-xs font-black text-slate-700">LỊCH SỬ KIỂM TRA TX 15 PHÚT</div>'+h+'</div><button type="button" onclick="localStorage.removeItem(STORE_KEY);state=getDefaultState();render();showToast(\'Đã đặt lại tiến độ!\');" class="w-full py-2.5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold">↺ Đặt lại tiến độ trên máy</button></div>';
+    }
+    function renderMathIn(el) { if (!el || typeof renderMathInElement !== 'function') return; try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }); } catch (e) {} }
+    function render() {
+      const m = getModule(state.activeId), main = document.getElementById('appMain');
+      document.getElementById('headerTitle').textContent = state.activeTab==='catalog' ? 'Toán 11 — Tập 2 (KNTT)' : m.num+': '+m.title.replace(/^Bài [\d–-]+:\s*/,'');
+      document.getElementById('headerSub').textContent = state.activeTab==='catalog' ? 'Toán Thầy Minh • Tự học – Vươn xa' : (m.kind==='exam'?'Phòng kiểm tra TX • Thang 10':'Lý thuyết chuẩn SGK & bài tập thực chiến');
+      ['navCatalog','navTheory','navQuiz','navResult'].forEach(id=>document.getElementById(id).classList.remove('active'));
+      if (state.activeTab==='catalog') { document.getElementById('navCatalog').classList.add('active'); main.innerHTML = renderCatalog(); }
+      else if (state.activeTab==='theory') { document.getElementById('navTheory').classList.add('active'); main.innerHTML = renderTheory(m); }
+      else if (state.activeTab==='quiz') { document.getElementById('navQuiz').classList.add('active'); main.innerHTML = renderQuiz(m); }
+      else { document.getElementById('navResult').classList.add('active'); main.innerHTML = renderResult(); }
+      renderMathIn(main);
+    }
+    window.addEventListener('DOMContentLoaded', render);
+    window.addEventListener('load', () => renderMathIn(document.getElementById('appMain')));
+  </script>
+</body>
+</html>

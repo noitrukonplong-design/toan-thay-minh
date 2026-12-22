@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Toán Thầy Minh" />
+  <title>Toán Thầy Minh — THPT 10, 11, 12 (KNTT)</title>
+
+  <!-- Khai báo PWA & Biểu tượng ứng dụng -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+
+  <!-- Font Inter sắc nét cho tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #e2e8f0;
+      --bg-bot: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #dbeafe 0%, #f1f5f9 100%);
+      color: var(--ink);
+    }
+
+    .app {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 540px) {
+      body { padding: 18px 12px; }
+      .app {
+        min-height: calc(100vh - 36px);
+        border-radius: 30px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+    }
+
+    /* ================= HERO HEADER HIỆN ĐẠI ================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 42%, #0f766e 100%);
+      color: #ffffff;
+      padding: 22px 18px 26px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.22) 0%, transparent 70%);
+      bottom: -70px;
+      left: -40px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #312e81 0%, #1d4ed8 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      color: #e0f2fe;
+    }
+
+    .hero h1 {
+      margin: 5px 0 2px;
+      font-size: 23px;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-sub {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.48;
+    }
+
+    .status-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #d1fae5;
+    }
+
+    .status-pill.soft {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #f1f5f9;
+    }
+
+    /* ================= THỐNG KÊ 3 CỘT NỔI ================= */
+    .stats-wrap {
+      margin: -14px 14px 0;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 11px 6px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .stat-card b {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      color: #1e3a8a;
+      line-height: 1.15;
+    }
+
+    .stat-card span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* ================= NỘI DUNG CHÍNH ================= */
+    main {
+      flex: 1;
+      padding: 14px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zalo-warn {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #991b1b;
+      line-height: 1.48;
+    }
+    .zalo-warn.show { display: block; }
+
+    .install-box {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: 18px;
+      padding: 12px 14px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .install-box.show { display: flex; }
+    .install-box .txt { font-size: 12px; color: #78350f; line-height: 1.4; }
+    .btn-install {
+      border: none;
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 0;
+    }
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: #475569;
+    }
+    .section-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    /* ================= THẺ KHỐI 12 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
+    .g12-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #3b82f6 100%);
+      border-radius: 22px;
+      padding: 15px 15px;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* ================= THẺ KHỐI 11 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
+    .g11-card {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 65%, #a855f7 100%);
+      border-radius: 22px;
+      padding: 15px 15px;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .g12-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .g12-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .g12-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 14px;
+      padding: 11px 10px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .g12-btn:active { transform: scale(0.97); }
+    .g12-btn span {
+      display: block;
+      font-size: 10.2px;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    /* ================= THẺ CHỌN KHỐI 10–11 ================= */
+    .grade-card {
+      width: 100%;
+      border: none;
+      border-radius: 22px;
+      padding: 15px 15px;
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .grade-card:active { transform: scale(0.98); }
+
+    .g11 {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 65%, #a855f7 100%);
+      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.24);
+    }
+    .g10 {
+      background: linear-gradient(135deg, #115e59 0%, #0d9488 65%, #14b8a6 100%);
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.24);
+    }
+
+    .grade-num {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .grade-info { flex: 1; min-width: 0; }
+    .grade-info h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+    }
+    .grade-info p {
+      margin: 3px 0 0;
+      font-size: 11.8px;
+      opacity: 0.92;
+      line-height: 1.38;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+      font-size: 10px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .chip.gold {
+      background: rgba(251, 191, 36, 0.95);
+      color: #451a03;
+    }
+
+    .grade-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* ================= KHU VỰC GIÁO VIÊN ================= */
+    .gv-wrap {
+      margin-top: 2px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .gv-toggle {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      padding: 13px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .gv-body {
+      display: none;
+      padding: 0 13px 13px;
+      flex-direction: column;
+      gap: 9px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 11px;
+    }
+    .gv-body.open { display: flex; }
+
+    .gv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .gv-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 6px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .gv-btn:active { transform: scale(0.97); }
+    .gv-btn.g10b { background: #0f766e; }
+    .gv-btn.g11b { background: #6d28d9; }
+    .gv-btn.g12b { background: #1d4ed8; }
+    .gv-btn.save { background: #b45309; width: 100%; }
+
+    .gv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .gv-field input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .gv-field input:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    /* ================= MẸO CÀI APP ================= */
+    .tip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 12px 13px;
+      font-size: 11.8px;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    /* ================= LƯỚI TÍNH NĂNG NỔI BẬT ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 2px;
+    }
+    .feat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 12px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .feat-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .feat-card b {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .feat-card span {
+      display: block;
+      font-size: 10.5px;
+      color: #64748b;
+      line-height: 1.32;
+      margin-top: 2px;
+    }
+
+    /* ================= KHUNG MỞ BÀI HỌC (IFRAME) ================= */
+    .viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #f8fafc;
+      flex-direction: column;
+    }
+    .viewer.show { display: flex; }
+    .viewer-bar {
+      height: 48px;
+      padding: 0 10px;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .viewer-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .viewer-title {
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .viewer iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    /* Thông báo nổi */
+    .notice {
+      display: none;
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
+      max-width: 448px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      z-index: 60;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      padding: 4px 14px 18px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-logo" id="brandLogo">
+          <img src="./icon-192.png" alt="Logo Toán Thầy Minh" onerror="this.remove(); document.getElementById('brandLogo').textContent='M';" />
+        </div>
+        <div style="min-width:0;">
+          <span class="hero-badge">PTDTNT THPT MĂNG ĐEN • KNTT</span>
+          <h1>Toán Thầy Minh</h1>
+          <div style="font-size:11.5px; font-weight:700; color:#bae6fd; letter-spacing:0.3px;">Tự học – Vươn xa</div>
+        </div>
+      </div>
+      <p class="hero-sub">Lý thuyết ngắn gọn, bài tập phân hóa 4 dạng thức &amp; đề kiểm tra thường xuyên đếm ngược cho học sinh khối 10, 11, 12.</p>
+      <div class="status-row">
+        <span class="status-pill">● Sẵn sàng học</span>
+        <span class="status-pill soft">4 dạng chuẩn 2025</span>
+      </div>
+    </header>
+
+    <!-- Thanh thống kê 3 cột nổi -->
+    <section class="stats-wrap">
+      <div class="stat-card"><b>79</b><span>Bài học THPT</span></div>
+      <div class="stat-card"><b>24</b><span>Chương Tập 1–2</span></div>
+      <div class="stat-card"><b>682+</b><span>Câu hỏi M1–M4</span></div>
+    </section>
+
+    <main>
+      <!-- Cảnh báo tự động khi mở trong Zalo -->
+      <div id="zaloWarn" class="zalo-warn">
+        <b>⚠️ Bạn đang mở trong Zalo nên chưa thấy nút Cài App!</b><br />
+        Chạm dấu <b>⋮</b> (3 chấm đứng, góc trên phải) → chọn <b>Mở bằng trình duyệt</b> để cài biểu tượng App và lưu điểm ổn định nhé.
+      </div>
+
+      <!-- Nút cài đặt tự động trên Android Chrome -->
+      <div id="installBox" class="install-box">
+        <div class="txt"><b>Cài lên điện thoại</b> để mở nhanh toàn màn hình như ứng dụng thật.</div>
+        <button type="button" id="btnInstall" class="btn-install">Cài App</button>
+      </div>
+
+      <div class="section-head">
+        <span class="section-title">Chọn khối lớp học hôm nay</span>
+        <span class="section-note">Chạm để mở</span>
+      </div>
+
+      <!-- Khối 12 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 giống Toán 5) -->
+      <div class="g12-card">
+        <div class="g12-head">
+          <div class="grade-num">12</div>
+          <div class="grade-info">
+            <h2>Toán 12 — Kết nối tri thức</h2>
+            <p>Trọng tâm ôn thi tốt nghiệp THPT • Đủ 6 chương &amp; 6 đề TX 15'</p>
+            <div class="chip-row">
+              <span class="chip gold">★ Ưu tiên thi TN</span>
+              <span class="chip">19 bài</span>
+              <span class="chip">2 tập sạch</span>
+            </div>
+          </div>
+        </div>
+        <div class="g12-actions">
+      <!-- Khối 11 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 đồng bộ Khối 12) -->
+      <div class="g11-card">
+        <div class="g12-head">
+          <div class="grade-num">11</div>
+          <div class="grade-info">
+            <h2>Toán 11 — Kết nối tri thức</h2>
+            <p>Lượng giác, dãy số, không gian, mũ – log, đạo hàm &amp; 9 đề TX 15'</p>
+            <div class="chip-row">
+              <span class="chip gold">✓ 2 tập sạch</span>
+              <span class="chip">9 chương</span>
+              <span class="chip">264+ câu</span>
+            </div>
+          </div>
+        </div>
+        <div class="g12-actions">
+          <button type="button" class="g12-btn" onclick="openApp('g11t1', false)">
+            Tập 1 • HK 1 →
+            <span>Chương I–V (Bài 1–17)</span>
+          </button>
+          <button type="button" class="g12-btn" onclick="openApp('g11t2', false)">
+            Tập 2 • HK 2 →
+            <span>Chương VI–IX (Bài 18–33)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Khối 10 -->
+      <button type="button" class="grade-card g10" onclick="openApp('g10', false)">
+        <div class="grade-num">10</div>
+        <div class="grade-info">
+          <h2>Toán 10 — Kết nối tri thức</h2>
+          <p>Mệnh đề, vectơ, hàm số, tọa độ Oxy, tổ hợp &amp; XS</p>
+          <div class="chip-row">
+            <span class="chip">27 bài</span>
+            <span class="chip">9 chương</span>
+            <span class="chip">218+ câu</span>
+          </div>
+        </div>
+        <div class="grade-arrow">→</div>
+      </button>
+
+      <!-- Lưới 4 điểm nổi bật -->
+      <section class="features-grid">
+        <div class="feat-card">
+          <div class="feat-ico">📖</div>
+          <div>
+            <b>Lý thuyết ngắn</b>
+            <span>Thẻ kiến thức cô đọng, dễ nhớ công thức</span>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">✍️</div>
+          <div>
+            <b>4 dạng bài tập</b>
+            <span>TN, Đúng/Sai, Trả lời ngắn &amp; Nối cặp</span>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">⏱️</div>
+          <div>
+            <b>Kiểm tra TX 15'</b>
+            <span>Đếm ngược, xáo đáp án &amp; chấm điểm</span>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">📊</div>
+          <div>
+            <b>Lưu điểm tự động</b>
+            <span>Phân tích câu sai về Google Sheets</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khu vực Giáo viên -->
+      <div class="gv-wrap">
+        <button type="button" class="gv-toggle" onclick="toggleGv()">
+          <span>🔒 Khu vực Giáo viên (mã PIN &amp; link /exec)</span>
+          <span id="gvArrow">▼</span>
+        </button>
+        <div id="gvBody" class="gv-body">
+          <div class="gv-grid">
+            <button type="button" class="gv-btn g12b" onclick="openApp('g12t1', true)">Toán 12 Tập 1 (GV)</button>
+            <button type="button" class="gv-btn g12b" onclick="openApp('g12t2', true)">Toán 12 Tập 2 (GV)</button>
+            <button type="button" class="gv-btn g11b" onclick="openApp('g11t1', true)">Toán 11 Tập 1 (GV)</button>
+            <button type="button" class="gv-btn g11b" onclick="openApp('g11t2', true)">Toán 11 Tập 2 (GV)</button>
+            <button type="button" class="gv-btn g10b" style="grid-column: span 2;" onclick="openApp('g10', true)">GV Khối 10</button>
+          </div>
+          <div class="gv-field">
+            <label for="u10">Link Web App Toán 10 (<code>.../exec</code> hoặc <code>./toan10.html</code>)</label>
+            <input id="u10" type="text" placeholder="DAN_LINK_EXEC_TOAN_10" />
+          </div>
+          <div class="gv-field">
+            <label for="u11t1">Link Toán 11 Tập 1 (mặc định <code>./toan11_tap1.html</code>)</label>
+            <input id="u11t1" type="text" placeholder="./toan11_tap1.html" />
+          </div>
+          <div class="gv-field">
+            <label for="u11t2">Link Toán 11 Tập 2 (mặc định <code>./toan11_tap2.html</code>)</label>
+            <input id="u11t2" type="text" placeholder="./toan11_tap2.html" />
+          </div>
+          <div class="gv-field">
+            <label for="u12t1">Link Toán 12 Tập 1 (mặc định <code>./toan12_tap1.html</code>)</label>
+            <input id="u12t1" type="text" placeholder="./toan12_tap1.html" />
+          </div>
+          <div class="gv-field">
+            <label for="u12t2">Link Toán 12 Tập 2 (mặc định <code>./toan12_tap2.html</code>)</label>
+            <input id="u12t2" type="text" placeholder="./toan12_tap2.html" />
+          </div>
+          <button type="button" class="gv-btn save" onclick="saveLinks()">💾 Lưu link trên máy này</button>
+        </div>
+      </div>
+
+      <!-- Mẹo cài App trên điện thoại -->
+      <div id="iosTip" class="tip">
+        <b>Mẹo cài App trên điện thoại:</b><br />
+        • <b>Nếu mở từ Zalo:</b> Chạm dấu <b>⋮</b> (3 chấm đứng, góc trên phải) → <b>Mở bằng trình duyệt</b>.<br />
+        • <b>Android (Chrome):</b> Bấm nút vàng <b>Cài App</b> hoặc <b>⋮</b> → <b>Cài đặt ứng dụng</b>.<br />
+        • <b>iPhone (Safari):</b> Chạm <b>Chia sẻ</b> → <b>Thêm vào Màn hình chính</b>.
+      </div>
+    </main>
+
+    <footer>
+      Tổ Toán – Tin • Trường PTDTNT THPT Măng Đen<br />
+      © 2026 Toán Thầy Minh — Bản thử nghiệm nội bộ
+    </footer>
+  </div>
+
+  <!-- Khung mở bài học (giữ nguyên nút quay về Chọn khối & Mở ngoài cho iPhone) -->
+  <div id="viewer" class="viewer">
+    <div class="viewer-bar">
+      <button type="button" class="viewer-btn" onclick="closeViewer()">← Chọn khối</button>
+      <div id="viewerTitle" class="viewer-title">Đang mở bài học...</div>
+      <a id="viewerExternal" class="viewer-btn" href="#" target="_blank" rel="noopener">Mở ngoài ↗</a>
+    </div>
+    <iframe id="viewerFrame" title="Toán Thầy Minh" allow="clipboard-write"></iframe>
+  </div>
+
+  <div id="notice" class="notice"></div>
+
+  <script>
+    /* =====================================================================
+       TOÁN 12 ĐÃ NỐI SẴN 2 TỆP SẠCH ./toan12_tap1.html & ./toan12_tap2.html
+       Còn Khối 10, 11 thầy dán link /exec thật (hoặc dán trong Khu vực GV)
+       ===================================================================== */
+    const DEFAULT_APPS = {
+      g10: { title: 'Toán 10 Dễ Hiểu', url: 'DAN_LINK_EXEC_TOAN_10' },
+      g11t1: { title: 'Toán 11 — Tập 1 (HK 1)', url: './toan11_tap1.html' },
+      g11t2: { title: 'Toán 11 — Tập 2 (HK 2)', url: './toan11_tap2.html' },
+      g12t1: { title: 'Toán 12 — Tập 1 (HK 1)', url: './toan12_tap1.html' },
+      g12t2: { title: 'Toán 12 — Tập 2 (HK 2)', url: './toan12_tap2.html' }
+    };
+    const LINK_STORE_KEY = 'toan_thay_minh_links_v3';
+    function getSavedLinks() {
+      try {
+        const raw = localStorage.getItem(LINK_STORE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getAppUrl(key) {
+      const saved = getSavedLinks();
+      const sUrl = (saved[key] || '').trim();
+      if (sUrl) return sUrl;
+      return (DEFAULT_APPS[key] ? DEFAULT_APPS[key].url : '').trim();
+    }
+
+    if (/Zalo/i.test(navigator.userAgent || '')) {
+      const zw = document.getElementById('zaloWarn');
+      if (zw) zw.classList.add('show');
+    }
+
+    let noticeTimer = null;
+    function showNotice(msg, isError) {
+      const el = document.getElementById('notice');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.background = isError ? '#be123c' : '#0f766e';
+      el.style.display = 'block';
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function toggleGv() {
+      const body = document.getElementById('gvBody');
+      const arrow = document.getElementById('gvArrow');
+      const open = body.classList.toggle('open');
+      arrow.textContent = open ? '▲' : '▼';
+      if (open) {
+        document.getElementById('u10').value = getAppUrl('g10').startsWith('DAN_LINK_') ? '' : getAppUrl('g10');
+        document.getElementById('u11t1').value = getAppUrl('g11t1');
+        document.getElementById('u11t2').value = getAppUrl('g11t2');
+        document.getElementById('u12t1').value = getAppUrl('g12t1');
+        document.getElementById('u12t2').value = getAppUrl('g12t2');
+      }
+    }
+
+    function saveLinks() {
+      try {
+        const obj = {
+          g10: (document.getElementById('u10').value || '').trim(),
+          g11t1: (document.getElementById('u11t1').value || './toan11_tap1.html').trim(),
+          g11t2: (document.getElementById('u11t2').value || './toan11_tap2.html').trim(),
+          g12t1: (document.getElementById('u12t1').value || './toan12_tap1.html').trim(),
+          g12t2: (document.getElementById('u12t2').value || './toan12_tap2.html').trim()
+        };
+        localStorage.setItem(LINK_STORE_KEY, JSON.stringify(obj));
+        showNotice('Đã lưu đường link cho máy này!');
+      } catch (e) {
+        showNotice('Không lưu được link trên trình duyệt này.', true);
+      }
+    }
+
+    function buildTargetUrl(baseUrl, gvMode) {
+      if (!gvMode) return baseUrl;
+      return baseUrl + (baseUrl.includes('?') ? '&' : '?') + 'mode=gv';
+    }
+
+    function openApp(key, gvMode) {
+      const item = DEFAULT_APPS[key];
+      const rawUrl = getAppUrl(key);
+      if (!rawUrl || rawUrl.startsWith('DAN_LINK_')) {
+        showNotice('Thầy chưa dán link /exec của ' + (item ? item.title : key) + ' (vào Khu vực Giáo viên để dán nhanh!).', true);
+        return;
+      }
+      const target = buildTargetUrl(rawUrl, gvMode);
+      if (target.startsWith('./')) {
+        window.location.href = target;
+        return;
+      }
+      document.getElementById('viewerTitle').textContent = (gvMode ? 'GV • ' : '') + item.title;
+      document.getElementById('viewerExternal').href = target;
+      document.getElementById('viewerFrame').src = target;
+      document.getElementById('viewer').classList.add('show');
+    }
+
+    function closeViewer() {
+      document.getElementById('viewerFrame').src = 'about:blank';
+      document.getElementById('viewer').classList.remove('show');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => null);
+      });
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBox').classList.add('show');
+    });
+
+    document.getElementById('btnInstall').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBox').classList.remove('show');
+    });
+
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      const tip = document.getElementById('iosTip');
+      if (tip) tip.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

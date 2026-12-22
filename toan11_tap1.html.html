@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5b21b6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Toán 11 — Tập 1" />
+  <title>Toán 11 KNTT — Tập 1 (Chương I–V &amp; Đề TX 15')</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Thư viện KaTeX hiển thị công thức toán chuẩn SGK -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #ede9fe 0%, #f1f5f9 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(76, 29, 149, 0.14);
+      position: relative;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 540px) {
+      body { padding: 16px 10px; }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.85);
+      }
+      .bottom-nav { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .katex { font-size: 1.04em; }
+    .katex-display { margin: 0.4em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .svg-box {
+      margin-top: 8px;
+      padding: 10px 8px;
+      background: #faf5ff;
+      border: 1px solid #d8b4fe;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .svg-caption { font-size: 10.5px; font-weight: 700; color: #5b21b6; text-align: center; }
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px 8px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: #6d28d9; background: #f5f3ff; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 84px;
+      max-width: 92vw;
+      background: #2e1065;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.28);
+      display: none;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="bg-gradient-to-br from-slate-900 via-purple-900 to-violet-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="goCatalog()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base font-black shrink-0" title="Về mục lục">←</button>
+        <div class="min-w-0 flex-1 text-center">
+          <div id="headerTitle" class="text-[15px] font-black truncate leading-tight">Toán 11 — Tập 1 (KNTT)</div>
+          <div id="headerSub" class="text-[11px] text-purple-100 truncate">Toán Thầy Minh • Tự học – Vươn xa</div>
+        </div>
+        <div class="shrink-0">
+          <button type="button" onclick="cycleFont()" class="w-9 h-9 rounded-xl bg-white/15 text-xs font-black" title="Đổi cỡ chữ">Aa</button>
+        </div>
+      </div>
+      <div id="examTimerBar" class="hidden mt-2.5 flex items-center justify-between bg-rose-600/95 border border-rose-300/40 px-3 py-1.5 rounded-xl text-xs font-extrabold">
+        <span>⏱️ Kiểm tra TX 15 phút</span>
+        <span id="examTimerText" class="text-sm font-black tracking-wider">15:00</span>
+      </div>
+    </header>
+
+    <main id="appMain" class="flex-1 p-3.5"></main>
+
+    <nav class="bottom-nav">
+      <button type="button" id="navCatalog" class="nav-btn active" onclick="switchTab('catalog')"><span class="text-lg leading-none">📚</span><span>Mục lục</span></button>
+      <button type="button" id="navTheory" class="nav-btn" onclick="switchTab('theory')"><span class="text-lg leading-none">💡</span><span>Lý thuyết</span></button>
+      <button type="button" id="navQuiz" class="nav-btn" onclick="switchTab('quiz')"><span class="text-lg leading-none">✍️</span><span>Luyện tập</span></button>
+      <button type="button" id="navResult" class="nav-btn" onclick="switchTab('result')"><span class="text-lg leading-none">🏆</span><span>Kết quả</span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const VOLUME_LABEL = 'Toán 11 KNTT — Tập 1';
+    const STORE_KEY = 'toan11_tap1_mrminh_v1';
+
+    const CHAPTERS = [
+      { id: 'c1', code: 'CHƯƠNG I', title: 'Hàm số lượng giác & Phương trình lượng giác', sub: '4 bài học (Bài 1–4) + Đề kiểm tra TX1 (15 phút)' },
+      { id: 'c2', code: 'CHƯƠNG II', title: 'Dãy số. Cấp số cộng và cấp số nhân', sub: '3 bài học (Bài 5–7) + Đề kiểm tra TX2 (15 phút)' },
+      { id: 'c3', code: 'CHƯƠNG III', title: 'Các số đặc trưng đo xu thế trung tâm', sub: '2 bài học (Bài 8–9) + Đề kiểm tra TX3 (15 phút)' },
+      { id: 'c4', code: 'CHƯƠNG IV', title: 'Quan hệ song song trong không gian', sub: '5 bài học (Bài 10–14) + Đề kiểm tra TX4 (15 phút)' },
+      { id: 'c5', code: 'CHƯƠNG V', title: 'Giới hạn. Hàm số liên tục', sub: '3 bài học (Bài 15–17) + Đề kiểm tra TX5 (15 phút)' }
+    ];
+
+    /* ==================== HÌNH VẼ SVG CHUẨN SGK TOÁN 11 TẬP 1 ==================== */
+    const SVG_UNIT_CIRCLE = '<div class="svg-box"><svg viewBox="0 0 260 132" class="w-full max-w-[245px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="2" y="2" width="256" height="128" rx="8" fill="#fff"/>'
+      + '<line x1="30" y1="66" x2="230" y2="66" stroke="#475569" stroke-width="1.2"/>'
+      + '<line x1="130" y1="12" x2="130" y2="120" stroke="#475569" stroke-width="1.2"/>'
+      + '<circle cx="130" cy="66" r="46" fill="none" stroke="#6d28d9" stroke-width="1.8"/>'
+      + '<line x1="130" y1="66" x2="162" y2="33" stroke="#dc2626" stroke-width="1.8"/>'
+      + '<line x1="162" y1="33" x2="162" y2="66" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 2"/>'
+      + '<line x1="130" y1="33" x2="162" y2="33" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>'
+      + '<circle cx="162" cy="33" r="3" fill="#dc2626"/>'
+      + '<text x="167" y="31" font-size="9" font-weight="800" fill="#dc2626">M(cos α; sin α)</text>'
+      + '<text x="180" y="77" font-size="8.5" font-weight="800" fill="#475569">A(1;0)</text>'
+      + '<text x="134" y="20" font-size="8.5" font-weight="800" fill="#475569">sin</text>'
+      + '<text x="220" y="61" font-size="8.5" font-weight="800" fill="#475569">cos</text>'
+      + '<text x="148" y="54" font-size="8.5" font-weight="800" fill="#dc2626">α</text>'
+      + '</svg><div class="svg-caption">Đường tròn lượng giác: hoành độ là cos α, tung độ là sin α</div></div>';
+
+    const SVG_SIN_GRAPH = '<div class="svg-box"><svg viewBox="0 0 280 96" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="2" y="2" width="276" height="92" rx="8" fill="#fff"/>'
+      + '<line x1="14" y1="48" x2="266" y2="48" stroke="#64748b" stroke-width="1.1"/>'
+      + '<line x1="140" y1="10" x2="140" y2="86" stroke="#64748b" stroke-width="1.1"/>'
+      + '<path d="M 20 48 Q 50 12 80 48 T 140 48 T 200 48 T 260 48" fill="none" stroke="#6d28d9" stroke-width="2.2"/>'
+      + '<text x="144" y="19" font-size="8.5" font-weight="800" fill="#475569">1</text>'
+      + '<text x="144" y="81" font-size="8.5" font-weight="800" fill="#475569">−1</text>'
+      + '<text x="196" y="60" font-size="8.5" font-weight="700" fill="#6d28d9">π</text>'
+      + '<text x="254" y="60" font-size="8.5" font-weight="700" fill="#6d28d9">2π</text>'
+      + '<text x="76" y="60" font-size="8.5" font-weight="700" fill="#6d28d9">−π</text>'
+      + '</svg><div class="svg-caption">Đồ thị hàm số y = sin x (tuần hoàn chu kì T = 2π)</div></div>';
+
+    const SVG_PYRAMID_B11 = '<div class="svg-box"><svg viewBox="0 0 280 120" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="2" y="2" width="276" height="116" rx="8" fill="#fff"/>'
+      + '<line x1="138" y1="16" x2="54" y2="96" stroke="#334155" stroke-width="1.6"/>'
+      + '<line x1="138" y1="16" x2="178" y2="96" stroke="#334155" stroke-width="1.6"/>'
+      + '<line x1="138" y1="16" x2="226" y2="70" stroke="#334155" stroke-width="1.6"/>'
+      + '<line x1="138" y1="16" x2="104" y2="70" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>'
+      + '<line x1="54" y1="96" x2="178" y2="96" stroke="#334155" stroke-width="1.6"/>'
+      + '<line x1="178" y1="96" x2="226" y2="70" stroke="#334155" stroke-width="1.6"/>'
+      + '<line x1="54" y1="96" x2="104" y2="70" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>'
+      + '<line x1="104" y1="70" x2="226" y2="70" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>'
+      + '<line x1="96" y1="56" x2="158" y2="56" stroke="#dc2626" stroke-width="2"/>'
+      + '<text x="138" y="12" font-size="9.5" font-weight="900" text-anchor="middle">S</text>'
+      + '<text x="42" y="101" font-size="9" font-weight="800">A</text><text x="180" y="103" font-size="9" font-weight="800">B</text>'
+      + '<text x="230" y="74" font-size="9" font-weight="800">C</text><text x="93" y="68" font-size="9" font-weight="800">D</text>'
+      + '<text x="83" y="54" font-size="8.5" font-weight="900" fill="#dc2626">M</text><text x="162" y="54" font-size="8.5" font-weight="900" fill="#dc2626">N</text>'
+      + '</svg><div class="svg-caption">Đường trung bình MN ∥ AB (trong △SAB) ⇒ MN ∥ (ABCD)</div></div>';
+
+    function mcq(id, lvl, prompt, options, correct, hint, sol, ref) { return { id, type: 'mcq', level: lvl, prompt, options, correct, hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function tf(id, lvl, prompt, items, hint, ref) { return { id, type: 'tf', level: lvl, prompt, items, hint: hint || '', ref: ref || '' }; }
+    function sh(id, lvl, prompt, answer, placeholder, hint, sol, ref) { return { id, type: 'short', level: lvl, prompt, answer, placeholder: placeholder || 'Nhập số', hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function mt(id, lvl, prompt, pairs, hint, ref) { return { id, type: 'match', level: lvl, prompt, pairs, hint: hint || '', ref: ref || '' }; }
+
+    const MODULES = [
+      /* ==================== CHƯƠNG I: LƯỢNG GIÁC ==================== */
+      {
+        id: 'b01', ch: 'c1', kind: 'lesson', num: 'B1',
+        title: 'Bài 1: Giá trị lượng giác của góc lượng giác',
+        desc: 'Đổi độ – radian, đường tròn lượng giác, hệ thức cơ bản & cung liên kết.',
+        theory: [
+          { t: 'Đổi đơn vị độ ↔ radian & Hệ thức cơ bản', b: '• $180^\\circ = \\pi\\ \\text{rad} \\Rightarrow 1^\\circ = \\dfrac{\\pi}{180}\\ \\text{rad}$; &nbsp; $1\\ \\text{rad} = \\left(\\dfrac{180}{\\pi}\\right)^\\circ$.<br/>• <b>Độ dài cung tròn:</b> $l = R\\cdot|\\alpha|$ ($\\alpha$ tính bằng radian).<br/>• $\\sin^2\\alpha + \\cos^2\\alpha = 1$; &nbsp; $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}$; &nbsp; $\\cot\\alpha = \\dfrac{\\cos\\alpha}{\\sin\\alpha}$.<br/>• $1 + \\tan^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$; &nbsp; $1 + \\cot^2\\alpha = \\dfrac{1}{\\sin^2\\alpha}$; &nbsp; $\\tan\\alpha\\cdot\\cot\\alpha = 1$.' + SVG_UNIT_CIRCLE, tip: 'Góc đặc biệt: $30^\\circ = \\dfrac{\\pi}{6}$, $45^\\circ = \\dfrac{\\pi}{4}$, $60^\\circ = \\dfrac{\\pi}{3}$, $90^\\circ = \\dfrac{\\pi}{2}$, $180^\\circ = \\pi$.' },
+          { t: 'Giá trị đặc biệt & Cung liên kết', b: '• <b>Dấu theo 4 góc phần tư:</b> I $(+,+)$, II $(-,+)$, III $(-,-)$, IV $(+,-)$ theo thứ tự $(\\cos; \\sin)$.<br/>• <b>Cos đối:</b> $\\cos(-\\alpha)=\\cos\\alpha$; $\\sin(-\\alpha)=-\\sin\\alpha$.<br/>• <b>Sin bù:</b> $\\sin(\\pi-\\alpha)=\\sin\\alpha$; $\\cos(\\pi-\\alpha)=-\\cos\\alpha$.<br/>• <b>Phụ chéo:</b> $\\sin\\left(\\dfrac{\\pi}{2}-\\alpha\\right)=\\cos\\alpha$; $\\tan\\left(\\dfrac{\\pi}{2}-\\alpha\\right)=\\cot\\alpha$.<br/>• <b>Hơn kém $\\pi$:</b> $\\tan(\\pi+\\alpha)=\\tan\\alpha$; $\\sin(\\pi+\\alpha)=-\\sin\\alpha$.', tip: '<i>“Cos đối, sin bù, phụ chéo, khác $\\pi$ tan cot”</i>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Góc $60^\\circ$ đổi sang đơn vị radian là:', ['$\\dfrac{\\pi}{3}$', '$\\dfrac{\\pi}{6}$', '$\\dfrac{\\pi}{4}$', '$\\dfrac{2\\pi}{3}$'], 'A', 'Nhân với $\\dfrac{\\pi}{180}$.', '$60\\cdot\\dfrac{\\pi}{180} = \\dfrac{\\pi}{3}$. Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Góc $\\dfrac{3\\pi}{4}$ đổi sang đơn vị độ là:', ['$135^\\circ$', '$120^\\circ$', '$150^\\circ$', '$225^\\circ$'], 'A', 'Thay $\\pi = 180^\\circ$.', '$\\dfrac{3\\cdot 180^\\circ}{4} = 135^\\circ$. Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Với góc $\\alpha$ thuộc góc phần tư thứ II ($\\dfrac{\\pi}{2} &lt; \\alpha &lt; \\pi$):', ['$\\sin\\alpha &gt; 0,\\ \\cos\\alpha &lt; 0$', '$\\sin\\alpha &lt; 0,\\ \\cos\\alpha &gt; 0$', '$\\sin\\alpha &gt; 0,\\ \\cos\\alpha &gt; 0$', '$\\sin\\alpha &lt; 0,\\ \\cos\\alpha &lt; 0$'], 'A', 'Tung độ dương, hoành độ âm.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Với mọi góc $\\alpha$, khẳng định nào sau đây đúng?', ['$\\cos(-\\alpha) = \\cos\\alpha$', '$\\sin(-\\alpha) = \\sin\\alpha$', '$\\tan(-\\alpha) = \\tan\\alpha$', '$\\cos(\\pi - \\alpha) = \\cos\\alpha$'], 'A', 'Cos đối.', 'Chọn <b>A</b>.'),
+          sh('q5', 'TH', 'Cho $\\sin\\alpha = \\dfrac{3}{5}$ và $0 &lt; \\alpha &lt; \\dfrac{\\pi}{2}$. Tính $\\cos\\alpha$.', 0.8, 'Ví dụ: 0,8', '$\\cos\\alpha = \\sqrt{1 - \\sin^2\\alpha}$.', '$\\sqrt{1 - \\dfrac{9}{25}} = \\dfrac{4}{5} = 0,8$.'),
+          sh('q6', 'TH', 'Cho $\\cos\\alpha = -\\dfrac{5}{13}$ và $\\pi &lt; \\alpha &lt; \\dfrac{3\\pi}{2}$. Tính $\\sin\\alpha$ (làm tròn 2 chữ số).', -0.92, 'Ví dụ: -0,92', 'Góc phần tư III có $\\sin\\alpha &lt; 0$.', '$-\\dfrac{12}{13} \\approx -0,92$.'),
+          sh('q7', 'TH', 'Cho $\\tan\\alpha = 2$. Tính giá trị biểu thức $A = \\dfrac{\\sin\\alpha + \\cos\\alpha}{\\sin\\alpha - \\cos\\alpha}$.', 3, 'Nhập số', 'Chia cả tử và mẫu cho $\\cos\\alpha$.', '$\\dfrac{\\tan\\alpha + 1}{\\tan\\alpha - 1} = \\dfrac{3}{1} = 3$.'),
+          sh('q8', 'TH', 'Độ dài cung tròn bán kính $R = 6\\ \\text{cm}$ có số đo $\\dfrac{\\pi}{3}$ là $k\\pi\\ (\\text{cm})$. Tìm $k$.', 2, 'Nhập số', '$l = R\\cdot\\alpha$.', '$6\\cdot\\dfrac{\\pi}{3} = 2\\pi \\Rightarrow k = 2$.'),
+          tf('q9', 'NB', 'Xét tính đúng/sai:', [
+            ['$\\sin^2\\alpha + \\cos^2\\alpha = 1$.', true, 'Đúng.'],
+            ['$\\tan\\alpha\\cdot\\cot\\alpha = 1$ (khi xác định).', true, 'Đúng.'],
+            ['$\\pi\\ \\text{rad} = 360^\\circ$.', false, 'Sai! $\\pi\\ \\text{rad} = 180^\\circ$.'],
+            ['$-1 \\le \\sin\\alpha \\le 1$.', true, 'Đúng.']
+          ], 'Ôn hệ thức cơ bản.'),
+          mt('q10', 'NB', 'Nối đúng góc độ với số đo radian tương ứng:', [
+            ['$30^\\circ$', 'π/6'],
+            ['$45^\\circ$', 'π/4'],
+            ['$60^\\circ$', 'π/3'],
+            ['$90^\\circ$', 'π/2']
+          ], 'Bảng góc đặc biệt cần thuộc lòng.'),
+          mcq('q11', 'NB', 'Góc $120^\\circ$ đổi sang đơn vị radian là:', ['$\\dfrac{2\\pi}{3}$', '$\\dfrac{3\\pi}{4}$', '$\\dfrac{5\\pi}{6}$', '$\\dfrac{\\pi}{3}$'], 'A', 'Nhân với $\\dfrac{\\pi}{180}$.', '$120\\cdot\\dfrac{\\pi}{180} = \\dfrac{2\\pi}{3}$. Chọn <b>A</b>.'),
+          mcq('q12', 'NB', 'Góc $\\dfrac{5\\pi}{6}$ đổi sang đơn vị độ là:', ['$150^\\circ$', '$135^\\circ$', '$120^\\circ$', '$210^\\circ$'], 'A', 'Thay $\\pi = 180^\\circ$.', '$\\dfrac{5\\cdot 180^\\circ}{6} = 150^\\circ$. Chọn <b>A</b>.'),
+          mcq('q13', 'NB', 'Trên đường tròn lượng giác, giá trị $\\cos\\pi$ bằng:', ['$-1$', '$1$', '$0$', '$\\dfrac{1}{2}$'], 'A', 'Điểm biểu diễn nằm ở $(-1; 0)$.', '$\\cos\\pi = -1$. Chọn <b>A</b>.'),
+          mcq('q14', 'NB', 'Giá trị của $\\sin\\dfrac{\\pi}{2}$ bằng:', ['$1$', '$0$', '$-1$', '$\\dfrac{\\sqrt{3}}{2}$'], 'A', 'Điểm biểu diễn nằm ở $(0; 1)$.', '$\\sin\\dfrac{\\pi}{2} = 1$. Chọn <b>A</b>.'),
+          sh('q15', 'TH', 'Cho $\\sin\\alpha = \\dfrac{4}{5}$ và $\\dfrac{\\pi}{2} &lt; \\alpha &lt; \\pi$. Tính $\\cos\\alpha$.', -0.6, 'Ví dụ: -0,6', 'Góc phần tư II có $\\cos\\alpha &lt; 0$.', '$-\\sqrt{1 - \\dfrac{16}{25}} = -\\dfrac{3}{5} = -0,6$.'),
+          sh('q16', 'TH', 'Cho $\\cot\\alpha = 2$. Tính $\\tan\\alpha$.', 0.5, 'Ví dụ: 0,5', '$\\tan\\alpha = \\dfrac{1}{\\cot\\alpha}$.', '$\\dfrac{1}{2} = 0,5$.'),
+          sh('q17', 'TH', 'Tính giá trị $P = \\sin^2 25^\\circ + \\cos^2 25^\\circ$.', 1, 'Nhập số', 'Hệ thức cơ bản.', 'Luôn bằng $1$.'),
+          sh('q18', 'TH', 'Cung tròn bán kính $R = 10\\ \\text{cm}$ có số đo $\\dfrac{\\pi}{5}$ dài $k\\pi\\ (\\text{cm})$. Tìm $k$.', 2, 'Nhập số', '$l = R\\cdot\\alpha$.', '$10\\cdot\\dfrac{\\pi}{5} = 2\\pi \\Rightarrow k = 2$.'),
+          tf('q19', 'TH', 'Xét tính đúng/sai của các cung liên kết:', [
+            ['$\\sin(\\pi - \\alpha) = \\sin\\alpha$.', true, 'Sin bù đúng.'],
+            ['$\\cos(\\pi - \\alpha) = \\cos\\alpha$.', false, 'Sai! Phải là $-\\cos\\alpha$.'],
+            ['$\\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\cos\\alpha$.', true, 'Phụ chéo đúng.'],
+            ['$\\tan(\\pi + \\alpha) = \\tan\\alpha$.', true, 'Hơn kém $\\pi$ đúng.']
+          ], 'Nhớ câu: Cos đối, sin bù, phụ chéo, khác $\\pi$ tan cot.'),
+          mt('q20', 'NB', 'Nối đúng dấu $(\\cos\\alpha; \\sin\\alpha)$ theo từng góc phần tư:', [
+            ['Góc phần tư I', '(+; +)'],
+            ['Góc phần tư II', '(−; +)'],
+            ['Góc phần tư III', '(−; −)'],
+            ['Góc phần tư IV', '(+; −)']
+          ], 'Kiểm tra dấu trên đường tròn lượng giác.')
+        ]
+      },
+      {
+        id: 'b02', ch: 'c1', kind: 'lesson', num: 'B2',
+        title: 'Bài 2: Công thức lượng giác',
+        desc: 'Công thức cộng, nhân đôi, hạ bậc, biến đổi tích ↔ tổng chuẩn SGK.',
+        theory: [
+          { t: 'Công thức cộng & nhân đôi', b: '• $\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b$.<br/>• $\\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$.<br/>• $\\tan(a \\pm b) = \\dfrac{\\tan a \\pm \\tan b}{1 \\mp \\tan a\\tan b}$.<br/>• $\\sin 2a = 2\\sin a\\cos a$.<br/>• $\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$.<br/>• $\\tan 2a = \\dfrac{2\\tan a}{1 - \\tan^2 a}$.', tip: '<i>“Sin thì sin cos cos sin, cos thì cos cos sin sin dấu trừ”</i>!' },
+          { t: 'Công thức hạ bậc & biến đổi tích ↔ tổng', b: '• <b>Hạ bậc:</b> $\\cos^2 a = \\dfrac{1 + \\cos 2a}{2}$; &nbsp; $\\sin^2 a = \\dfrac{1 - \\cos 2a}{2}$.<br/>• <b>Tích thành tổng:</b> $\\cos a\\cos b = \\dfrac{1}{2}[\\cos(a-b)+\\cos(a+b)]$; $\\sin a\\sin b = \\dfrac{1}{2}[\\cos(a-b)-\\cos(a+b)]$; $\\sin a\\cos b = \\dfrac{1}{2}[\\sin(a-b)+\\sin(a+b)]$.', tip: 'Mẹo nhớ hạ bậc: <b>$\\cos^2$ dấu cộng</b>, <b>$\\sin^2$ dấu trừ</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Công thức đúng của $\\sin 2a$ là:', ['$2\\sin a\\cos a$', '$\\cos^2 a - \\sin^2 a$', '$2\\cos^2 a - 1$', '$\\sin a\\cos a$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Khẳng định nào đúng về công thức $\\cos 2a$?', ['$\\cos 2a = 2\\cos^2 a - 1$', '$\\cos 2a = 2\\sin^2 a - 1$', '$\\cos 2a = 1 + 2\\sin^2 a$', '$\\cos 2a = \\sin^2 a - \\cos^2 a$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q3', 'TH', 'Rút gọn biểu thức $A = \\cos^2 15^\\circ - \\sin^2 15^\\circ$:', ['$\\dfrac{\\sqrt{3}}{2}$', '$\\dfrac{1}{2}$', '$\\dfrac{\\sqrt{2}}{2}$', '$1$'], 'A', 'Dùng công thức nhân đôi $\\cos 2a$.', '$\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$. Chọn <b>A</b>.'),
+          sh('q4', 'TH', 'Tính giá trị $P = 2\\sin 15^\\circ\\cos 15^\\circ$.', 0.5, 'Ví dụ: 0,5', '$P = \\sin 30^\\circ$.', '$0,5$.'),
+          sh('q5', 'TH', 'Cho $\\sin a = \\dfrac{1}{3}$. Tính $\\cos 2a$ (làm tròn 2 chữ số).', 0.78, 'Ví dụ: 0,78', '$\\cos 2a = 1 - 2\\sin^2 a$.', '$1 - \\dfrac{2}{9} = \\dfrac{7}{9} \\approx 0,78$.'),
+          sh('q6', 'TH', 'Cho $\\cos a = \\dfrac{1}{2}$. Tính $\\cos 2a$.', -0.5, 'Ví dụ: -0,5', '$2\\cos^2 a - 1$.', '$2\\cdot\\dfrac{1}{4} - 1 = -0,5$.'),
+          mcq('q7', 'NB', 'Biểu thức $\\sin a\\cos b + \\cos a\\sin b$ bằng:', ['$\\sin(a + b)$', '$\\sin(a - b)$', '$\\cos(a + b)$', '$\\cos(a - b)$'], 'A', 'Công thức cộng của $\\sin$.', 'Chọn <b>A</b>.'),
+          tf('q8', 'NB', 'Xét tính đúng/sai của các công thức lượng giác:', [
+            ['$\\cos(a + b) = \\cos a\\cos b - \\sin a\\sin b$.', true, 'Đúng.'],
+            ['$\\sin^2 a = \\dfrac{1 + \\cos 2a}{2}$.', false, 'Sai! Phải là dấu trừ $\\dfrac{1 - \\cos 2a}{2}$.'],
+            ['$\\cos^2 a = \\dfrac{1 + \\cos 2a}{2}$.', true, 'Đúng.'],
+            ['$\\sin(a - b) = \\sin a\\cos b - \\cos a\\sin b$.', true, 'Đúng.']
+          ], 'Chú ý dấu ở công thức hạ bậc.'),
+          mt('q9', 'TH', 'Nối đúng mỗi công thức với biểu thức tương đương:', [
+            ['$\\sin 2a$', '2 sin a cos a'],
+            ['$\\cos 2a$', '1 - 2 sin²a'],
+            ['$\\sin^2 a$', '(1 - cos 2a)/2'],
+            ['$\\cos^2 a$', '(1 + cos 2a)/2']
+          ], 'Ôn nhanh 4 công thức trọng tâm nhất Bài 2.'),
+          mcq('q10', 'NB', 'Biểu thức $\\cos a\\cos b + \\sin a\\sin b$ bằng:', ['$\\cos(a - b)$', '$\\cos(a + b)$', '$\\sin(a - b)$', '$\\sin(a + b)$'], 'A', 'Công thức cộng của $\\cos$ ngược dấu.', 'Chọn <b>A</b>.'),
+          mcq('q11', 'NB', 'Công thức đúng của $\\tan 2a$ là:', ['$\\dfrac{2\\tan a}{1 - \\tan^2 a}$', '$\\dfrac{2\\tan a}{1 + \\tan^2 a}$', '$\\dfrac{\\tan a}{1 - \\tan^2 a}$', '$2\\tan a$'], 'A', 'Đặt $b = a$ trong công thức cộng của $\\tan$.', 'Chọn <b>A</b>.'),
+          mcq('q12', 'NB', 'Hạ bậc $\\cos^2 2a$ ta được:', ['$\\dfrac{1 + \\cos 4a}{2}$', '$\\dfrac{1 - \\cos 4a}{2}$', '$\\dfrac{1 + \\cos 2a}{2}$', '$1 + \\cos 4a$'], 'A', 'Góc nhân đôi: $2a \\to 4a$.', 'Chọn <b>A</b>.'),
+          mcq('q13', 'NB', 'Hạ bậc $\\sin^2 3a$ ta được:', ['$\\dfrac{1 - \\cos 6a}{2}$', '$\\dfrac{1 + \\cos 6a}{2}$', '$\\dfrac{1 - \\cos 3a}{2}$', '$1 - \\cos 6a$'], 'A', 'Góc nhân đôi: $3a \\to 6a$.', 'Chọn <b>A</b>.'),
+          sh('q14', 'TH', 'Tính giá trị $A = \\sin 20^\\circ\\cos 10^\\circ + \\cos 20^\\circ\\sin 10^\\circ$.', 0.5, 'Ví dụ: 0,5', '$A = \\sin(20^\\circ + 10^\\circ) = \\sin 30^\\circ$.', '$0,5$.'),
+          sh('q15', 'TH', 'Tính $B = \\cos 50^\\circ\\cos 10^\\circ + \\sin 50^\\circ\\sin 10^\\circ$ (làm tròn 2 chữ số).', 0.77, 'Ví dụ: 0,77', '$B = \\cos(50^\\circ - 10^\\circ) = \\cos 40^\\circ \\approx 0,766$.', '$0,77$.'),
+          sh('q16', 'TH', 'Cho $\\sin a\\cos a = \\dfrac{1}{4}$. Tính $\\sin 2a$.', 0.5, 'Ví dụ: 0,5', '$\\sin 2a = 2\\sin a\\cos a$.', '$2\\cdot\\dfrac{1}{4} = 0,5$.'),
+          sh('q17', 'TH', 'Cho $\\tan a = \\dfrac{1}{2}$. Tính $\\tan 2a$ (làm tròn 2 chữ số).', 1.33, 'Ví dụ: 1,33', '$\\dfrac{2\\cdot 0,5}{1 - 0,25} = \\dfrac{4}{3}$.', '$1,33$.'),
+          sh('q18', 'TH', 'Cho $\\cos 2a = \\dfrac{1}{3}$. Tính $\\cos^2 a$ (làm tròn 2 chữ số).', 0.67, 'Ví dụ: 0,67', '$\\cos^2 a = \\dfrac{1 + \\cos 2a}{2}$.', '$\\dfrac{2}{3} \\approx 0,67$.'),
+          tf('q19', 'TH', 'Xét tính đúng/sai:', [
+            ['$\\sin 4a = 2\\sin 2a\\cos 2a$.', true, 'Đúng.'],
+            ['$\\cos 2a = \\cos^2 a + \\sin^2 a$.', false, 'Sai! Phải là $\\cos^2 a - \\sin^2 a$.'],
+            ['$(\\sin a + \\cos a)^2 = 1 + \\sin 2a$.', true, 'Đúng.'],
+            ['$(\\sin a - \\cos a)^2 = 1 - \\sin 2a$.', true, 'Đúng.']
+          ], 'Nhớ hằng đẳng thức lượng giác.'),
+          mt('q20', 'NB', 'Nối đúng công thức cộng:', [
+            ['$\\sin(a + b)$', 'sin a cos b + cos a sin b'],
+            ['$\\sin(a - b)$', 'sin a cos b − cos a sin b'],
+            ['$\\cos(a + b)$', 'cos a cos b − sin a sin b'],
+            ['$\\cos(a - b)$', 'cos a cos b + sin a sin b']
+          ], '4 công thức cộng cơ bản.')
+        ]
+      },
+      {
+        id: 'b03', ch: 'c1', kind: 'lesson', num: 'B3',
+        title: 'Bài 3: Hàm số lượng giác',
+        desc: 'Tập xác định, tập giá trị, tính chẵn/lẻ, chu kì tuần hoàn & đồ thị.',
+        theory: [
+          { t: 'Bảng tổng hợp 4 hàm số lượng giác', b: '• <b>$y = \\sin x$</b>: TXĐ $\\mathbb{R}$, TGT $[-1; 1]$, hàm <b>lẻ</b>, chu kì $T = 2\\pi$.<br/>• <b>$y = \\cos x$</b>: TXĐ $\\mathbb{R}$, TGT $[-1; 1]$, hàm <b>chẵn</b>, chu kì $T = 2\\pi$.<br/>• <b>$y = \\tan x$</b>: $x \\ne \\dfrac{\\pi}{2}+k\\pi$, TGT $\\mathbb{R}$, hàm <b>lẻ</b>, chu kì $T = \\pi$.<br/>• <b>$y = \\cot x$</b>: $x \\ne k\\pi$, TGT $\\mathbb{R}$, hàm <b>lẻ</b>, chu kì $T = \\pi$.' + SVG_SIN_GRAPH, tip: 'GTLN của $a\\sin x + b$ là $|a| + b$, GTNN là $-|a| + b$.' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Hàm số nào sau đây là hàm số <b>chẵn</b>?', ['$y = \\cos x$', '$y = \\sin x$', '$y = \\tan x$', '$y = \\cot x$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Chu kì tuần hoàn của hàm số $y = \\tan x$ là:', ['$\\pi$', '$2\\pi$', '$\\dfrac{\\pi}{2}$', '$4\\pi$'], 'A', '', 'Chọn <b>A</b>.'),
+          sh('q3', 'TH', 'Tìm giá trị lớn nhất của hàm số $y = 3\\sin x + 2$.', 5, 'Nhập số', '$\\max\\sin x = 1$.', '$3\\cdot 1 + 2 = 5$.'),
+          sh('q4', 'TH', 'Tìm giá trị nhỏ nhất của hàm số $y = 2\\cos x + 5$.', 3, 'Nhập số', '$\\min\\cos x = -1$.', '$2(-1) + 5 = 3$.'),
+          sh('q5', 'TH', 'Tìm giá trị lớn nhất của hàm số $y = -4\\sin x + 1$.', 5, 'Nhập số', 'Chú ý hệ số âm: $|-4| + 1$.', '$5$.'),
+          sh('q6', 'TH', 'Tìm giá trị nhỏ nhất của hàm số $y = \\sin^2 x + 3$.', 3, 'Nhập số', '$0 \\le \\sin^2 x \\le 1$.', '$0 + 3 = 3$.'),
+          mcq('q7', 'NB', 'Tập xác định của hàm số $y = \\tan x$ là:', ['$\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2}+k\\pi\\right\\}$', '$\\mathbb{R} \\setminus \\{k\\pi\\}$', '$\\mathbb{R}$', '$[-1; 1]$'], 'A', 'Mẫu $\\cos x \\ne 0$.', 'Chọn <b>A</b>.'),
+          tf('q8', 'NB', 'Xét tính đúng/sai về hàm số lượng giác:', [
+            ['Tập giá trị của $y = \\sin x$ là $[-1; 1]$.', true, 'Đúng.'],
+            ['Hàm $y = \\cos x$ tuần hoàn với chu kì $2\\pi$.', true, 'Đúng.'],
+            ['Hàm $y = \\tan x$ có tập giá trị là $[-1; 1]$.', false, 'Sai! Tập giá trị là $\\mathbb{R}$.'],
+            ['Hàm $y = \\sin x$ là hàm số lẻ.', true, 'Đúng.']
+          ], 'Xem lại bảng tổng hợp.'),
+          mt('q9', 'NB', 'Nối đúng mỗi hàm số với tính chẵn/lẻ & chu kì:', [
+            ['$y = \\sin x$', 'Lẻ, T = 2π'],
+            ['$y = \\cos x$', 'Chẵn, T = 2π'],
+            ['$y = \\tan x$', 'Lẻ, T = π'],
+            ['$y = \\cot x$', 'Lẻ, T = π']
+          ], 'Ôn nhanh Bài 3.'),
+          mcq('q10', 'NB', 'Tập xác định của hàm số $y = \\cot x$ là:', ['$\\mathbb{R} \\setminus \\{k\\pi\\}$', '$\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2}+k\\pi\\right\\}$', '$\\mathbb{R}$', '$[-1; 1]$'], 'A', 'Mẫu $\\sin x \\ne 0$.', 'Chọn <b>A</b>.'),
+          mcq('q11', 'NB', 'Tập giá trị của hàm số $y = \\cos x$ là:', ['$[-1; 1]$', '$\\mathbb{R}$', '$[0; 1]$', '$[-2; 2]$'], 'A', '$-1 \\le \\cos x \\le 1$.', 'Chọn <b>A</b>.'),
+          mcq('q12', 'NB', 'Hàm số nào sau đây có đồ thị đối xứng qua trục tung $Oy$?', ['$y = \\cos x$', '$y = \\sin x$', '$y = \\tan x$', '$y = \\cot x$'], 'A', 'Hàm số chẵn đối xứng qua $Oy$.', 'Chọn <b>A</b>.'),
+          mcq('q13', 'NB', 'Chu kì tuần hoàn của hàm số $y = \\cot x$ là:', ['$\\pi$', '$2\\pi$', '$\\dfrac{\\pi}{2}$', '$4\\pi$'], 'A', 'Giống $\\tan x$.', 'Chọn <b>A</b>.'),
+          sh('q14', 'TH', 'Tìm giá trị lớn nhất của hàm số $y = 2\\sin x + 7$.', 9, 'Nhập số', '$2\\cdot 1 + 7$.', '$9$.'),
+          sh('q15', 'TH', 'Tìm giá trị nhỏ nhất của hàm số $y = 5\\cos x - 2$.', -7, 'Nhập số', '$5(-1) - 2$.', '$-7$.'),
+          sh('q16', 'TH', 'Tìm giá trị lớn nhất của hàm số $y = 3\\cos^2 x + 4$.', 7, 'Nhập số', '$0 \\le \\cos^2 x \\le 1$.', '$3\\cdot 1 + 4 = 7$.'),
+          sh('q17', 'TH', 'Tìm giá trị nhỏ nhất của hàm số $y = 4 - 2\\sin^2 x$.', 2, 'Nhập số', 'Nhỏ nhất khi $\\sin^2 x = 1$.', '$4 - 2 = 2$.'),
+          sh('q18', 'TH', 'Tìm giá trị lớn nhất của hàm số $y = \\sin 2x + 3$.', 4, 'Nhập số', '$\\max\\sin 2x = 1$.', '$1 + 3 = 4$.'),
+          tf('q19', 'TH', 'Xét tính đúng/sai:', [
+            ['Đồ thị $y = \\sin x$ đối xứng qua gốc tọa độ $O$.', true, 'Hàm lẻ đúng.'],
+            ['Hàm số $y = \\sin 2x$ có chu kì $T = \\pi$.', true, '$T = \\dfrac{2\\pi}{2} = \\pi$.'],
+            ['Hàm số $y = \\cos 2x$ là hàm số lẻ.', false, 'Sai! Vẫn là hàm số chẵn.'],
+            ['Hàm số $y = \\tan x$ có chu kì $T = \\pi$.', true, 'Đúng.']
+          ], 'Ôn kỹ chu kì $T = \\dfrac{2\\pi}{|\\omega|}$.'),
+          mt('q20', 'TH', 'Nối đúng mỗi hàm số với tập giá trị của nó:', [
+            ['$y = \\sin x$', '[−1; 1]'],
+            ['$y = 2\\cos x$', '[−2; 2]'],
+            ['$y = \\sin x + 3$', '[2; 4]'],
+            ['$y = \\tan x$', 'ℝ']
+          ], 'Ôn nhanh tìm TGT.')
+        ]
+      },
+      {
+        id: 'b04', ch: 'c1', kind: 'lesson', num: 'B4',
+        title: 'Bài 4: Phương trình lượng giác cơ bản',
+        desc: 'Công thức nghiệm chuẩn & trường hợp đặc biệt của sin, cos, tan, cot.',
+        theory: [
+          { t: '4 phương trình cơ bản & đặc biệt', b: '• $\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = \\pi - \\alpha + k2\\pi$.<br/>• $\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi$.<br/>• $\\tan x = \\tan\\alpha \\Leftrightarrow x = \\alpha + k\\pi$.<br/>• $\\cot x = \\cot\\alpha \\Leftrightarrow x = \\alpha + k\\pi$ ($k \\in \\mathbb{Z}$).<br/>• <b>Đặc biệt:</b> $\\sin x=0\\Leftrightarrow x=k\\pi$; $\\cos x=0\\Leftrightarrow x=\\dfrac{\\pi}{2}+k\\pi$; $\\sin x=1\\Leftrightarrow x=\\dfrac{\\pi}{2}+k2\\pi$; $\\cos x=1\\Leftrightarrow x=k2\\pi$.', tip: 'Phương trình $\\sin x = m$ và $\\cos x = m$ có nghiệm khi và chỉ khi <b>$-1 \\le m \\le 1$</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Phương trình $\\cos x = 2$ có bao nhiêu nghiệm thực?', ['0 (vô nghiệm)', '1', '2', 'Vô số'], 'A', 'Vì $|2| &gt; 1$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Nghiệm của phương trình $\\sin x = 1$ là:', ['$x = \\dfrac{\\pi}{2} + k2\\pi$', '$x = k2\\pi$', '$x = \\pi + k2\\pi$', '$x = k\\pi$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q3', 'TH', 'Nghiệm của phương trình $\\tan x = 1$ là:', ['$x = \\dfrac{\\pi}{4} + k\\pi$', '$x = \\dfrac{\\pi}{4} + k2\\pi$', '$x = \\pm\\dfrac{\\pi}{4} + k2\\pi$', '$x = \\dfrac{\\pi}{3} + k\\pi$'], 'A', 'Chu kì của $\\tan$ là $\\pi$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Nghiệm của phương trình $\\cos x = 0$ là:', ['$x = \\dfrac{\\pi}{2} + k\\pi$', '$x = k\\pi$', '$x = k2\\pi$', '$x = \\pi + k2\\pi$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q5', 'TH', 'Phương trình $\\sin x = \\dfrac{1}{2}$ có họ nghiệm là:', ['$x = \\dfrac{\\pi}{6}+k2\\pi$ và $x = \\dfrac{5\\pi}{6}+k2\\pi$', '$x = \\pm\\dfrac{\\pi}{6}+k2\\pi$', '$x = \\dfrac{\\pi}{3}+k2\\pi$', '$x = \\dfrac{\\pi}{6}+k\\pi$'], 'A', 'Hai nghiệm bù nhau.', 'Chọn <b>A</b>.'),
+          sh('q6', 'TH', 'Tìm số nghiệm của phương trình $\\sin x = 0$ trên đoạn $[0; 2\\pi]$.', 3, 'Nhập số', 'Liệt kê $0;\\ \\pi;\\ 2\\pi$.', 'Có <b>3</b> nghiệm.'),
+          sh('q7', 'TH', 'Tìm số nghiệm của phương trình $\\cos x = 1$ trên đoạn $[0; 4\\pi]$.', 3, 'Nhập số', 'Liệt kê $0;\\ 2\\pi;\\ 4\\pi$.', 'Có <b>3</b> nghiệm.'),
+          tf('q8', 'NB', 'Xét tính đúng/sai:', [
+            ['$\\sin x = -2$ vô nghiệm.', true, 'Đúng.'],
+            ['$\\tan x = 100$ luôn có nghiệm thực.', true, 'Đúng vì TGT của $\\tan x$ là $\\mathbb{R}$.'],
+            ['$\\cos x = -1 \\Leftrightarrow x = \\pi + k2\\pi$.', true, 'Đúng.'],
+            ['$\\sin x = 0 \\Leftrightarrow x = k2\\pi$.', false, 'Sai! Phải là $x = k\\pi$.']
+          ], 'Ôn kỹ điều kiện có nghiệm.'),
+          mt('q9', 'NB', 'Nối đúng phương trình với họ nghiệm tương ứng:', [
+            ['$\\sin x = 0$', 'x = kπ'],
+            ['$\\cos x = 0$', 'x = π/2 + kπ'],
+            ['$\\cos x = 1$', 'x = k2π'],
+            ['$\\cos x = -1$', 'x = π + k2π']
+          ], '4 trường hợp đặc biệt hay thi nhất.'),
+          mcq('q10', 'NB', 'Phương trình $\\sin x = -1$ có họ nghiệm là:', ['$x = -\\dfrac{\\pi}{2} + k2\\pi$', '$x = \\dfrac{\\pi}{2} + k2\\pi$', '$x = \\pi + k2\\pi$', '$x = k\\pi$'], 'A', 'Điểm biểu diễn ở $(0; -1)$.', 'Chọn <b>A</b>.'),
+          mcq('q11', 'NB', 'Phương trình $\\cot x = 0$ có họ nghiệm là:', ['$x = \\dfrac{\\pi}{2} + k\\pi$', '$x = k\\pi$', '$x = k2\\pi$', '$x = \\dfrac{\\pi}{4} + k\\pi$'], 'A', '$\\cos x = 0$.', 'Chọn <b>A</b>.'),
+          mcq('q12', 'TH', 'Nghiệm của phương trình $\\cos x = \\dfrac{1}{2}$ là:', ['$x = \\pm\\dfrac{\\pi}{3} + k2\\pi$', '$x = \\pm\\dfrac{\\pi}{6} + k2\\pi$', '$x = \\dfrac{\\pi}{3} + k\\pi$', '$x = \\dfrac{2\\pi}{3} + k2\\pi$'], 'A', '$\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$.', 'Chọn <b>A</b>.'),
+          mcq('q13', 'TH', 'Phương trình $\\tan x = \\sqrt{3}$ có họ nghiệm là:', ['$x = \\dfrac{\\pi}{3} + k\\pi$', '$x = \\dfrac{\\pi}{6} + k\\pi$', '$x = \\dfrac{\\pi}{3} + k2\\pi$', '$x = \\pm\\dfrac{\\pi}{3} + k\\pi$'], 'A', '$\\tan\\dfrac{\\pi}{3} = \\sqrt{3}$.', 'Chọn <b>A</b>.'),
+          sh('q14', 'TH', 'Số nghiệm của phương trình $\\cos x = 0$ trên đoạn $[0; 2\\pi]$ là:', 2, 'Nhập số', 'Liệt kê $\\dfrac{\\pi}{2};\\ \\dfrac{3\\pi}{2}$.', 'Có <b>2</b> nghiệm.'),
+          sh('q15', 'TH', 'Số nghiệm của phương trình $\\sin x = 1$ trên đoạn $[0; 3\\pi]$ là:', 2, 'Nhập số', 'Liệt kê $\\dfrac{\\pi}{2};\\ \\dfrac{5\\pi}{2}$.', 'Có <b>2</b> nghiệm.'),
+          sh('q16', 'TH', 'Số nghiệm của phương trình $\\tan x = 0$ trên đoạn $[0; 2\\pi]$ là:', 3, 'Nhập số', 'Liệt kê $0;\\ \\pi;\\ 2\\pi$.', 'Có <b>3</b> nghiệm.'),
+          sh('q17', 'TH', 'Nghiệm dương nhỏ nhất của $\\sin x = \\dfrac{1}{2}$ có dạng $\\dfrac{\\pi}{a}$. Tìm $a$.', 6, 'Nhập số', '$\\sin\\dfrac{\\pi}{6} = \\dfrac{1}{2}$.', '$a = 6$.'),
+          sh('q18', 'VD', 'Tìm số nghiệm của $\\sin 2x = 0$ trên đoạn $[0; \\pi]$.', 3, 'Nhập số', '$2x \\in [0; 2\\pi] \\Rightarrow 2x = 0;\\ \\pi;\\ 2\\pi$.', 'Có <b>3</b> nghiệm: $0;\\ \\dfrac{\\pi}{2};\\ \\pi$.'),
+          tf('q19', 'TH', 'Xét tính đúng/sai về điều kiện có nghiệm:', [
+            ['$\\cos x = m$ có nghiệm khi $|m| \\le 1$.', true, 'Đúng.'],
+            ['$\\sin x = \\dfrac{\\sqrt{5}}{2}$ có nghiệm thực.', false, 'Sai! $\\dfrac{\\sqrt{5}}{2} \\approx 1,12 &gt; 1$.'],
+            ['$\\cot x = -5$ luôn có nghiệm thực.', true, 'Đúng vì TGT của $\\cot x$ là $\\mathbb{R}$.'],
+            ['$\\tan x = 0 \\Leftrightarrow x = k\\pi$.', true, 'Đúng.']
+          ], 'Chú ý điều kiện $|m| \\le 1$.'),
+          mt('q20', 'NB', 'Nối đúng phương trình với nghiệm dương nhỏ nhất:', [
+            ['$\\sin x = 1$', 'π/2'],
+            ['$\\cos x = 0$', 'π/2'],
+            ['$\\tan x = 1$', 'π/4'],
+            ['$\\cos x = \\dfrac{1}{2}$', 'π/3']
+          ], 'Bảng giá trị lượng giác quen thuộc.')
+        ]
+      },
+
+      /* ==================== CHƯƠNG II: DÃY SỐ, CSC, CSN ==================== */
+      {
+        id: 'b05', ch: 'c2', kind: 'lesson', num: 'B5',
+        title: 'Bài 5: Dãy số',
+        desc: 'Số hạng tổng quát, truy hồi, dãy tăng/giảm và dãy số bị chặn.',
+        theory: [
+          { t: 'Cách cho dãy số & Tính đơn điệu', b: '• <b>3 cách cho dãy số:</b> công thức số hạng tổng quát $u_n$, công thức truy hồi ($u_1$ và $u_{n+1}$ theo $u_n$), hoặc mô tả.<br/>• Dãy $(u_n)$ <b>tăng</b> nếu $u_{n+1} - u_n &gt; 0\\ \\forall n \\in \\mathbb{N}^*$.<br/>• Dãy $(u_n)$ <b>giảm</b> nếu $u_{n+1} - u_n &lt; 0\\ \\forall n \\in \\mathbb{N}^*$.', tip: 'Muốn xét tăng/giảm nhanh: tính hiệu $u_{n+1} - u_n$ (hoặc với dãy dương thì so sánh thương $\\dfrac{u_{n+1}}{u_n}$ với $1$).' },
+          { t: 'Dãy số bị chặn', b: '• <b>Bị chặn trên:</b> $\\exists M:\\ u_n \\le M\\ \\forall n \\in \\mathbb{N}^*$.<br/>• <b>Bị chặn dưới:</b> $\\exists m:\\ u_n \\ge m\\ \\forall n \\in \\mathbb{N}^*$.<br/>• <b>Bị chặn:</b> vừa bị chặn trên vừa bị chặn dưới ($m \\le u_n \\le M$).', tip: 'Dãy $\\dfrac{1}{n}$ và $\\sin n$ là 2 ví dụ kinh điển của <b>dãy bị chặn</b>!' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Cho dãy số $u_n = 2n + 3$. Tính số hạng thứ $5$ ($u_5$).', 13, 'Nhập số', 'Thay $n = 5$.', '$2\\cdot 5 + 3 = 13$.'),
+          sh('q2', 'NB', 'Cho dãy số $u_n = n^2 - 1$. Tính $u_4$.', 15, 'Nhập số', 'Thay $n = 4$.', '$16 - 1 = 15$.'),
+          sh('q3', 'NB', 'Cho dãy truy hồi $u_1 = 2,\\ u_{n+1} = u_n + 4$. Tính $u_3$.', 10, 'Nhập số', '$u_2 = 6 \\Rightarrow u_3 = 10$.', '$10$.'),
+          mcq('q4', 'NB', 'Dãy số $u_n = \\dfrac{1}{n}$ là dãy số:', ['Giảm và bị chặn', 'Tăng và bị chặn', 'Không tăng không giảm', 'Chỉ tăng'], 'A', '$u_{n+1} &lt; u_n$ và $0 &lt; u_n \\le 1$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Dãy số $u_n = 3n + 1$ là dãy số:', ['Tăng', 'Giảm', 'Bị chặn trên', 'Hằng'], 'A', '$u_{n+1} - u_n = 3 &gt; 0$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'TH', 'Số hạng thứ $3$ của dãy $u_n = (-1)^n \\cdot 2n$ là:', ['$-6$', '$6$', '$-3$', '$3$'], 'A', 'Thay $n = 3$.', '$(-1)^3 \\cdot 6 = -6$. Chọn <b>A</b>.'),
+          sh('q7', 'TH', 'Dãy $u_n = \\dfrac{2n + 1}{n}$ có số hạng đầu tiên $u_1$ bằng:', 3, 'Nhập số', 'Thay $n = 1$.', '$\\dfrac{3}{1} = 3$.'),
+          sh('q8', 'TH', 'Cho $u_n = 2^n - 1$. Số hạng $u_k = 31$ ứng với $k$ bằng:', 5, 'Nhập số', '$2^k = 32$.', '$k = 5$.'),
+          mcq('q9', 'TH', 'Dãy số nào sau đây bị chặn trên bởi $1$?', ['$u_n = \\sin n$', '$u_n = 2n$', '$u_n = n^2$', '$u_n = 2^n$'], 'A', '$-1 \\le \\sin n \\le 1$.', 'Chọn <b>A</b>.'),
+          tf('q10', 'NB', 'Xét tính đúng/sai với dãy số $(u_n)$:', [
+            ['Dãy $u_n = n + 5$ là dãy tăng.', true, 'Đúng.'],
+            ['Dãy $u_n = -n$ là dãy giảm.', true, 'Đúng.'],
+            ['Dãy $u_n = \\cos n$ bị chặn trên đoạn $[-1; 1]$.', true, 'Đúng.'],
+            ['Dãy $u_n = (-1)^n$ là dãy tăng.', false, 'Sai! Dãy đan dấu $-1; 1; -1; 1$.']
+          ], 'Xem lại định nghĩa tăng/giảm và bị chặn.'),
+          mt('q11', 'NB', 'Nối đúng mỗi dãy số với tính chất của nó:', [
+            ['$u_n = 2n$', 'Tăng, bị chặn dưới'],
+            ['$u_n = -3n$', 'Giảm, bị chặn trên'],
+            ['$u_n = \\dfrac{1}{n}$', 'Giảm và bị chặn'],
+            ['$u_n = 5$', 'Dãy hằng']
+          ], 'Ôn nhanh Bài 5.'),
+          sh('q12', 'TH', 'Cho dãy truy hồi $u_1 = 1,\\ u_{n+1} = 2u_n + 1$. Tính $u_4$.', 15, 'Nhập số', '$u_2 = 3,\\ u_3 = 7$.', '$u_4 = 15$.')
+        ]
+      },
+      {
+        id: 'b06', ch: 'c2', kind: 'lesson', num: 'B6',
+        title: 'Bài 6: Cấp số cộng (CSC)',
+        desc: 'Công sai d, số hạng tổng quát uₙ, tổng Sₙ và tính chất 3 số hạng liên tiếp.',
+        theory: [
+          { t: '3 công thức vàng của CSC', b: '• $u_{n+1} = u_n + d$ ($d$ là công sai).<br/>• <b>Số hạng tổng quát:</b> $u_n = u_1 + (n - 1)d$.<br/>• <b>Tổng $n$ số hạng đầu:</b> $$S_n = \\dfrac{n(u_1 + u_n)}{2} = \\dfrac{n[2u_1 + (n - 1)d]}{2}$$', tip: 'Mẹo tính nhanh: $u_m - u_k = (m - k)d \\Rightarrow d = \\dfrac{u_m - u_k}{m - k}$.' },
+          { t: 'Tính chất 3 số hạng liên tiếp', b: '• Ba số $a, b, c$ theo thứ tự lập thành CSC khi và chỉ khi <b>$a + c = 2b$</b> (số ở giữa là trung bình cộng hai số bên cạnh).', tip: 'Cấp số cộng tăng khi $d &gt; 0$, giảm khi $d &lt; 0$, hằng khi $d = 0$.' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'CSC có $u_1 = 2,\\ d = 3$. Tính $u_5$.', 14, 'Nhập số', '$u_5 = u_1 + 4d$.', '$2 + 12 = 14$.'),
+          sh('q2', 'TH', 'CSC có $u_1 = 1,\\ d = 2$. Tính tổng $S_5$.', 25, 'Nhập số', '$u_5 = 9 \\Rightarrow S_5 = \\dfrac{5(1+9)}{2}$.', '$25$.'),
+          mcq('q3', 'NB', 'Cho CSC $(u_n)$ có $u_2 = 5$ và $u_3 = 9$. Công sai $d$ bằng:', ['$4$', '$-4$', '$14$', '$3$'], 'A', '$d = u_3 - u_2$.', 'Chọn <b>A</b>.'),
+          sh('q4', 'NB', 'CSC có $u_1 = 10,\\ d = -2$. Tính $u_4$.', 4, 'Nhập số', '$10 + 3(-2)$.', '$4$.'),
+          sh('q5', 'TH', 'CSC có $u_1 = 3,\\ u_6 = 18$. Tìm công sai $d$.', 3, 'Nhập số', '$d = \\dfrac{18 - 3}{5}$.', '$3$.'),
+          sh('q6', 'TH', 'CSC có $u_1 = 4,\\ u_{10} = 22$. Tính tổng $S_{10}$.', 130, 'Nhập số', '$\\dfrac{10(4+22)}{2}$.', '$130$.'),
+          mcq('q7', 'NB', 'Dãy số nào dưới đây là một cấp số cộng?', ['$2; 5; 8; 11$', '$1; 2; 4; 8$', '$1; 3; 9; 27$', '$2; 4; 5; 9$'], 'A', 'Hiệu 2 số liên tiếp không đổi.', 'Chọn <b>A</b> ($d = 3$).'),
+          sh('q8', 'TH', 'Ba số $2; x; 10$ lập thành CSC. Tìm $x$.', 6, 'Nhập số', '$2x = 2 + 10$.', '$x = 6$.'),
+          sh('q9', 'TH', 'CSC có $u_3 = 7,\\ u_7 = 19$. Tìm công sai $d$.', 3, 'Nhập số', '$4d = 19 - 7$.', '$d = 3$.'),
+          sh('q10', 'VD', 'Tổng 100 số tự nhiên chẵn dương đầu tiên là $2 + 4 + \\dots + 200$. Giá trị bằng:', 10100, 'Nhập số', '$S_{100} = \\dfrac{100(2 + 200)}{2}$.', '$10100$.'),
+          tf('q11', 'NB', 'Xét tính đúng/sai với cấp số cộng $(u_n)$:', [
+            ['$u_n = u_1 + (n - 1)d$.', true, 'Đúng.'],
+            ['$u_{n+1} - u_n = d$ không đổi.', true, 'Đúng.'],
+            ['CSC có $d = 0$ không phải là CSC.', false, 'Sai! Đó là dãy hằng (vẫn là CSC).'],
+            ['$u_1 + u_3 = 2u_2$.', true, 'Đúng.']
+          ], 'Xem lại tính chất CSC.'),
+          mt('q12', 'NB', 'Nối đúng mỗi công thức CSC:', [
+            ['Công sai $d$', 'uₙ₊₁ − uₙ'],
+            ['Số hạng tổng quát $u_n$', 'u₁ + (n−1)d'],
+            ['Tổng $S_n$', 'n(u₁ + uₙ)/2'],
+            ['3 số liên tiếp $a, b, c$', 'a + c = 2b']
+          ], '4 công thức vàng của Bài 6.'),
+          mcq('q13', 'NB', 'CSC có $u_1 = -2,\\ d = 3$. Số hạng $u_2$ bằng:', ['$1$', '$-5$', '$6$', '$-6$'], 'A', '$u_2 = u_1 + d$.', '$-2 + 3 = 1$. Chọn <b>A</b>.'),
+          mcq('q14', 'NB', 'CSC có $u_1 = 4,\\ u_2 = 1$. Công sai $d$ bằng:', ['$-3$', '$3$', '$5$', '$-5$'], 'A', '$d = u_2 - u_1$.', '$1 - 4 = -3$. Chọn <b>A</b>.'),
+          sh('q15', 'TH', 'CSC có $u_1 = 1,\\ d = 5$. Tính $u_7$.', 31, 'Nhập số', '$1 + 6\\cdot 5$.', '$31$.'),
+          sh('q16', 'TH', 'CSC có $u_1 = 2,\\ d = 3$. Số $29$ là số hạng thứ mấy?', 10, 'Nhập số', '$2 + (n - 1)\\cdot 3 = 29$.', '$n = 10$.'),
+          sh('q17', 'TH', 'Tính tổng $S_8$ của CSC có $u_1 = 3,\\ d = 2$.', 80, 'Nhập số', '$u_8 = 17 \\Rightarrow S_8 = \\dfrac{8(3+17)}{2}$.', '$80$.'),
+          sh('q18', 'TH', 'Ba số $x; 7; 11$ lập thành CSC. Tìm $x$.', 3, 'Nhập số', '$x + 11 = 14$.', '$x = 3$.'),
+          tf('q19', 'TH', 'Cho CSC có $u_1 = 2,\\ d = 4$. Xét đúng/sai:', [
+            ['$u_2 = 6$.', true, 'Đúng.'],
+            ['$u_5 = 18$.', true, '$2 + 4\\cdot 4 = 18$.'],
+            ['$S_3 = 18$.', true, '$2 + 6 + 10 = 18$.'],
+            ['Dãy $(u_n)$ là dãy giảm.', false, 'Sai! $d = 4 &gt; 0$ nên dãy tăng.']
+          ], 'Kiểm tra từng công thức.'),
+          mt('q20', 'TH', 'Nối đúng CSC với công sai $d$ tương ứng:', [
+            ['$1; 4; 7; 10$', 'd = 3'],
+            ['$10; 8; 6; 4$', 'd = −2'],
+            ['$5; 5; 5; 5$', 'd = 0'],
+            ['$-3; 2; 7; 12$', 'd = 5']
+          ], 'Lấy số sau trừ số trước.')
+        ]
+      },
+      {
+        id: 'b07', ch: 'c2', kind: 'lesson', num: 'B7',
+        title: 'Bài 7: Cấp số nhân (CSN)',
+        desc: 'Công bội q, số hạng tổng quát uₙ, tổng Sₙ và tính chất 3 số hạng liên tiếp.',
+        theory: [
+          { t: '3 công thức vàng của CSN', b: '• $u_{n+1} = u_n \\cdot q$ ($q$ là công bội).<br/>• <b>Số hạng tổng quát:</b> $u_n = u_1 \\cdot q^{n-1}$.<br/>• <b>Tổng $n$ số hạng đầu ($q \\ne 1$):</b> $$S_n = u_1 \\cdot \\dfrac{1 - q^n}{1 - q}$$', tip: 'Nếu $q = 1$ thì $S_n = n \\cdot u_1$. Mẹo tìm công bội: $\\dfrac{u_m}{u_k} = q^{m-k}$.' },
+          { t: 'Tính chất 3 số hạng liên tiếp', b: '• Ba số $a, b, c$ theo thứ tự lập thành CSN khi và chỉ khi <b>$a \\cdot c = b^2$</b> (bình phương số ở giữa bằng tích hai số bên cạnh).', tip: 'Đừng nhầm CSN ($u_n = u_1\\cdot q^{n-1}$) với CSC ($u_n = u_1 + (n-1)d$).' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'CSN có $u_1 = 3,\\ q = 2$. Tính $u_4$.', 24, 'Nhập số', '$u_4 = u_1\\cdot q^3$.', '$3\\cdot 8 = 24$.'),
+          sh('q2', 'TH', 'CSN có $u_1 = 2,\\ q = 3$. Tính tổng $S_3$.', 26, 'Nhập số', '$2 + 6 + 18$.', '$26$.'),
+          mcq('q3', 'NB', 'Cho CSN có $u_1 = 5,\\ u_2 = 15$. Công bội $q$ bằng:', ['$3$', '$10$', '$-3$', '$\\dfrac{1}{3}$'], 'A', '$q = \\dfrac{u_2}{u_1}$.', 'Chọn <b>A</b>.'),
+          sh('q4', 'NB', 'CSN có $u_1 = 16,\\ q = \\dfrac{1}{2}$. Tính $u_4$.', 2, 'Nhập số', '$16 \\cdot \\left(\\dfrac{1}{2}\\right)^3$.', '$2$.'),
+          mcq('q5', 'NB', 'Dãy số nào dưới đây là một cấp số nhân?', ['$1; 3; 9; 27$', '$1; 3; 5; 7$', '$2; 4; 6; 8$', '$1; 4; 9; 16$'], 'A', 'Tỉ số 2 số liên tiếp không đổi.', 'Chọn <b>A</b> ($q = 3$).'),
+          sh('q6', 'TH', 'Ba số dương $2; x; 18$ lập thành CSN. Tìm $x$.', 6, 'Nhập số', '$x^2 = 2\\cdot 18 = 36$.', '$x = 6$.'),
+          sh('q7', 'TH', 'CSN có $u_1 = 1,\\ q = 2$. Tính tổng $S_5$.', 31, 'Nhập số', '$1 + 2 + 4 + 8 + 16$.', '$31$.'),
+          sh('q8', 'TH', 'CSN có $u_2 = 6,\\ u_4 = 24$ ($q &gt; 0$). Tìm công bội $q$.', 2, 'Nhập số', '$q^2 = \\dfrac{24}{6} = 4$.', '$q = 2$.'),
+          tf('q9', 'NB', 'Xét tính đúng/sai với cấp số nhân $(u_n)$:', [
+            ['$u_n = u_1 \\cdot q^{n-1}$.', true, 'Đúng.'],
+            ['$u_1 \\cdot u_3 = u_2^2$.', true, 'Đúng.'],
+            ['Khi $q = 1$ thì $S_n = n\\cdot u_1$.', true, 'Đúng.'],
+            ['Dãy $1; -1; 1; -1$ không phải CSN.', false, 'Sai! Đó là CSN với $q = -1$.']
+          ], 'Chú ý CSN có $q$ âm.'),
+          mt('q10', 'NB', 'Nối đúng mỗi công thức CSN:', [
+            ['Công bội $q$', 'uₙ₊₁ / uₙ'],
+            ['Số hạng tổng quát $u_n$', 'u₁ · qⁿ⁻¹'],
+            ['Tổng $S_n\\ (q \\ne 1)$', 'u₁(1 − qⁿ)/(1 − q)'],
+            ['3 số liên tiếp $a, b, c$', 'a · c = b²']
+          ], '4 công thức vàng của Bài 7.'),
+          mcq('q11', 'NB', 'CSN có $u_1 = 4,\\ q = -2$. Số hạng $u_2$ bằng:', ['$-8$', '$8$', '$2$', '$-2$'], 'A', '$u_2 = u_1\\cdot q$.', 'Chọn <b>A</b>.'),
+          mcq('q12', 'NB', 'CSN có $u_1 = 10,\\ u_2 = 5$. Công bội $q$ bằng:', ['$\\dfrac{1}{2}$', '$2$', '$-5$', '$5$'], 'A', '$q = \\dfrac{u_2}{u_1}$.', 'Chọn <b>A</b>.'),
+          mcq('q13', 'TH', 'CSN có $u_1 = 2,\\ q = -1$. Số hạng $u_{10}$ bằng:', ['$-2$', '$2$', '$1$', '$-1$'], 'A', '$2\\cdot(-1)^9 = -2$.', 'Chọn <b>A</b>.'),
+          sh('q14', 'TH', 'CSN có $u_1 = 1,\\ q = 3$. Tính $u_5$.', 81, 'Nhập số', '$3^4 = 81$.', '$81$.'),
+          sh('q15', 'TH', 'CSN có $u_1 = 3,\\ q = 2$. Tính tổng $S_4$.', 45, 'Nhập số', '$3 + 6 + 12 + 24$.', '$45$.'),
+          sh('q16', 'TH', 'CSN có $u_1 = 5,\\ q = 1$. Tính tổng $S_{10}$.', 50, 'Nhập số', '$q = 1 \\Rightarrow S_n = n\\cdot u_1$.', '$10\\cdot 5 = 50$.'),
+          sh('q17', 'TH', 'Ba số dương $1; x; 9$ lập thành CSN. Tìm $x$.', 3, 'Nhập số', '$x^2 = 9$.', '$x = 3$.'),
+          sh('q18', 'VD', 'CSN có $u_1 = 2,\\ u_4 = 16$. Tìm công bội $q$.', 2, 'Nhập số', '$q^3 = \\dfrac{16}{2} = 8$.', '$q = 2$.'),
+          tf('q19', 'TH', 'Cho CSN có $u_1 = 3,\\ q = 2$. Xét đúng/sai:', [
+            ['$u_2 = 6$.', true, 'Đúng.'],
+            ['$u_3 = 12$.', true, 'Đúng.'],
+            ['$S_3 = 21$.', true, '$3 + 6 + 12 = 21$.'],
+            ['$u_1 + u_3 = 2u_2$.', false, 'Sai! Đó là tính chất của CSC, không phải CSN.']
+          ], 'Phân biệt rõ CSC và CSN.'),
+          mt('q20', 'TH', 'Nối đúng CSN với công bội $q$ tương ứng:', [
+            ['$1; 2; 4; 8$', 'q = 2'],
+            ['$8; 4; 2; 1$', 'q = 1/2'],
+            ['$2; -2; 2; -2$', 'q = −1'],
+            ['$1; 3; 9; 27$', 'q = 3']
+          ], 'Lấy số sau chia số trước.')
+        ]
+      },
+      {
+        id: 'tx2', ch: 'c2', kind: 'exam', num: 'Đề TX2', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương II (15 phút)',
+        desc: '6 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Cho $u_n = 3n - 1$. Tính $u_4$.', 11, 'Nhập số', '', '$12 - 1 = 11$.', 'b05'),
+          sh('q2', 'NB', 'CSC có $u_1 = 5,\\ d = 4$. Tính $u_3$.', 13, 'Nhập số', '', '$5 + 8 = 13$.', 'b06'),
+          sh('q3', 'TH', 'CSC có $u_1 = 2,\\ u_{10} = 20$. Tính $S_{10}$.', 110, 'Nhập số', '', '$\\dfrac{10(2+20)}{2} = 110$.', 'b06'),
+          sh('q4', 'NB', 'CSN có $u_1 = 2,\\ q = 3$. Tính $u_3$.', 18, 'Nhập số', '', '$2\\cdot 9 = 18$.', 'b07'),
+          sh('q5', 'TH', 'CSN có $u_1 = 1,\\ q = 2$. Tính $S_4$.', 15, 'Nhập số', '', '$1+2+4+8=15$.', 'b07'),
+          tf('q6', 'VD', 'Xét tính đúng/sai:', [
+            ['CSC có $u_n = u_1 + (n-1)d$.', true, 'Đúng.'],
+            ['CSN có $u_n = u_1\\cdot q^{n-1}$.', true, 'Đúng.'],
+            ['Dãy $1; 3; 5; 7$ là CSN.', false, 'Sai! Đó là CSC với $d = 2$.'],
+            ['Dãy $2; 4; 8; 16$ là CSN với $q = 2$.', true, 'Đúng.']
+          ], '', 'b06')
+        ]
+      },
+
+      /* ==================== CHƯƠNG III: THỐNG KÊ GHÉP NHÓM ==================== */
+      {
+        id: 'b08', ch: 'c3', kind: 'lesson', num: 'B8',
+        title: 'Bài 8: Mẫu số liệu ghép nhóm',
+        desc: 'Đọc bảng tần số ghép nhóm, giá trị đại diện cᵢ và cỡ mẫu n.',
+        theory: [
+          { t: 'Giá trị đại diện & cỡ mẫu', b: 'Với nhóm $[a_i; a_{i+1})$ có tần số $m_i$:<br/>• <b>Giá trị đại diện:</b> $c_i = \\dfrac{a_i + a_{i+1}}{2}$.<br/>• <b>Cỡ mẫu:</b> $n = m_1 + m_2 + \\dots + m_k$.', tip: 'Luôn kiểm tra tổng tần số các nhóm bằng đúng cỡ mẫu $n$.' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Tìm giá trị đại diện của nhóm $[20; 30)$.', 25, 'Nhập số', '$\\dfrac{20 + 30}{2}$.', '$25$.'),
+          sh('q2', 'NB', 'Ba nhóm có tần số $6; 10; 4$. Tính cỡ mẫu $n$.', 20, 'Nhập số', '$6 + 10 + 4$.', '$20$.')
+        ]
+      },
+      {
+        id: 'b09', ch: 'c3', kind: 'lesson', num: 'B9',
+        title: 'Bài 9: Các số đặc trưng đo xu thế trung tâm',
+        desc: 'Số trung bình x̄, mốt M₀, trung vị Mₑ và tứ phân vị Q₁, Q₂, Q₃.',
+        theory: [
+          { t: 'Số trung bình & Tứ phân vị', b: '• <b>Số trung bình:</b> $$\\bar{x} = \\dfrac{m_1c_1 + m_2c_2 + \\dots + m_kc_k}{n}$$<br/>• <b>Trung vị $M_e = Q_2$</b> chia mẫu số liệu thành 2 phần bằng nhau ($50\\%$ mỗi bên).<br/>• <b>Mốt $M_o$</b> nằm trong nhóm có <b>tần số lớn nhất</b>.', tip: 'Đừng nhầm $M_o$ (tần số lớn nhất) với $M_e$ (vị trí chính giữa).' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Nhóm $[10; 20)$ có $m_1 = 4$, nhóm $[20; 30)$ có $m_2 = 6$. Tính $\\bar{x}$.', 21, 'Nhập số', '$\\dfrac{4\\cdot 15 + 6\\cdot 25}{10}$.', '$21$.'),
+          mcq('q2', 'NB', 'Nhóm chứa mốt $M_o$ là nhóm có:', ['Tần số lớn nhất', 'Giá trị nhỏ nhất', 'Giá trị lớn nhất', 'Tần số nhỏ nhất'], 'A', '', 'Chọn <b>A</b>.')
+        ]
+      },
+      {
+        id: 'tx3', ch: 'c3', kind: 'exam', num: 'Đề TX3', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương III (15 phút)',
+        desc: '4 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Giá trị đại diện của nhóm $[40; 50)$ là:', 45, 'Nhập số', '', '$45$.', 'b08'),
+          sh('q2', 'TH', 'Nhóm $[0; 10)$ tần số $2$, $[10; 20)$ tần số $8$. Tính $\\bar{x}$.', 13, 'Nhập số', '', '$\\dfrac{2\\cdot 5 + 8\\cdot 15}{10} = 13$.', 'b09'),
+          mcq('q3', 'NB', 'Tứ phân vị thứ hai $Q_2$ trùng với:', ['Trung vị $M_e$', 'Mốt $M_o$', 'Số trung bình', 'Cỡ mẫu $n$'], 'A', '', 'Chọn <b>A</b>.', 'b09'),
+          tf('q4', 'VD', 'Xét tính đúng/sai:', [
+            ['$c_i = \\dfrac{a_i + a_{i+1}}{2}$.', true, 'Đúng.'],
+            ['$Q_2 = M_e$.', true, 'Đúng.'],
+            ['Nhóm chứa mốt có tần số nhỏ nhất.', false, 'Sai! Phải là tần số lớn nhất.'],
+            ['Tổng các tần số bằng cỡ mẫu $n$.', true, 'Đúng.']
+          ], '', 'b08')
+        ]
+      },
+
+      /* ==================== CHƯƠNG IV: QUAN HỆ SONG SONG ==================== */
+      {
+        id: 'b10', ch: 'c4', kind: 'lesson', num: 'B10',
+        title: 'Bài 10–14: Đường thẳng và mặt phẳng song song',
+        desc: 'Giao tuyến, 2 đường thẳng song song, đường thẳng song song mặt phẳng, 2 mặt phẳng song song & phép chiếu.',
+        theory: [
+          { t: 'Quan hệ song song trong không gian', b: '• <b>Đường ∥ Mặt:</b> Nếu $d \\not\\subset (P)$ và $d \\parallel d\' \\subset (P) \\Rightarrow d \\parallel (P)$.<br/>• <b>Mặt ∥ Mặt:</b> Nếu $(P)$ chứa 2 đường thẳng <b>cắt nhau</b> cùng song song với $(Q) \\Rightarrow (P) \\parallel (Q)$.' + SVG_PYRAMID_B11, tip: 'Hai đường thẳng không cùng nằm trong một mặt phẳng gọi là <b>chéo nhau</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Qua 3 điểm không thẳng hàng xác định được bao nhiêu mặt phẳng?', ['1', '2', '3', 'Vô số'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Hai đường thẳng không có điểm chung và không đồng phẳng gọi là:', ['Chéo nhau', 'Song song', 'Cắt nhau', 'Trùng nhau'], 'A', '', 'Chọn <b>A</b>.'),
+          tf('q3', 'TH', 'Xét tính đúng/sai trong không gian:', [
+            ['Hai đường thẳng song song luôn đồng phẳng.', true, 'Đúng.'],
+            ['Hai đường thẳng phân biệt cùng song song với đường thứ 3 thì song song nhau.', true, 'Đúng.'],
+            ['Hai mặt phẳng không có điểm chung thì song song.', true, 'Đúng.'],
+            ['Mọi đường thẳng trong $(P)$ đều song song với mọi đường trong $(Q)$ khi $(P)\\parallel(Q)$.', false, 'Sai! Có thể chéo nhau.']
+          ], 'Ôn kỹ khái niệm chéo nhau vs song song.')
+        ]
+      },
+      {
+        id: 'tx4', ch: 'c4', kind: 'exam', num: 'Đề TX4', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương IV (15 phút)',
+        desc: '4 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          mcq('q1', 'NB', 'Số mặt của một hình chóp tứ giác $S.ABCD$ là:', ['5', '4', '6', '3'], 'A', '', '1 mặt đáy + 4 mặt bên = 5.', 'b10'),
+          mcq('q2', 'NB', 'Giao tuyến của hai mặt phẳng phân biệt (nếu có) là:', ['Một đường thẳng', 'Một điểm', 'Một đoạn thẳng', 'Một mặt phẳng'], 'A', '', 'Chọn <b>A</b>.', 'b10'),
+          mcq('q3', 'TH', 'Trong hình chóp $S.ABCD$ đáy hình bình hành, $AB$ song song với mặt phẳng nào?', ['$(SCD)$', '$(SAD)$', '$(SBC)$', '$(SAC)$'], 'A', '', 'Vì $AB \\parallel CD \\subset (SCD)$.', 'b10'),
+          tf('q4', 'VD', 'Xét tính đúng/sai:', [
+            ['Hai mặt phẳng phân biệt có 1 điểm chung thì có cả 1 đường thẳng chung.', true, 'Đúng.'],
+            ['Nếu $a \\parallel (P)$ và $b \\subset (P)$ thì luôn có $a \\parallel b$.', false, 'Sai! Có thể chéo nhau.'],
+            ['Phép chiếu song song giữ nguyên tính thẳng hàng.', true, 'Đúng.'],
+            ['Hình chóp tam giác có 4 đỉnh.', true, 'Đúng.']
+          ], '', 'b10')
+        ]
+      },
+
+      /* ==================== CHƯƠNG V: GIỚI HẠN & LIÊN TỤC ==================== */
+      {
+        id: 'b15', ch: 'c5', kind: 'lesson', num: 'B15',
+        title: 'Bài 15: Giới hạn của dãy số',
+        desc: 'Các giới hạn cơ bản và quy tắc chia bậc cao nhất của n.',
+        theory: [
+          { t: 'Quy tắc tính nhanh giới hạn dãy', b: '• $\\lim\\dfrac{1}{n^k} = 0\\ (k &gt; 0)$; &nbsp; $\\lim q^n = 0$ (nếu $|q| &lt; 1$).<br/>• Với phân thức bậc tử $=$ bậc mẫu: lấy <b>tỉ số hệ số bậc cao nhất</b>.<br/>• Bậc tử $&lt;$ bậc mẫu: giới hạn bằng <b>$0$</b>.', tip: 'Ví dụ: $\\lim\\dfrac{3n + 1}{n - 2} = \\dfrac{3}{1} = 3$.' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Tính giới hạn $\\lim\\dfrac{4n + 1}{2n - 3}$.', 2, 'Nhập số', 'Tỉ số hệ số bậc cao nhất $\\dfrac{4}{2}$.', '$2$.'),
+          sh('q2', 'NB', 'Tính $\\lim\\dfrac{5}{n^2 + 1}$.', 0, 'Nhập số', 'Bậc tử &lt; bậc mẫu.', '$0$.')
+        ]
+      },
+      {
+        id: 'b16', ch: 'c5', kind: 'lesson', num: 'B16',
+        title: 'Bài 16–17: Giới hạn hàm số & Hàm số liên tục',
+        desc: 'Tính giới hạn khi x → x₀, x → ±∞ và điều kiện liên tục tại 1 điểm.',
+        theory: [
+          { t: 'Điều kiện liên tục tại $x_0$', b: 'Hàm số $y = f(x)$ liên tục tại $x_0$ khi và chỉ khi: $$\\lim_{x \\to x_0} f(x) = f(x_0)$$<br/>• Hàm đa thức liên tục trên $\\mathbb{R}$.<br/>• Hàm phân thức liên tục trên từng khoảng xác định.', tip: 'Dạng $\\dfrac{0}{0}$: phân tích nhân tử $(x - x_0)$ rồi rút gọn trước khi thay số!' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Tính giới hạn $\\lim_{x \\to 2} (3x - 1)$.', 5, 'Nhập số', 'Thay trực tiếp $x = 2$.', '$3\\cdot 2 - 1 = 5$.'),
+          sh('q2', 'TH', 'Tính $\\lim_{x \\to 1} \\dfrac{x^2 - 1}{x - 1}$.', 2, 'Nhập số', 'Rút gọn $(x - 1)$ còn $x + 1$.', '$1 + 1 = 2$.')
+        ]
+      },
+      {
+        id: 'tx5', ch: 'c5', kind: 'exam', num: 'Đề TX5', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương V (15 phút)',
+        desc: '4 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Tính $\\lim\\dfrac{6n - 5}{3n + 1}$.', 2, 'Nhập số', '', '$\\dfrac{6}{3} = 2$.', 'b15'),
+          sh('q2', 'NB', 'Tính $\\lim_{x \\to 3} (x^2 - 4)$.', 5, 'Nhập số', '', '$9 - 4 = 5$.', 'b16'),
+          sh('q3', 'TH', 'Tính $\\lim_{x \\to 2} \\dfrac{x^2 - 4}{x - 2}$.', 4, 'Nhập số', '', 'Rút gọn còn $x + 2 \\Rightarrow 4$.', 'b16'),
+          mcq('q4', 'NB', 'Giá trị của $\\lim\\left(\\dfrac{1}{2}\\right)^n$ bằng:', ['$0$', '$1$', '$+\\infty$', '$\\dfrac{1}{2}$'], 'A', '', 'Vì $|q| = \\dfrac{1}{2} &lt; 1$.', 'b15')
+        ]
+      }
+    ];
+
+    /* ==================== TRẠNG THÁI, CHẤM BÀI & RENDER ==================== */
+    let state = loadState(), timerHandle = null, remainingSec = 0;
+    function getDefaultState() { return { activeTab: 'catalog', activeId: 'b01', expanded: { c1: true, c2: true, c3: false, c4: false, c5: false }, fontSize: 'md', studentName: '', studentClass: '11A1', progress: {}, examHistory: [] }; }
+    function loadState() { try { const r = localStorage.getItem(STORE_KEY); return r ? Object.assign(getDefaultState(), JSON.parse(r)) : getDefaultState(); } catch (e) { return getDefaultState(); } }
+    function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function ensureProg(id) { if (!state.progress[id]) state.progress[id] = { ans: {}, submitted: false, score: 0, right: 0, wrongRefs: [], shuffleMap: {} }; return state.progress[id]; }
+    function getModule(id) { return MODULES.find(m => m.id === id) || MODULES[0]; }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2800); }
+    function cycleFont() { const o = ['sm','md','lg']; state.fontSize = o[(o.indexOf(state.fontSize)+1)%3]; saveState(); showToast('Cỡ chữ: ' + state.fontSize.toUpperCase()); render(); }
+    function fontCls() { return state.fontSize === 'sm' ? 'text-xs' : (state.fontSize === 'lg' ? 'text-[15.5px]' : 'text-[13.5px]'); }
+    function stopExamTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } const b = document.getElementById('examTimerBar'); if (b) b.classList.add('hidden'); }
+    function startExamTimer(min, id) {
+      stopExamTimer(); remainingSec = (min || 15) * 60;
+      const b = document.getElementById('examTimerBar'), t = document.getElementById('examTimerText');
+      if (b) b.classList.remove('hidden');
+      const u = () => { if (t) t.textContent = String(Math.floor(remainingSec/60)).padStart(2,'0') + ':' + String(remainingSec%60).padStart(2,'0'); };
+      u();
+      timerHandle = setInterval(() => { remainingSec--; if (remainingSec <= 0) { stopExamTimer(); showToast('Hết giờ! Hệ thống tự nộp bài.'); submitExam(id); } else u(); }, 1000);
+    }
+    function openModule(id, tab) {
+      const m = getModule(id); state.activeId = id;
+      if (m.kind === 'exam') {
+        const p = ensureProg(id); state.activeTab = 'quiz';
+        if (!p.submitted) {
+          p.ans = {}; p.shuffleMap = {};
+          m.questions.forEach(q => { if (q.type === 'mcq') { const a = q.options.map((_, i) => i); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } p.shuffleMap[q.id] = a; } });
+          startExamTimer(m.durationMin || 15, id);
+        } else stopExamTimer();
+      } else { stopExamTimer(); state.activeTab = tab || 'theory'; }
+      saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goCatalog() { stopExamTimer(); state.activeTab = 'catalog'; saveState(); render(); }
+    function switchTab(t) { if (t !== 'quiz') stopExamTimer(); state.activeTab = t; saveState(); render(); }
+    function toggleCh(cid) { state.expanded[cid] = !state.expanded[cid]; saveState(); render(); }
+    function checkSingle(mid, qid) {
+      const m = getModule(mid), q = m.questions.find(x => x.id === qid); if (!q) return;
+      const p = ensureProg(mid), a = p.ans[qid] || {}; let ratio = 0;
+      if (q.type === 'mcq') { if (!a.val) { showToast('Hãy chọn 1 đáp án nhé!'); return; } ratio = a.val === q.correct ? 1 : 0; }
+      else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'); if (!raw) { showToast('Hãy nhập đáp số!'); return; } const num = Number(raw); ratio = (!isNaN(num) && Math.abs(num - Number(q.answer)) < 0.02) ? 1 : 0; }
+      else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); ratio = ok / q.items.length; }
+      else if (q.type === 'match') { let ok = 0, mm = a.match || {}; q.pairs.forEach((pr,i) => { if (mm[i] === pr[1]) ok++; }); ratio = ok / q.pairs.length; }
+      a.checked = true; a.ratio = ratio; p.ans[qid] = a; saveState();
+      showToast(ratio === 1 ? 'Chính xác tuyệt đối!' : (ratio > 0 ? 'Đúng ' + Math.round(ratio*100) + '%' : 'Chưa đúng — xem gợi ý nhé!'));
+      render();
+    }
+    function submitExam(eid) {
+      stopExamTimer(); const m = getModule(eid), p = ensureProg(eid); let pts = 0; const wr = new Set();
+      m.questions.forEach(q => {
+        const a = p.ans[q.id] || {}; let r = 0;
+        if (q.type === 'mcq') r = a.val === q.correct ? 1 : 0;
+        else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'), n = Number(raw); r = (raw !== '' && !isNaN(n) && Math.abs(n - Number(q.answer)) < 0.02) ? 1 : 0; }
+        else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); r = ok / q.items.length; }
+        a.checked = true; a.ratio = r; p.ans[q.id] = a; pts += r; if (r < 1 && q.ref) wr.add(q.ref);
+      });
+      const sc = Math.round(((pts / m.questions.length) * 10) * 4) / 4;
+      p.submitted = true; p.score = sc; p.right = Math.round(pts*10)/10; p.wrongRefs = Array.from(wr);
+      state.examHistory.unshift({ id: m.id, num: m.num, score: sc, date: new Date().toLocaleDateString('vi-VN') });
+      saveState(); showToast('Đã chấm điểm: ' + sc + ' / 10'); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function retakeExam(eid) { const p = ensureProg(eid); p.submitted = false; p.ans = {}; saveState(); openModule(eid, 'quiz'); }
+    function setMcq(mid, qid, l) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: l }); saveState(); render(); }
+    function setShort(mid, qid, v) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: v }); saveState(); }
+    function setTf(mid, qid, i, b) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.tf = Object.assign({}, a.tf||{}, { [i]: b }); p.ans[qid] = a; saveState(); render(); }
+    function setMatch(mid, qid, i, v) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.match = Object.assign({}, a.match||{}, { [i]: v }); p.ans[qid] = a; saveState(); }
+    function renderCatalog() {
+      let tq = 0, te = 0; MODULES.forEach(m => { tq += m.questions.length; if (m.kind === 'exam') te++; });
+      const chHtml = CHAPTERS.map(ch => {
+        const list = MODULES.filter(m => m.ch === ch.id), open = !!state.expanded[ch.id];
+        const items = list.map(m => {
+          const ex = m.kind === 'exam', p = ensureProg(m.id);
+          return '<button type="button" onclick="openModule(\''+m.id+'\')" class="w-full text-left p-3 rounded-2xl border '+(ex?'bg-rose-50 border-rose-200':'bg-white border-slate-200')+' flex items-center gap-3">'
+            + '<div class="w-11 h-11 rounded-xl flex items-center justify-center text-[11px] font-black shrink-0 '+(ex?'bg-rose-600 text-white':'bg-purple-100 text-purple-800')+'">'+m.num.replace('Đề ','')+'</div>'
+            + '<div class="min-w-0 flex-1"><div class="text-[13px] font-extrabold '+(ex?'text-rose-900':'text-slate-900')+'">'+m.title+'</div><div class="text-[11px] text-slate-500 truncate">'+m.questions.length+' câu • '+m.desc+'</div></div>'
+            + (ex && p.submitted ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">'+p.score+' đ</span>' : '<span class="text-slate-400 text-xs font-bold">→</span>')
+            + '</button>';
+        }).join('');
+        return '<div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"><button type="button" onclick="toggleCh(\''+ch.id+'\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between bg-purple-50/60"><div><div class="text-[10.5px] font-black text-purple-700">'+ch.code+'</div><div class="text-[13.5px] font-extrabold text-slate-900">'+ch.title+'</div><div class="text-[11px] text-slate-500">'+ch.sub+'</div></div><span class="text-xs font-black text-slate-500">'+(open?'▲':'▼')+'</span></button>'+(open?'<div class="p-3 space-y-2 border-t border-slate-100">'+items+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in"><div class="grid grid-cols-3 gap-2"><div class="bg-white border border-purple-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-purple-800">12</b><span class="text-[10px] font-bold text-slate-500">Mục học</span></div><div class="bg-white border border-rose-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-rose-600">'+te+'</b><span class="text-[10px] font-bold text-slate-500">Đề TX 15\'</span></div><div class="bg-white border border-emerald-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-emerald-700">'+tq+'</b><span class="text-[10px] font-bold text-slate-500">Câu hỏi</span></div></div>'+chHtml+'</div>';
+    }
+    function renderTheory(m) {
+      if (m.kind === 'exam') return '<div class="bg-white rounded-3xl p-5 text-center border border-slate-200 space-y-3 fade-in"><div class="text-3xl">⏱️</div><div class="font-black">'+m.title+'</div><button type="button" onclick="openModule(\''+m.id+'\',\'quiz\')" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-sm font-extrabold">Bắt đầu làm đề ngay</button></div>';
+      return '<div class="space-y-3 fade-in">'+(m.theory||[]).map((t,i)=>'<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2"><div class="inline-block px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10.5px] font-extrabold">Thẻ '+(i+1)+' • '+t.t+'</div><div class="'+fontCls()+' leading-relaxed text-slate-800">'+t.b+'</div>'+(t.tip?'<div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-[11.5px] text-amber-900"><b>💡 Mẹo nhớ:</b> '+t.tip+'</div>':'')+'</div>').join('')+'<button type="button" onclick="switchTab(\'quiz\')" class="w-full py-3.5 rounded-2xl bg-purple-700 text-white text-sm font-extrabold shadow-md">Sang phần Luyện tập ('+m.questions.length+' câu) →</button></div>';
+    }
+    function renderQuiz(m) {
+      const p = ensureProg(m.id), ex = m.kind === 'exam', lock = ex && !p.submitted;
+      const head = (ex && p.submitted)
+        ? '<div class="bg-gradient-to-br from-emerald-700 to-teal-600 text-white rounded-3xl p-4 text-center space-y-2"><div class="text-xs font-bold">KẾT QUẢ KIỂM TRA TX</div><div class="text-4xl font-black">'+p.score+'<span class="text-lg"> / 10</span></div><div class="text-xs">Đạt '+p.right+'/'+m.questions.length+' câu</div>'+(p.wrongRefs.length?'<div class="flex flex-wrap justify-center gap-1.5">'+p.wrongRefs.map(r=>'<button type="button" onclick="openModule(\''+r+'\',\'theory\')" class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">Ôn lại '+r.toUpperCase()+' →</button>').join('')+'</div>':'')+'<button type="button" onclick="retakeExam(\''+m.id+'\')" class="mt-1 px-4 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold">↺ Làm lại đề</button></div>'
+        : (ex ? '<div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs text-rose-900"><b>Chế độ kiểm tra:</b> Đã tạm khóa Gợi ý &amp; xáo đáp án A/B/C/D.</div>' : '');
+      const qs = m.questions.map((q,idx) => {
+        const a = p.ans[q.id]||{}, sc = !!a.checked; let body = '';
+        if (q.type === 'mcq') {
+          const L = ['A','B','C','D'], ord = (p.shuffleMap && p.shuffleMap[q.id]) ? p.shuffleMap[q.id] : q.options.map((_,i)=>i);
+          body = '<div class="space-y-2 mt-2">'+ord.map((oi,di)=>{ const ol=L[oi], sel=a.val===ol; let c='bg-slate-50 border-slate-200 text-slate-800'; if(sc && ol===q.correct) c='bg-emerald-50 border-emerald-500 text-emerald-900 font-bold'; else if(sc && sel) c='bg-rose-50 border-rose-400 text-rose-900'; else if(sel) c='bg-purple-50 border-purple-500 text-purple-900 font-bold'; return '<button type="button" '+(p.submitted?'disabled':'')+' onclick="setMcq(\''+m.id+'\',\''+q.id+'\',\''+ol+'\')" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs flex gap-2 items-center '+c+'"><span class="w-6 h-6 rounded-lg bg-white border flex items-center justify-center font-black shrink-0">'+L[di]+'</span><span>'+q.options[oi]+'</span></button>'; }).join('')+'</div>';
+        } else if (q.type === 'short') {
+          body = '<div class="mt-2"><input type="text" '+(p.submitted?'disabled':'')+' value="'+(a.val||'')+'" oninput="setShort(\''+m.id+'\',\''+q.id+'\',this.value)" placeholder="'+q.placeholder+'" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50"/></div>';
+        } else if (q.type === 'tf') {
+          const tm = a.tf||{};
+          body = '<div class="space-y-2 mt-2">'+q.items.map((it,i)=>{ const v=tm[i]; return '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs"><div><b>'+String.fromCharCode(97+i)+')</b> '+it[0]+'</div><div class="flex gap-2"><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',true)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===true?'bg-purple-600 text-white border-purple-600':'bg-white text-slate-700')+'">Đúng</button><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',false)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===false?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-700')+'">Sai</button></div>'+(sc?'<div class="text-[11px] font-semibold '+(v===it[1]?'text-emerald-700':'text-rose-700')+'">'+(v===it[1]?'✓ ':'✗ ')+it[2]+'</div>':'')+'</div>'; }).join('')+'</div>';
+        } else if (q.type === 'match') {
+          const mm = a.match||{}, rs = q.pairs.map(pr=>pr[1]);
+          body = '<div class="space-y-2 mt-2">'+q.pairs.map((pr,i)=>'<div class="p-2.5 rounded-xl bg-slate-50 border flex flex-col gap-1.5 text-xs"><div class="font-bold">'+pr[0]+'</div><select onchange="setMatch(\''+m.id+'\',\''+q.id+'\','+i+',this.value)" class="px-2.5 py-2 rounded-lg border bg-white text-xs"><option value="">— Chọn ý tương ứng —</option>'+rs.map(r=>'<option value="'+r+'" '+(mm[i]===r?'selected':'')+'>'+r+'</option>').join('')+'</select></div>').join('')+'</div>';
+        }
+        const bl = q.level==='NB'?'bg-emerald-100 text-emerald-800':(q.level==='TH'?'bg-purple-100 text-purple-800':'bg-amber-100 text-amber-800');
+        return '<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm"><div class="flex justify-between mb-1.5"><span class="text-[11px] font-black text-slate-500">CÂU '+(idx+1)+'</span><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold '+bl+'">'+q.level+'</span></div><div class="'+fontCls()+' font-semibold text-slate-900 leading-relaxed">'+q.prompt+'</div>'+body+(!ex?'<div class="mt-3 flex gap-2"><button type="button" onclick="checkSingle(\''+m.id+'\',\''+q.id+'\')" class="flex-1 py-2 rounded-xl bg-purple-700 text-white text-xs font-extrabold">Kiểm tra</button>'+(q.hint?'<button type="button" onclick="showToast(\'Gợi ý: '+q.hint.replace(/'/g,'')+'\')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">💡 Gợi ý</button>':'')+'</div>':'')+(sc&&q.sol?'<div class="mt-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900"><b>Giải nhanh:</b> '+q.sol+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in">'+head+qs+(lock?'<button type="button" onclick="submitExam(\''+m.id+'\')" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-sm font-extrabold shadow-md">📤 Nộp bài &amp; Chấm điểm (thang 10)</button>':'')+'</div>';
+    }
+    function renderResult() {
+      const h = state.examHistory.length===0 ? '<div class="text-xs text-slate-500 text-center py-4">Chưa có lịch sử làm Đề TX.</div>' : state.examHistory.map(x=>'<div class="flex justify-between p-2.5 rounded-xl bg-slate-50 border text-xs"><div><b>'+x.num+'</b> • <span class="text-slate-500">'+x.date+'</span></div><span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 font-black">'+x.score+' / 10</span></div>').join('');
+      return '<div class="space-y-3 fade-in"><div class="bg-white rounded-3xl p-4 border space-y-2.5"><div class="text-xs font-black text-slate-700">THÔNG TIN HỌC SINH</div><input type="text" value="'+(state.studentName||'')+'" oninput="state.studentName=this.value;saveState();" placeholder="Nhập họ và tên..." class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/><input type="text" value="'+(state.studentClass||'')+'" oninput="state.studentClass=this.value;saveState();" placeholder="Lớp (vd: 11A1)" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/></div><div class="bg-white rounded-3xl p-4 border space-y-2"><div class="text-xs font-black text-slate-700">LỊCH SỬ KIỂM TRA TX 15 PHÚT</div>'+h+'</div><button type="button" onclick="localStorage.removeItem(STORE_KEY);state=getDefaultState();render();showToast(\'Đã đặt lại tiến độ!\');" class="w-full py-2.5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold">↺ Đặt lại tiến độ trên máy</button></div>';
+    }
+    function renderMathIn(el) { if (!el || typeof renderMathInElement !== 'function') return; try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }); } catch (e) {} }
+    function render() {
+      const m = getModule(state.activeId), main = document.getElementById('appMain');
+      document.getElementById('headerTitle').textContent = state.activeTab==='catalog' ? 'Toán 11 — Tập 1 (KNTT)' : m.num+': '+m.title.replace(/^Bài \d+:\s*/,'');
+      document.getElementById('headerSub').textContent = state.activeTab==='catalog' ? 'Toán Thầy Minh • Tự học – Vươn xa' : (m.kind==='exam'?'Phòng kiểm tra TX • Thang 10':'Lý thuyết chuẩn SGK & bài tập thực chiến');
+      ['navCatalog','navTheory','navQuiz','navResult'].forEach(id=>document.getElementById(id).classList.remove('active'));
+      if (state.activeTab==='catalog') { document.getElementById('navCatalog').classList.add('active'); main.innerHTML = renderCatalog(); }
+      else if (state.activeTab==='theory') { document.getElementById('navTheory').classList.add('active'); main.innerHTML = renderTheory(m); }
+      else if (state.activeTab==='quiz') { document.getElementById('navQuiz').classList.add('active'); main.innerHTML = renderQuiz(m); }
+      else { document.getElementById('navResult').classList.add('active'); main.innerHTML = renderResult(); }
+      renderMathIn(main);
+    }
+    window.addEventListener('DOMContentLoaded', render);
+    window.addEventListener('load', () => renderMathIn(document.getElementById('appMain')));
+  </script>
+</body>
+</html>
