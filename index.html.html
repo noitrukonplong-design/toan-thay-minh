@@ -311,6 +311,17 @@
       flex-direction: column;
       gap: 12px;
     }
+    /* ================= THẺ KHỐI 10 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
+    .g10-card {
+      background: linear-gradient(135deg, #115e59 0%, #0d9488 65%, #14b8a6 100%);
+      border-radius: 22px;
+      padding: 15px 15px;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .g12-head {
       display: flex;
       align-items: center;
@@ -718,31 +729,31 @@
           </div>
         </div>
         <div class="g12-actions">
-          <button type="button" class="g12-btn" onclick="openApp('g11t1', false)">
+      <!-- Khối 10 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 đồng bộ Khối 11 & 12) -->
+      <div class="g10-card">
+        <div class="g12-head">
+          <div class="grade-num">10</div>
+          <div class="grade-info">
+            <h2>Toán 10 — Kết nối tri thức</h2>
+            <p>Mệnh đề, BPT, hệ thức lượng, vectơ, Oxy, tổ hợp &amp; xác suất</p>
+            <div class="chip-row">
+              <span class="chip gold">✓ 2 tập sạch</span>
+              <span class="chip">9 chương</span>
+              <span class="chip">200+ câu</span>
+            </div>
+          </div>
+        </div>
+        <div class="g12-actions">
+          <button type="button" class="g12-btn" onclick="openApp('g10t1', false)">
             Tập 1 • HK 1 →
-            <span>Chương I–V (Bài 1–17)</span>
+            <span>Chương I–V (Bài 1–14)</span>
           </button>
-          <button type="button" class="g12-btn" onclick="openApp('g11t2', false)">
+          <button type="button" class="g12-btn" onclick="openApp('g10t2', false)">
             Tập 2 • HK 2 →
-            <span>Chương VI–IX (Bài 18–33)</span>
+            <span>Chương VI–IX (Bài 15–27)</span>
           </button>
         </div>
       </div>
-
-      <!-- Khối 10 -->
-      <button type="button" class="grade-card g10" onclick="openApp('g10', false)">
-        <div class="grade-num">10</div>
-        <div class="grade-info">
-          <h2>Toán 10 — Kết nối tri thức</h2>
-          <p>Mệnh đề, vectơ, hàm số, tọa độ Oxy, tổ hợp &amp; XS</p>
-          <div class="chip-row">
-            <span class="chip">27 bài</span>
-            <span class="chip">9 chương</span>
-            <span class="chip">218+ câu</span>
-          </div>
-        </div>
-        <div class="grade-arrow">→</div>
-      </button>
 
       <!-- Lưới 4 điểm nổi bật -->
       <section class="features-grid">
@@ -788,7 +799,16 @@
             <button type="button" class="gv-btn g12b" onclick="openApp('g12t2', true)">Toán 12 Tập 2 (GV)</button>
             <button type="button" class="gv-btn g11b" onclick="openApp('g11t1', true)">Toán 11 Tập 1 (GV)</button>
             <button type="button" class="gv-btn g11b" onclick="openApp('g11t2', true)">Toán 11 Tập 2 (GV)</button>
-            <button type="button" class="gv-btn g10b" style="grid-column: span 2;" onclick="openApp('g10', true)">GV Khối 10</button>
+            <button type="button" class="gv-btn g10b" onclick="openApp('g10t1', true)">Toán 10 Tập 1 (GV)</button>
+            <button type="button" class="gv-btn g10b" onclick="openApp('g10t2', true)">Toán 10 Tập 2 (GV)</button>
+          </div>
+          <div class="gv-field">
+            <label for="u10t1">Link Toán 10 Tập 1 (mặc định <code>./toan10_tap1.html</code>)</label>
+            <input id="u10t1" type="text" placeholder="./toan10_tap1.html" />
+          </div>
+          <div class="gv-field">
+            <label for="u10t2">Link Toán 10 Tập 2 (mặc định <code>./toan10_tap2.html</code>)</label>
+            <input id="u10t2" type="text" placeholder="./toan10_tap2.html" />
           </div>
           <div class="gv-field">
             <label for="u10">Link Web App Toán 10 (<code>.../exec</code> hoặc <code>./toan10.html</code>)</label>
@@ -847,7 +867,8 @@
        Còn Khối 10, 11 thầy dán link /exec thật (hoặc dán trong Khu vực GV)
        ===================================================================== */
     const DEFAULT_APPS = {
-      g10: { title: 'Toán 10 Dễ Hiểu', url: 'DAN_LINK_EXEC_TOAN_10' },
+      g10t1: { title: 'Toán 10 — Tập 1 (HK 1)', url: './toan10_tap1.html' },
+      g10t2: { title: 'Toán 10 — Tập 2 (HK 2)', url: './toan10_tap2.html' },
       g11t1: { title: 'Toán 11 — Tập 1 (HK 1)', url: './toan11_tap1.html' },
       g11t2: { title: 'Toán 11 — Tập 2 (HK 2)', url: './toan11_tap2.html' },
       g12t1: { title: 'Toán 12 — Tập 1 (HK 1)', url: './toan12_tap1.html' },
@@ -892,7 +913,8 @@
       const open = body.classList.toggle('open');
       arrow.textContent = open ? '▲' : '▼';
       if (open) {
-        document.getElementById('u10').value = getAppUrl('g10').startsWith('DAN_LINK_') ? '' : getAppUrl('g10');
+        document.getElementById('u10t1').value = getAppUrl('g10t1');
+        document.getElementById('u10t2').value = getAppUrl('g10t2');
         document.getElementById('u11t1').value = getAppUrl('g11t1');
         document.getElementById('u11t2').value = getAppUrl('g11t2');
         document.getElementById('u12t1').value = getAppUrl('g12t1');
@@ -903,7 +925,8 @@
     function saveLinks() {
       try {
         const obj = {
-          g10: (document.getElementById('u10').value || '').trim(),
+          g10t1: (document.getElementById('u10t1').value || './toan10_tap1.html').trim(),
+          g10t2: (document.getElementById('u10t2').value || './toan10_tap2.html').trim(),
           g11t1: (document.getElementById('u11t1').value || './toan11_tap1.html').trim(),
           g11t2: (document.getElementById('u11t2').value || './toan11_tap2.html').trim(),
           g12t1: (document.getElementById('u12t1').value || './toan12_tap1.html').trim(),
