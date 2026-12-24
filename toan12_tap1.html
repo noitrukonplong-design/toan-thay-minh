@@ -555,7 +555,22 @@
             ['$y = \\dfrac{2x + 1}{x - 1}$', 'y = 2'],
             ['$y = \\dfrac{3x - 2}{x + 4}$', 'y = 3'],
             ['$y = \\dfrac{-x + 5}{x + 1}$', 'y = -1']
-          ], 'Tỉ số hệ số bậc cao nhất.')
+          ], 'Tỉ số hệ số bậc cao nhất.'),
+          mcq('q16', 'NB', 'Đường tiệm cận ngang của đồ thị $y = \\dfrac{-3x + 2}{x + 1}$ là:', ['$y = -3$', '$x = -1$', '$y = 2$', '$y = 3$'], 'A', 'Tỉ số hệ số của $x$ trên tử và mẫu: $\\dfrac{-3}{1}$.', 'TCN: $y = -3$. Chọn <b>A</b>.'),
+          sh('q17', 'TH', 'Đồ thị hàm số $y = \\dfrac{2x^2 - 3x + 1}{x - 2}$ có TCX là $y = ax + b$. Tính $a + b$.', 3, 'Nhập số', 'Thực hiện phép chia đa thức tử cho mẫu.', 'Thương là $2x + 1 \\Rightarrow a = 2, b = 1 \\Rightarrow a + b = 3$.'),
+          tf('q18', 'TH', 'Cho hàm số $y = \\dfrac{x - 3}{x^2 - 9}$. Xét tính đúng/sai:', [
+            ['Tập xác định là $D = \\mathbb{R} \\setminus \\{-3; 3\\}$.', true, 'Đúng.'],
+            ['Đồ thị có 2 đường tiệm cận đứng.', false, 'Sai! Rút gọn $(x - 3)$ nên chỉ còn 1 TCĐ là $x = -3$.'],
+            ['Đồ thị có TCN là $y = 0$.', true, 'Bậc tử nhỏ hơn bậc mẫu.'],
+            ['Tổng số đường tiệm cận của đồ thị là $2$.', true, '1 TCĐ + 1 TCN = 2.']
+          ], 'Luôn rút gọn phân thức trước khi kết luận số TCĐ.'),
+          mcq('q19', 'VD', 'Hàm số $y = \\dfrac{\\sqrt{x^2 + 1}}{x}$ có bao nhiêu đường tiệm cận ngang?', ['2', '1', '0', '3'], 'A', 'Tính giới hạn khi $x \\to +\\infty$ và $x \\to -\\infty$ (chú ý $\\sqrt{x^2} = |x|$).', 'Khi $x \\to +\\infty$ ra $y = 1$; khi $x \\to -\\infty$ ra $y = -1$. Có <b>2</b> TCN. Chọn <b>A</b>.'),
+          mt('q20', 'TH', 'Nối đúng mỗi hàm số với đường TCĐ của nó:', [
+            ['$y = \\dfrac{1}{x - 3}$', 'x = 3'],
+            ['$y = \\dfrac{2x}{x + 5}$', 'x = -5'],
+            ['$y = \\dfrac{x + 1}{2x - 1}$', 'x = 1/2'],
+            ['$y = x^3 - 3x + 1$', 'Không có TCĐ']
+          ], 'Nghiệm của mẫu số không làm tử bằng 0.')
         ]
       },
       {
@@ -596,7 +611,22 @@
             ['Đồ thị có TCN $y = 1$.', true, 'Đúng.'],
             ['Hàm số nghịch biến trên từng khoảng xác định.', false, 'Sai! $ad - bc = 2 - (-1) = 3 &gt; 0$ nên đồng biến.'],
             ['Tâm đối xứng của đồ thị là $I(-2; 1)$.', true, 'Đúng.']
-          ], 'Kiểm tra dấu $ad - bc$.')
+          ], 'Kiểm tra dấu $ad - bc$.'),
+          mcq('q16', 'NB', 'Đường cong bậc ba $y = ax^3 + bx^2 + cx + d$ có tâm đối xứng là:', ['Điểm uốn của đồ thị', 'Gốc tọa độ $O(0; 0)$', 'Điểm cực đại', 'Giao điểm với trục $Oy$'], 'A', 'Hoành độ điểm uốn là $x = -\\dfrac{b}{3a}$.', 'Chọn <b>A</b>.'),
+          mcq('q17', 'TH', 'Hàm số $y = \\dfrac{2x - 3}{x + 1}$ có đồ thị nhận điểm nào làm tâm đối xứng?', ['$I(-1; 2)$', '$I(1; 2)$', '$I(-1; -3)$', '$I(2; -1)$'], 'A', 'Giao điểm của TCĐ và TCN.', 'TCĐ $x = -1$, TCN $y = 2 \\Rightarrow I(-1; 2)$. Chọn <b>A</b>.'),
+          sh('q18', 'TH', 'Tìm tung độ tâm đối xứng của đồ thị $y = -x^3 + 3x^2 - 1$.', 1, 'Nhập số', 'Tính $x_I = -\\dfrac{b}{3a} = 1$, rồi thay vào $y$.', '$y(1) = -1 + 3 - 1 = 1$.'),
+          tf('q19', 'VD', 'Cho hàm số $y = \\dfrac{x^2 - x + 1}{x - 1}$. Xét tính đúng/sai:', [
+            ['Đồ thị có TCĐ $x = 1$.', true, 'Đúng.'],
+            ['Đồ thị có tiệm cận xiên $y = x$.', true, 'Vì $y = x + \\dfrac{1}{x - 1}$.'],
+            ['Tâm đối xứng của đồ thị là $I(1; 1)$.', true, 'Giao của $x = 1$ và $y = x$.'],
+            ['Đồ thị cắt trục $Oy$ tại $(0; 1)$.', false, 'Sai! $y(0) = \\dfrac{1}{-1} = -1$.']
+          ], 'Viết lại hàm về dạng $mx + n + \\dfrac{r}{x - 1}$.'),
+          mt('q20', 'TH', 'Nối đúng tính chất với công thức xác định:', [
+            ['Giao với trục tung $Oy$', 'x = 0 ⇒ y = d'],
+            ['Hoành độ điểm uốn bậc ba', 'x = -b/(3a)'],
+            ['Hệ số $a &gt; 0$ (bậc ba)', 'Nhánh phải đi lên'],
+            ['$ad - bc &lt; 0$ (bậc 1/1)', 'Nghịch biến từng khoảng']
+          ], 'Tóm tắt nhanh kỹ năng đọc đồ thị Bài 4.')
         ]
       },
       {
@@ -629,7 +659,25 @@
             ['$v\'(t)$', 'Gia tốc tức thời a(t)'],
             ['$R(x) - C(x)$', 'Lợi nhuận L(x)'],
             ['$L\'(x) = 0$', 'Điểm cực trị lợi nhuận']
-          ], 'Ghi nhớ 4 công thức hay dùng nhất Bài 5.')
+          ], 'Ghi nhớ 4 công thức hay dùng nhất Bài 5.'),
+          sh('q13', 'NB', 'Một chất điểm có $s(t) = 3t^2 + 2t\\ (\\text{m})$. Tính vận tốc tại $t = 2\\text{s}$ ($\\text{m/s}$).', 14, 'Nhập số', '$v(t) = s\'(t) = 6t + 2$.', '$v(2) = 12 + 2 = 14\\ (\\text{m/s})$.'),
+          sh('q14', 'NB', 'Chất điểm có $v(t) = 4t^2 - t\\ (\\text{m/s})$. Tính gia tốc tại $t = 2\\text{s}$ ($\\text{m/s}^2$).', 15, 'Nhập số', '$a(t) = v\'(t) = 8t - 1$.', '$a(2) = 16 - 1 = 15\\ (\\text{m/s}^2)$.'),
+          mcq('q15', 'TH', 'Hàm chi phí $C(x) = x^2 - 8x + 20$ đạt giá trị nhỏ nhất khi số sản phẩm $x$ bằng:', ['$4$', '$8$', '$2$', '$6$'], 'A', 'Giải $C\'(x) = 2x - 8 = 0$.', '$x = 4$. Chọn <b>A</b>.'),
+          sh('q16', 'TH', 'Với $L(x) = -x^2 + 10x - 9$ (triệu đồng), tính lợi nhuận lớn nhất có thể đạt được.', 16, 'Nhập số', '$L\'(x) = -2x + 10 = 0 \\Rightarrow x = 5$.', '$L(5) = -25 + 50 - 9 = 16$.'),
+          sh('q17', 'TH', 'Vật rơi theo $s(t) = 5t^2\\ (\\text{m})$. Tính vận tốc lúc $t = 4\\text{s}$ ($\\text{m/s}$).', 40, 'Nhập số', '$v(t) = 10t$.', '$v(4) = 40\\ (\\text{m/s})$.'),
+          mcq('q18', 'VD', 'Hai số thực dương $x, y$ có tổng $x + y = 12$. Tích $x\\cdot y$ lớn nhất bằng:', ['$36$', '$24$', '$48$', '$12$'], 'A', 'Đưa về $P(x) = x(12 - x)$.', '$P\'(x) = 12 - 2x = 0 \\Rightarrow x = 6 \\Rightarrow P_{\\max} = 36$. Chọn <b>A</b>.'),
+          tf('q19', 'TH', 'Một chất điểm chuyển động theo $s(t) = t^2 - 4t + 5\\ (\\text{m})$:', [
+            ['Vận tốc tức thời là $v(t) = 2t - 4$.', true, 'Đúng.'],
+            ['Vật dừng lại (tức $v(t) = 0$) tại $t = 2\\text{s}$.', true, 'Đúng.'],
+            ['Gia tốc $a(t) = 2\\ (\\text{m/s}^2)$ không đổi.', true, 'Đúng.'],
+            ['Vận tốc tại $t = 0$ bằng $5\\ (\\text{m/s})$.', false, 'Sai! $v(0) = -4\\ (\\text{m/s})$.']
+          ], 'Tính $v(t) = s\'(t)$ và $a(t) = v\'(t)$.'),
+          mt('q20', 'TH', 'Nối đúng mỗi hàm số với điểm đạt cực trị của nó:', [
+            ['$L(x) = -x^2 + 6x$', 'x = 3 (lớn nhất)'],
+            ['$C(x) = x^2 - 10x + 30$', 'x = 5 (nhỏ nhất)'],
+            ['$h(t) = -5t^2 + 20t$', 't = 2s (cao nhất)'],
+            ['$s(t) = 3t^2$', 'v(1) = 6 m/s']
+          ], 'Ôn nhanh 4 bài toán thực tế hay gặp.')
         ]
       },
       {
@@ -732,7 +780,36 @@
             ['$M(1; 2; 3)$ lên $(Oyz)$', '(0; 2; 3)'],
             ['$M(1; 2; 3)$ lên trục $Ox$', '(1; 0; 0)'],
             ['$M(1; 2; 3)$ lên trục $Oz$', '(0; 0; 3)']
-          ], 'Ôn nhanh kỹ năng tìm hình chiếu trong Oxyz.')
+          ], 'Ôn nhanh kỹ năng tìm hình chiếu trong Oxyz.'),
+          mcq('q7', 'NB', 'Trong không gian $Oxyz$, tọa độ vectơ đơn vị $\\vec{k}$ trên trục $Oz$ là:', ['$(0; 0; 1)$', '$(1; 0; 0)$', '$(0; 1; 0)$', '$(1; 1; 1)$'], 'A', 'Ba vectơ đơn vị lần lượt là $\\vec{i}(1;0;0),\\ \\vec{j}(0;1;0),\\ \\vec{k}(0;0;1)$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'NB', 'Cho $\\overrightarrow{OM} = 2\\vec{i} - 3\\vec{j} + 4\\vec{k}$. Tọa độ điểm $M$ là:', ['$(2; -3; 4)$', '$(-2; 3; -4)$', '$(2; 3; 4)$', '$(4; -3; 2)$'], 'A', 'Đọc thẳng hệ số trước $\\vec{i}, \\vec{j}, \\vec{k}$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'NB', 'Điểm nào sau đây nằm trên mặt phẳng $(Oxy)$?', ['$A(2; -1; 0)$', '$B(2; 0; 1)$', '$C(0; 2; 1)$', '$D(1; 2; 3)$'], 'A', 'Mọi điểm trên $(Oxy)$ có cao độ $z = 0$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'NB', 'Điểm nào sau đây nằm trên trục $Oy$?', ['$M(0; 5; 0)$', '$N(5; 0; 0)$', '$P(0; 0; 5)$', '$Q(5; 5; 0)$'], 'A', 'Điểm thuộc $Oy$ có $x = 0$ và $z = 0$.', 'Chọn <b>A</b>.'),
+          mcq('q11', 'TH', 'Hình chiếu vuông góc của điểm $A(-3; 2; 4)$ lên trục $Ox$ là:', ['$H(-3; 0; 0)$', '$H(0; 2; 0)$', '$H(0; 0; 4)$', '$H(-3; 2; 0)$'], 'A', 'Chiếu lên trục $Ox$ thì giữ nguyên $x$, cho $y = z = 0$.', 'Chọn <b>A</b>.'),
+          mcq('q12', 'TH', 'Điểm đối xứng với $M(2; -1; 3)$ qua gốc tọa độ $O(0; 0; 0)$ là:', ['$M\'(-2; 1; -3)$', '$M\'(2; -1; -3)$', '$M\'(-2; -1; 3)$', '$M\'(2; 1; 3)$'], 'A', 'Đối xứng qua $O$ thì đổi dấu cả 3 tọa độ.', 'Chọn <b>A</b>.'),
+          sh('q13', 'NB', 'Cho $A(2; 0; -1)$ và $B(5; 3; 2)$. Tính hoành độ vectơ $\\overrightarrow{AB}$.', 3, 'Nhập số', 'Lấy $x_B - x_A$.', '$5 - 2 = 3$.'),
+          sh('q14', 'NB', 'Cho $M(4; -2; 6)$. Tung độ hình chiếu của $M$ lên $(Oyz)$ bằng bao nhiêu?', -2, 'Nhập số', 'Chiếu lên $(Oyz)$ giữ nguyên $y$ và $z$.', '$y = -2$.'),
+          sh('q15', 'TH', 'Cho $A(1; 2; 3)$ và $B(3; 6; 1)$. Tính tung độ trung điểm $I$ của đoạn $AB$.', 4, 'Nhập số', 'Dùng $y_I = \\dfrac{y_A + y_B}{2}$.', '$\\dfrac{2 + 6}{2} = 4$.'),
+          sh('q16', 'TH', 'Cho $A(1; 1; 0),\\ B(2; 3; 1),\\ C(3; 2; 2)$. Tính tổng $x_G + y_G$ của trọng tâm $G$ tam giác $ABC$.', 4, 'Nhập số', 'Tính $x_G = \\dfrac{x_A+x_B+x_C}{3}$ và $y_G = \\dfrac{y_A+y_B+y_C}{3}$.', '$x_G = 2,\\ y_G = 2 \\Rightarrow x_G + y_G = 4$.'),
+          sh('q17', 'VD', 'Cho $A(1; 2; 1),\\ B(2; 3; 0),\\ C(4; 1; 2)$. Tìm hoành độ điểm $D$ sao cho $ABCD$ là hình bình hành.', 3, 'Nhập số', 'Dùng $\\overrightarrow{AD} = \\overrightarrow{BC} \\Rightarrow D = A + C - B$.', '$x_D = 1 + 4 - 2 = 3$.'),
+          tf('q18', 'NB', 'Xét điểm $M(3; -4; 5)$ trong không gian $Oxyz$:', [
+            ['Hoành độ của $M$ là $3$.', true, 'Đúng.'],
+            ['Hình chiếu của $M$ lên $(Oxy)$ là $(3; -4; 0)$.', true, 'Đúng.'],
+            ['Hình chiếu của $M$ lên trục $Oz$ là $(0; 0; 5)$.', true, 'Đúng.'],
+            ['Điểm $M$ nằm trên mặt phẳng $(Oxz)$.', false, 'Sai! Vì $y = -4 \\ne 0$.']
+          ], 'Nhớ: nằm trên mặt phẳng nào thì tọa độ bị khuyết bằng $0$.'),
+          tf('q19', 'TH', 'Cho $A(1; 0; 2)$ và $B(3; 4; 6)$:', [
+            ['$\\overrightarrow{AB} = (2; 4; 4)$.', true, 'Đúng ($B - A$).'],
+            ['Trung điểm $I$ của $AB$ là $I(2; 2; 4)$.', true, 'Đúng.'],
+            ['$\\overrightarrow{BA} = (2; 4; 4)$.', false, 'Sai! $\\overrightarrow{BA} = (-2; -4; -4)$.'],
+            ['$AB = 6$.', true, '$\\sqrt{2^2+4^2+4^2} = \\sqrt{36} = 6$.']
+          ], 'Kiểm tra kỹ thứ tự điểm cuối trừ điểm đầu.'),
+          mt('q20', 'TH', 'Nối đúng mỗi điểm với đối xứng của nó qua mặt phẳng / gốc tọa độ:', [
+            ['$M(1; 2; 3)$ qua $(Oxy)$', '(1; 2; -3)'],
+            ['$M(1; 2; 3)$ qua $(Oyz)$', '(-1; 2; 3)'],
+            ['$M(1; 2; 3)$ qua $(Oxz)$', '(1; -2; 3)'],
+            ['$M(1; 2; 3)$ qua $O$', '(-1; -2; -3)']
+          ], 'Đối xứng qua mặt nào thì đổi dấu thành phần bị khuyết.')
         ]
       },
       {
@@ -754,7 +831,36 @@
             ['$|\\vec{v}| = \\sqrt{2}$.', true, 'Đúng.'],
             ['$\\vec{u}\\cdot\\vec{v} = 1$.', true, '$1\\cdot 1 + 0 + 0 = 1$.'],
             ['Góc giữa $\\vec{u}$ và $\\vec{v}$ bằng $60^\\circ$.', false, 'Sai! $\\cos = \\dfrac{1}{\\sqrt{2}} \\Rightarrow 45^\\circ$.']
-          ], 'Tính $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{\\vec{u}\\cdot\\vec{v}}{|\\vec{u}|\\cdot|\\vec{v}|}$.')
+          ], 'Tính $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{\\vec{u}\\cdot\\vec{v}}{|\\vec{u}|\\cdot|\\vec{v}|}$.'),
+          mcq('q7', 'NB', 'Cho $\\vec{u} = (2; -1; 3)$ và $\\vec{v} = (1; 4; -2)$. Tọa độ $\\vec{u} + \\vec{v}$ là:', ['$(3; 3; 1)$', '$(1; -5; 5)$', '$(3; -5; 1)$', '$(2; -4; -6)$'], 'A', 'Cộng từng tọa độ tương ứng.', '$(2+1;\\ -1+4;\\ 3-2) = (3; 3; 1)$. Chọn <b>A</b>.'),
+          mcq('q8', 'NB', 'Cho $\\vec{u} = (3; 1; -2)$ và $\\vec{v} = (1; -2; 4)$. Tọa độ $\\vec{u} - \\vec{v}$ là:', ['$(2; 3; -6)$', '$(4; -1; 2)$', '$(-2; -3; 6)$', '$(2; -1; -6)$'], 'A', 'Trừ từng tọa độ tương ứng.', '$(3-1;\\ 1-(-2);\\ -2-4) = (2; 3; -6)$. Chọn <b>A</b>.'),
+          mcq('q9', 'NB', 'Cho $\\vec{a} = (1; -2; 5)$. Tọa độ vectơ $-2\\vec{a}$ là:', ['$(-2; 4; -10)$', '$(2; -4; 10)$', '$(-2; -4; -10)$', '$(-1; 2; -5)$'], 'A', 'Nhân cả 3 tọa độ với $-2$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'NB', 'Hai vectơ $\\vec{u} = (2; 4; -6)$ và $\\vec{v} = (1; 2; -3)$ có quan hệ là:', ['Cùng phương', 'Vuông góc', 'Bằng nhau', 'Không cùng phương'], 'A', 'Kiểm tra $\\vec{u} = k\\vec{v}$.', '$\\vec{u} = 2\\vec{v} \\Rightarrow$ cùng phương. Chọn <b>A</b>.'),
+          mcq('q11', 'TH', 'Cho $\\vec{u} = (2; 1; -2)$. Vectơ cùng hướng và có độ dài gấp đôi $\\vec{u}$ là:', ['$(4; 2; -4)$', '$(-4; -2; 4)$', '$(2; 1; -2)$', '$(1; 0.5; -1)$'], 'A', 'Nhân $\\vec{u}$ với $k = 2 &gt; 0$.', 'Chọn <b>A</b>.'),
+          mcq('q12', 'TH', 'Giá trị của $\\cos(\\vec{u}, \\vec{v})$ khi $\\vec{u} = (1; 2; 2),\\ \\vec{v} = (0; 3; -4)$ là:', ['$-\\dfrac{2}{15}$', '$\\dfrac{2}{15}$', '$\\dfrac{1}{15}$', '$0$'], 'A', 'Tính $\\vec{u}\\cdot\\vec{v} = -2,\\ |\\vec{u}| = 3,\\ |\\vec{v}| = 5$.', '$\\dfrac{-2}{3\\cdot 5} = -\\dfrac{2}{15}$. Chọn <b>A</b>.'),
+          sh('q13', 'NB', 'Tính độ dài vectơ $\\vec{u} = (2; -2; 1)$.', 3, 'Nhập số', '$|\\vec{u}| = \\sqrt{4 + 4 + 1}$.', '$3$.'),
+          sh('q14', 'NB', 'Cho $\\vec{a} = (2; 0; 3)$ và $\\vec{b} = (1; 5; 2)$. Tính $\\vec{a}\\cdot\\vec{b}$.', 8, 'Nhập số', '$2\\cdot 1 + 0\\cdot 5 + 3\\cdot 2$.', '$8$.'),
+          sh('q15', 'TH', 'Cho $\\vec{a} = (1; 2; -1)$ và $\\vec{b} = (2; -1; 3)$. Tính $z$ của vectơ $\\vec{c} = 2\\vec{a} + \\vec{b}$.', 1, 'Nhập số', '$z_c = 2(-1) + 3$.', '$1$.'),
+          sh('q16', 'TH', 'Tìm $k$ để $\\vec{u} = (1; k; 2)$ vuông góc với $\\vec{v} = (4; 2; -3)$.', 1, 'Nhập số', '$4 + 2k - 6 = 0$.', '$k = 1$.'),
+          sh('q17', 'VD', 'Cho $\\vec{u} = (1; 2; 2)$ và $\\vec{v} = (2; m; 1)$. Tìm $m$ để $\\vec{u}\\cdot\\vec{v} = 10$.', 3, 'Nhập số', '$2 + 2m + 2 = 10$.', '$2m = 6 \\Rightarrow m = 3$.'),
+          tf('q18', 'NB', 'Cho $\\vec{u} = (2; 0; 0)$ và $\\vec{v} = (0; 3; 0)$:', [
+            ['$|\\vec{u}| = 2$.', true, 'Đúng.'],
+            ['$|\\vec{v}| = 3$.', true, 'Đúng.'],
+            ['$\\vec{u}\\cdot\\vec{v} = 0$.', true, 'Đúng.'],
+            ['$\\vec{u}$ và $\\vec{v}$ cùng phương.', false, 'Sai! Hai vectơ vuông góc nhau.']
+          ], 'Chú ý tích vô hướng bằng $0$.'),
+          tf('q19', 'TH', 'Cho $\\vec{a} = (1; -1; 2)$ và $\\vec{b} = (2; -2; 4)$:', [
+            ['$\\vec{b} = 2\\vec{a}$.', true, 'Đúng.'],
+            ['Hai vectơ cùng hướng.', true, 'Vì $k = 2 &gt; 0$.'],
+            ['Góc giữa $\\vec{a}$ và $\\vec{b}$ bằng $0^\\circ$.', true, 'Đúng.'],
+            ['$|\\vec{b}| = |\\vec{a}|$.', false, 'Sai! $|\\vec{b}| = 2|\\vec{a}|$.']
+          ], 'Hai vectơ cùng hướng có góc $0^\\circ$.'),
+          mt('q20', 'NB', 'Nối đúng mỗi biểu thức tọa độ với công thức:', [
+            ['$|\\vec{u}|$', '√(x² + y² + z²)'],
+            ['$\\vec{u}\\cdot\\vec{v}$', 'x₁x₂ + y₁y₂ + z₁z₂'],
+            ['$\\vec{u} \\perp \\vec{v}$', 'x₁x₂ + y₁y₂ + z₁z₂ = 0'],
+            ['$k\\vec{u}$', '(kx; ky; kz)']
+          ], '4 công thức vàng Bài 8.')
         ]
       },
       {
@@ -803,7 +909,34 @@
           ], 'Phân biệt ưu điểm của $\\Delta_Q$ so với $R$.'),
           mcq('q6', 'NB', 'Tứ phân vị thứ hai $Q_2$ của mẫu số liệu ghép nhóm chính là:', ['Trung vị $M_e$', 'Số trung bình $\\bar{x}$', 'Mốt $M_o$', 'Khoảng biến thiên $R$'], 'A', 'Vị trí $\\dfrac{n}{2}$.', '$Q_2 = M_e$. Chọn <b>A</b>.'),
           sh('q7', 'NB', 'Mẫu số liệu có $R = 35$, giá trị đầu mút nhỏ nhất $a_1 = 15$. Tìm đầu mút lớn nhất $a_{k+1}$.', 50, 'Nhập số', '$a_{k+1} = a_1 + R$.', '$15 + 35 = 50$.'),
-          sh('q8', 'TH', 'Cho $Q_3 = 42$ và $\\Delta_Q = 14$. Tính $Q_1$.', 28, 'Nhập số', '$Q_1 = Q_3 - \\Delta_Q$.', '$42 - 14 = 28$.')
+          sh('q8', 'TH', 'Cho $Q_3 = 42$ và $\\Delta_Q = 14$. Tính $Q_1$.', 28, 'Nhập số', '$Q_1 = Q_3 - \\Delta_Q$.', '$42 - 14 = 28$.'),
+          sh('q9', 'NB', 'Mẫu ghép nhóm có nhóm đầu $[5; 15)$ và nhóm cuối $[45; 55)$. Tính khoảng biến thiên $R$.', 50, 'Nhập số', '$R = 55 - 5$.', '$50$.'),
+          sh('q10', 'NB', 'Cho $Q_1 = 20$ và $Q_3 = 34$. Tính khoảng tứ phân vị $\\Delta_Q$.', 14, 'Nhập số', '$\\Delta_Q = Q_3 - Q_1$.', '$34 - 20 = 14$.'),
+          sh('q11', 'TH', 'Cho $Q_3 = 60$ và $\\Delta_Q = 18$. Tính $Q_1$.', 42, 'Nhập số', '$Q_1 = Q_3 - \\Delta_Q$.', '$60 - 18 = 42$.'),
+          sh('q12', 'TH', 'Cho $Q_1 = 11,5$ và $\\Delta_Q = 8,5$. Tính $Q_3$.', 20, 'Nhập số', '$Q_3 = Q_1 + \\Delta_Q$.', '$11,5 + 8,5 = 20$.'),
+          sh('q13', 'NB', 'Mẫu số liệu ghép nhóm có $R = 24$ và đầu mút lớn nhất $a_{k+1} = 40$. Tìm $a_1$.', 16, 'Nhập số', '$a_1 = a_{k+1} - R$.', '$40 - 24 = 16$.'),
+          mcq('q14', 'NB', 'Đại lượng nào sau đây KHÔNG bị ảnh hưởng nhiều bởi giá trị ngoại lai?', ['Khoảng tứ phân vị $\\Delta_Q$', 'Khoảng biến thiên $R$', 'Giá trị lớn nhất', 'Giá trị nhỏ nhất'], 'A', '$\\Delta_Q$ chỉ xét $50\\%$ số liệu ở giữa.', 'Chọn <b>A</b>.'),
+          mcq('q15', 'TH', 'Mối quan hệ nào luôn đúng giữa $R$ và $\\Delta_Q$?', ['$0 \\le \\Delta_Q \\le R$', '$\\Delta_Q &gt; R$', '$\\Delta_Q &lt; 0$', '$R &lt; 0$'], 'A', 'Vì $[Q_1; Q_3]$ luôn nằm trong $[a_1; a_{k+1}]$.', 'Chọn <b>A</b>.'),
+          mcq('q16', 'NB', 'Vị trí của tứ phân vị thứ nhất $Q_1$ trong mẫu cỡ $n$ nằm quanh giá trị:', ['$\\dfrac{n}{4}$', '$\\dfrac{n}{2}$', '$\\dfrac{3n}{4}$', '$n$'], 'A', '$Q_1$ chia $25\\%$ đầu mẫu.', 'Chọn <b>A</b>.'),
+          mcq('q17', 'NB', 'Vị trí của tứ phân vị thứ ba $Q_3$ trong mẫu cỡ $n$ nằm quanh giá trị:', ['$\\dfrac{3n}{4}$', '$\\dfrac{n}{4}$', '$\\dfrac{n}{2}$', '$2n$'], 'A', '$Q_3$ chia $75\\%$ đầu mẫu.', 'Chọn <b>A</b>.'),
+          tf('q18', 'NB', 'Xét hai mẫu số liệu có $R_1 = 20, R_2 = 12$ và $\\Delta_{Q1} = 8, \\Delta_{Q2} = 5$:', [
+            ['Mẫu 2 có khoảng biến thiên nhỏ hơn mẫu 1.', true, 'Đúng.'],
+            ['Mẫu 2 có $50\\%$ số liệu giữa tập trung hơn mẫu 1.', true, 'Vì $\\Delta_{Q2} &lt; \\Delta_{Q1}$.'],
+            ['Có thể có $\\Delta_Q = -3$.', false, 'Sai! Luôn $\\Delta_Q \\ge 0$.'],
+            ['$R_1 \\ge \\Delta_{Q1}$ luôn đúng.', true, 'Đúng.']
+          ], 'Nhớ: $\\Delta_Q$ nhỏ $\\Rightarrow$ dữ liệu càng tập trung.'),
+          mt('q19', 'NB', 'Nối đúng ký hiệu với tên gọi:', [
+            ['$R$', 'Khoảng biến thiên'],
+            ['$\\Delta_Q$', 'Khoảng tứ phân vị'],
+            ['$Q_1$', 'Tứ phân vị thứ nhất (25%)'],
+            ['$Q_3$', 'Tứ phân vị thứ ba (75%)']
+          ], '4 ký hiệu lõi Bài 9.'),
+          mt('q20', 'TH', 'Nối đúng cặp $(Q_1; Q_3)$ với $\\Delta_Q$ tương ứng:', [
+            ['$(10; 20)$', '10'],
+            ['$(15; 27)$', '12'],
+            ['$(12; 17)$', '5'],
+            ['$(8; 22)$', '14']
+          ], 'Lấy $Q_3 - Q_1$.')
         ]
       },
       {
@@ -831,29 +964,35 @@
             ['$\\Delta_Q = Q_3 - Q_1$', 'Khoảng tứ phân vị'],
             ['$s = \\sqrt{s^2}$', 'Độ lệch chuẩn'],
             ['$s$ càng nhỏ', 'Số liệu càng đồng đều']
-          ], 'Tổng kết nhanh Chương III.')
-        ]
-      },
-      {
-        id: 'b10', ch: 'c3', kind: 'lesson', num: 'B10',
-        title: 'Bài 10: Phương sai và độ lệch chuẩn',
-        desc: 'Ý nghĩa s² và s trong việc đánh giá độ đồng đều của mẫu số liệu ghép nhóm.',
-        theory: [
-          { t: 'Công thức & liên hệ s² với s', b: '• <b>Phương sai:</b> $s^2 = \\dfrac{1}{n}\\sum\\limits_{i=1}^k m_i(c_i - \\bar{x})^2$ (trong đó $c_i = \\dfrac{a_i + a_{i+1}}{2}$ là giá trị đại diện).<br/>• <b>Độ lệch chuẩn:</b> $s = \\sqrt{s^2}$ (luôn cùng đơn vị với số liệu gốc).', tip: 'Đề hay cho $s^2$ hỏi $s$ (lấy căn) hoặc cho $s$ hỏi $s^2$ (bình phương)!' },
-          { t: 'Đánh giá độ đồng đều', b: 'Khi so sánh hai mẫu số liệu có cùng (hoặc xấp xỉ) số trung bình $\\bar{x}$:<br/>• Mẫu nào có <b>$s$ (hoặc $s^2$) nhỏ hơn</b> thì kết quả <b>ổn định, đồng đều hơn</b>.<br/>• Tịnh tiến cả mẫu thêm cùng 1 hằng số $c$ thì $s^2$ và $s$ <b>không đổi</b>.', tip: 'Độ lệch chuẩn và phương sai luôn $\\ge 0$.' }
-        ],
-        questions: [
-          sh('q1', 'NB', 'Một mẫu số liệu có phương sai $s^2 = 16$. Tính độ lệch chuẩn $s$.', 4, 'Nhập số', '$s = \\sqrt{16}$.', '$s = 4$.'),
-          sh('q2', 'NB', 'Một mẫu số liệu có độ lệch chuẩn $s = 2,5$. Tính phương sai $s^2$.', 6.25, 'Ví dụ: 6,25', '$s^2 = (2,5)^2$.', '$s^2 = 6,25$.'),
-          mcq('q3', 'TH', 'Lớp 12A có $s = 1,2$; lớp 12B có $s = 2,4$ (cùng điểm TB). Lớp nào học đồng đều hơn?', ['Lớp 12A', 'Lớp 12B', 'Như nhau', 'Không kết luận được'], 'A', 'So sánh độ lệch chuẩn.', '$s$ nhỏ hơn $\\Rightarrow$ <b>Lớp 12A</b> đồng đều hơn. Chọn <b>A</b>.'),
-          mcq('q4', 'TH', 'Nếu mỗi số liệu trong mẫu được nhân với $2$ thì độ lệch chuẩn mới:', ['Gấp $2$ lần', 'Gấp $4$ lần', 'Không đổi', 'Giảm $2$ lần'], 'A', '$s^2$ gấp $4$ lần $\\Rightarrow s$ gấp $2$ lần.', 'Chọn <b>A</b>.'),
-          sh('q5', 'VD', 'Hai nhóm học sinh có $s_1^2 = 0,81$ và $s_2^2 = 1,44$. Độ lệch chuẩn $s_2$ lớn hơn $s_1$ bao nhiêu?', 0.3, 'Ví dụ: 0,3', 'Tính $s_1 = \\sqrt{0,81} = 0,9$ và $s_2 = \\sqrt{1,44} = 1,2$.', '$1,2 - 0,9 = 0,3$.'),
-          tf('q6', 'VD', 'Xét các tính chất của phương sai $s^2$ và độ lệch chuẩn $s$:', [
-            ['$s^2 \\ge 0$ và $s \\ge 0$ với mọi mẫu số liệu.', true, 'Đúng.'],
-            ['Độ lệch chuẩn có cùng đơn vị đo với mẫu số liệu gốc.', true, 'Đúng.'],
-            ['$s = 0$ khi và chỉ khi mọi giá trị đại diện bằng nhau.', true, 'Không có độ lệch nào.'],
-            ['Cộng thêm $10$ vào mọi số liệu thì $s$ tăng thêm $10$.', false, 'Sai! Phép tịnh tiến giữ nguyên $s$.']
-          ], 'Chú ý ý d).')
+          ], 'Tổng kết nhanh Chương III.'),
+          sh('q8', 'NB', 'Mẫu số liệu có phương sai $s^2 = 25$. Tính độ lệch chuẩn $s$.', 5, 'Nhập số', '$s = \\sqrt{25}$.', '$5$.'),
+          sh('q9', 'NB', 'Mẫu số liệu có độ lệch chuẩn $s = 3$. Tính phương sai $s^2$.', 9, 'Nhập số', '$s^2 = 3^2$.', '$9$.'),
+          sh('q10', 'NB', 'Mẫu số liệu có phương sai $s^2 = 49$. Tính độ lệch chuẩn $s$.', 7, 'Nhập số', '$s = \\sqrt{49}$.', '$7$.'),
+          sh('q11', 'TH', 'Mẫu số liệu có độ lệch chuẩn $s = 1,2$. Tính phương sai $s^2$.', 1.44, 'Ví dụ: 1,44', '$s^2 = 1,2^2$.', '$1,44$.'),
+          sh('q12', 'TH', 'Nếu mỗi số liệu được nhân với $3$, phương sai mới gấp mấy lần phương sai cũ?', 9, 'Nhập số', 'Nhân $k$ thì $s^2$ nhân $k^2$.', '$3^2 = 9$ lần.'),
+          sh('q13', 'TH', 'Nếu mỗi số liệu được nhân với $4$, độ lệch chuẩn mới gấp mấy lần độ lệch chuẩn cũ?', 4, 'Nhập số', 'Nhân $k &gt; 0$ thì $s$ nhân $k$.', '$4$ lần.'),
+          mcq('q14', 'NB', 'Nếu mọi giá trị trong mẫu số liệu đều bằng nhau thì độ lệch chuẩn $s$ bằng:', ['$0$', '$1$', '$2$', 'Không xác định'], 'A', 'Không có độ lệch so với trung bình.', 'Chọn <b>A</b>.'),
+          mcq('q15', 'NB', 'Đơn vị đo của độ lệch chuẩn $s$ là:', ['Cùng đơn vị với mẫu số liệu gốc', 'Bình phương đơn vị gốc', 'Không có đơn vị', 'Đơn vị phần trăm (%)'], 'A', '$s = \\sqrt{s^2}$ đưa về đúng đơn vị gốc.', 'Chọn <b>A</b>.'),
+          mcq('q16', 'TH', 'Cộng thêm $5$ vào mọi giá trị của mẫu số liệu thì phương sai $s^2$:', ['Không đổi', 'Tăng thêm $5$', 'Tăng thêm $25$', 'Giảm đi $5$'], 'A', 'Phép tịnh tiến giữ nguyên độ phân tán.', 'Chọn <b>A</b>.'),
+          mcq('q17', 'TH', 'Hai vận động viên A ($s^2 = 1,2$) và B ($s^2 = 0,7$) có cùng thành tích TB. Ai ổn định hơn?', ['Vận động viên B', 'Vận động viên A', 'Như nhau', 'Không xác định'], 'A', 'Phương sai nhỏ hơn thì ổn định hơn.', 'Chọn <b>A</b>.'),
+          tf('q18', 'NB', 'Xét hai học sinh An ($s = 0,5$) và Bình ($s = 1,5$) cùng điểm TB $8,0$:', [
+            ['An học ổn định hơn Bình.', true, '$s_{\\text{An}} &lt; s_{\\text{Bình}}$.'],
+            ['Phương sai của An là $0,25$.', true, '$0,5^2 = 0,25$.'],
+            ['Phương sai của Bình là $2,25$.', true, '$1,5^2 = 2,25$.'],
+            ['Độ lệch chuẩn có thể âm.', false, 'Sai! Luôn $s \\ge 0$.']
+          ], 'Ôn kỹ liên hệ $s$ và $s^2$.'),
+          mt('q19', 'NB', 'Nối đúng phương sai $s^2$ với độ lệch chuẩn $s$:', [
+            ['$s^2 = 4$', 's = 2'],
+            ['$s^2 = 9$', 's = 3'],
+            ['$s^2 = 16$', 's = 4'],
+            ['$s^2 = 36$', 's = 6']
+          ], 'Lấy căn bậc hai.'),
+          mt('q20', 'TH', 'Nối đúng phép biến đổi mẫu với sự thay đổi của $s$:', [
+            ['Cộng thêm $c$ vào mọi giá trị', 's không đổi'],
+            ['Nhân mọi giá trị với $2$', 's gấp 2 lần'],
+            ['Nhân mọi giá trị với $-3$', 's gấp 3 lần'],
+            ['Mọi giá trị bằng nhau', 's = 0']
+          ], 'Tính chất quan trọng của độ lệch chuẩn.')
         ]
       },
       {
@@ -882,15 +1021,11 @@
     /* =========================================================================
        2. TRẠNG THÁI, LƯU TRỮ & ĐỒNG HỒ ĐẾM NGƯỢC
        ========================================================================= */
-    let state = loadState();
-    let timerHandle = null;
-    let remainingSec = 0;
-
     function getDefaultState() {
       return {
         activeTab: 'catalog',
         activeId: 'b01',
-        expanded: { c1: true, c2: true, c3: true },
+        expanded: { c1: true, c2: true, c3: false },
         fontSize: 'md',
         studentName: '',
         studentClass: '12A1',
@@ -898,35 +1033,64 @@
         examHistory: []
       };
     }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return getDefaultState();
-        return Object.assign(getDefaultState(), JSON.parse(raw));
-      } catch (e) { return getDefaultState(); }
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return Object.assign(def, parsed, {
+          expanded: Object.assign(def.expanded, parsed.expanded || {}),
+          progress: parsed.progress || {},
+          examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+        });
+      } catch (e) {
+        return getDefaultState();
+      }
     }
+
     function saveState() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
+
     function ensureProg(id) {
-      if (!state.progress[id]) state.progress[id] = { ans: {}, submitted: false, score: 0, right: 0, wrongRefs: [], shuffleMap: {} };
+      if (!state.progress[id]) {
+        state.progress[id] = { ans: {}, submitted: false, score: 0, right: 0, wrongRefs: [], shuffleMap: {} };
+      }
       return state.progress[id];
     }
+
     function getModule(id) {
       return MODULES.find(m => m.id === id) || MODULES[0];
     }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window._tt);
       window._tt = setTimeout(() => el.classList.remove('show'), 2800);
     }
+
     function cycleFont() {
       const order = ['sm', 'md', 'lg'];
-      state.fontSize = order[(order.indexOf(state.fontSize) + 1) % 3];
+      state.fontSize = order[(order.indexOf(state.fontSize) + 1) % order.length];
       saveState();
       showToast('Cỡ chữ: ' + state.fontSize.toUpperCase());
+      render();
+    }
+
+    let state = loadState();
+    let timerHandle = null;
+    let remainingSec = 0;
+    let openHints = {};
+
+    function toggleHint(key) {
+      openHints[key] = !openHints[key];
       render();
     }
     function fontCls() { return state.fontSize === 'sm' ? 'text-xs' : (state.fontSize === 'lg' ? 'text-[15.5px]' : 'text-[13.5px]'); }
@@ -1244,8 +1408,9 @@
           + '<div class="' + fontCls() + ' font-semibold text-slate-900 leading-relaxed">' + q.prompt + '</div>'
           + body
           + (!isExam ? '<div class="mt-3 flex gap-2"><button type="button" onclick="checkSingle(\'' + mod.id + '\',\'' + q.id + '\')" class="flex-1 py-2 rounded-xl bg-blue-700 text-white text-xs font-extrabold">Kiểm tra</button>'
-            + (q.hint ? '<button type="button" onclick="showToast(\'Gợi ý: ' + q.hint.replace(/'/g, '') + '\')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">💡 Gợi ý</button>' : '')
+            + (q.hint ? '<button type="button" onclick="toggleHint(\'' + mod.id + '_' + q.id + '\')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">💡 ' + (openHints[mod.id + '_' + q.id] ? 'Ẩn gợi ý' : 'Gợi ý') + '</button>' : '')
             + '</div>' : '')
+          + (!isExam && openHints[mod.id + '_' + q.id] && q.hint ? '<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-900 leading-relaxed"><b>💡 Gợi ý:</b> ' + q.hint + '</div>' : '')
           + (showCheck && q.sol ? '<div class="mt-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900"><b>Giải nhanh:</b> ' + q.sol + '</div>' : '')
           + '</div>';
       }).join('');
