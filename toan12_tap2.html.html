@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Toán 12 — Tập 2" />
+  <title>Toán 12 KNTT — Tập 2 (Chương IV–VI &amp; Đề TX 15')</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Thư viện KaTeX hiển thị công thức toán chuẩn SGK -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #dbeafe 0%, #f1f5f9 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      position: relative;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 540px) {
+      body { padding: 16px 10px; }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.85);
+      }
+      .bottom-nav { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .katex { font-size: 1.04em; }
+    .katex-display { margin: 0.4em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .svg-box {
+      margin-top: 8px;
+      padding: 10px 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .svg-caption { font-size: 10.5px; font-weight: 700; color: #475569; text-align: center; }
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px 8px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: #1d4ed8; background: #eff6ff; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 84px;
+      max-width: 92vw;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.28);
+      display: none;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="goCatalog()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base font-black shrink-0" title="Về mục lục">←</button>
+        <div class="min-w-0 flex-1 text-center">
+          <div id="headerTitle" class="text-[15px] font-black truncate leading-tight">Toán 12 — Tập 2 (KNTT)</div>
+          <div id="headerSub" class="text-[11px] text-blue-100 truncate">Toán Thầy Minh • Tự học – Vươn xa</div>
+        </div>
+        <div class="shrink-0">
+          <button type="button" onclick="cycleFont()" class="w-9 h-9 rounded-xl bg-white/15 text-xs font-black" title="Đổi cỡ chữ">Aa</button>
+        </div>
+      </div>
+      <div id="examTimerBar" class="hidden mt-2.5 flex items-center justify-between bg-rose-600/95 border border-rose-300/40 px-3 py-1.5 rounded-xl text-xs font-extrabold">
+        <span>⏱️ Kiểm tra TX 15 phút</span>
+        <span id="examTimerText" class="text-sm font-black tracking-wider">15:00</span>
+      </div>
+    </header>
+
+    <main id="appMain" class="flex-1 p-3.5"></main>
+
+    <nav class="bottom-nav">
+      <button type="button" id="navCatalog" class="nav-btn active" onclick="switchTab('catalog')"><span class="text-lg leading-none">📚</span><span>Mục lục</span></button>
+      <button type="button" id="navTheory" class="nav-btn" onclick="switchTab('theory')"><span class="text-lg leading-none">💡</span><span>Lý thuyết</span></button>
+      <button type="button" id="navQuiz" class="nav-btn" onclick="switchTab('quiz')"><span class="text-lg leading-none">✍️</span><span>Luyện tập</span></button>
+      <button type="button" id="navResult" class="nav-btn" onclick="switchTab('result')"><span class="text-lg leading-none">🏆</span><span>Kết quả</span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const VOLUME_LABEL = 'Toán 12 KNTT — Tập 2';
+    const STORE_KEY = 'toan12_tap2_mrminh_v1';
+
+    const CHAPTERS = [
+      { id: 'c4', code: 'CHƯƠNG IV', title: 'Nguyên hàm và Tích phân', sub: '3 bài học (Bài 11–13) + Đề kiểm tra TX4 (15 phút)' },
+      { id: 'c5', code: 'CHƯƠNG V', title: 'Phương pháp tọa độ trong không gian', sub: '4 bài học (Bài 14–17) + Đề kiểm tra TX5 (15 phút)' },
+      { id: 'c6', code: 'CHƯƠNG VI', title: 'Xác suất có điều kiện', sub: '2 bài học (Bài 18–19) + Đề kiểm tra TX6 (15 phút)' }
+    ];
+
+    /* ==================== HÌNH VẼ SVG MINH HỌA TẬP 2 ==================== */
+    const SVG_AREA_B13 = '<div class="svg-box"><svg viewBox="0 0 280 112" class="w-full max-w-[270px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="2" y="2" width="276" height="108" rx="8" fill="#fff"/>'
+      + '<line x1="20" y1="86" x2="262" y2="86" stroke="#475569" stroke-width="1.2"/>'
+      + '<line x1="36" y1="14" x2="36" y2="98" stroke="#475569" stroke-width="1.2"/>'
+      + '<path d="M 76 86 L 76 46 Q 130 14 196 36 L 196 86 Z" fill="#dbeafe" stroke="none"/>'
+      + '<path d="M 52 60 Q 130 10 228 42" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>'
+      + '<line x1="76" y1="86" x2="76" y2="46" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>'
+      + '<line x1="196" y1="86" x2="196" y2="36" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>'
+      + '<text x="76" y="99" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="middle">a</text>'
+      + '<text x="196" y="99" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="middle">b</text>'
+      + '<text x="136" y="64" font-size="11" font-weight="900" fill="#1e3a8a" text-anchor="middle">S</text>'
+      + '<text x="266" y="89" font-size="9" font-weight="700">x</text><text x="41" y="19" font-size="9" font-weight="700">y</text>'
+      + '</svg><div class="svg-caption">Diện tích hình phẳng: $S = \\int_a^b |f(x)|\\,dx$</div></div>';
+
+    const SVG_PLANE_B14 = '<div class="svg-box"><svg viewBox="0 0 280 112" class="w-full max-w-[270px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<defs><marker id="arrN" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker></defs>'
+      + '<polygon points="44,86 194,86 238,54 88,54" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>'
+      + '<line x1="140" y1="70" x2="140" y2="16" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrN)"/>'
+      + '<rect x="140" y="60" width="9" height="10" fill="none" stroke="#dc2626" stroke-width="1.1"/>'
+      + '<circle cx="140" cy="70" r="2.8" fill="#1e3a8a"/>'
+      + '<text x="148" y="25" font-size="9.5" font-weight="900" fill="#dc2626">n = (A; B; C)</text>'
+      + '<text x="64" y="79" font-size="9.5" font-weight="800" fill="#1e3a8a">(P): Ax+By+Cz+D=0</text>'
+      + '</svg><div class="svg-caption">Vectơ pháp tuyến $\\vec{n}=(A;B;C)$ vuông góc mặt phẳng $(P)$</div></div>';
+
+    const SVG_SPHERE_B16 = '<div class="svg-box"><svg viewBox="0 0 280 114" class="w-full max-w-[270px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<circle cx="140" cy="57" r="44" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>'
+      + '<ellipse cx="140" cy="57" rx="44" ry="13" fill="none" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 3"/>'
+      + '<circle cx="140" cy="57" r="3" fill="#dc2626"/>'
+      + '<line x1="140" y1="57" x2="178" y2="35" stroke="#dc2626" stroke-width="1.8"/>'
+      + '<text x="128" y="53" font-size="9.5" font-weight="900" fill="#dc2626">I</text>'
+      + '<text x="160" y="40" font-size="9.5" font-weight="900" fill="#dc2626">R</text>'
+      + '</svg><div class="svg-caption">Mặt cầu tâm $I(a;b;c)$, bán kính $R$: $(x-a)^2+(y-b)^2+(z-c)^2=R^2$</div></div>';
+
+    const SVG_TREE_B19 = '<div class="svg-box"><svg viewBox="0 0 300 108" class="w-full max-w-[285px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<circle cx="34" cy="54" r="4" fill="#0f172a"/>'
+      + '<line x1="38" y1="54" x2="122" y2="28" stroke="#1d4ed8" stroke-width="1.6"/>'
+      + '<line x1="38" y1="54" x2="122" y2="80" stroke="#dc2626" stroke-width="1.6"/>'
+      + '<text x="72" y="34" font-size="8.5" font-weight="800" fill="#1d4ed8">P(A)</text>'
+      + '<text x="72" y="80" font-size="8.5" font-weight="800" fill="#dc2626">P(Ā)</text>'
+      + '<circle cx="122" cy="28" r="3.5" fill="#1d4ed8"/><circle cx="122" cy="80" r="3.5" fill="#dc2626"/>'
+      + '<line x1="126" y1="28" x2="218" y2="16" stroke="#059669" stroke-width="1.4"/>'
+      + '<line x1="126" y1="28" x2="218" y2="42" stroke="#64748b" stroke-width="1.4"/>'
+      + '<line x1="126" y1="80" x2="218" y2="66" stroke="#059669" stroke-width="1.4"/>'
+      + '<line x1="126" y1="80" x2="218" y2="94" stroke="#64748b" stroke-width="1.4"/>'
+      + '<text x="224" y="19" font-size="8.5" font-weight="800" fill="#059669">P(B|A) → A∩B</text>'
+      + '<text x="224" y="45" font-size="8.5" font-weight="700" fill="#475569">P(B̄|A)</text>'
+      + '<text x="224" y="69" font-size="8.5" font-weight="800" fill="#059669">P(B|Ā) → Ā∩B</text>'
+      + '<text x="224" y="97" font-size="8.5" font-weight="700" fill="#475569">P(B̄|Ā)</text>'
+      + '</svg><div class="svg-caption">Sơ đồ hình cây tính xác suất toàn phần $P(B)$ &amp; công thức Bayes</div></div>';
+
+    function mcq(id, lvl, prompt, options, correct, hint, sol, ref) { return { id, type: 'mcq', level: lvl, prompt, options, correct, hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function tf(id, lvl, prompt, items, hint, ref) { return { id, type: 'tf', level: lvl, prompt, items, hint: hint || '', ref: ref || '' }; }
+    function sh(id, lvl, prompt, answer, placeholder, hint, sol, ref) { return { id, type: 'short', level: lvl, prompt, answer, placeholder: placeholder || 'Nhập số', hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function mt(id, lvl, prompt, pairs, hint, ref) { return { id, type: 'match', level: lvl, prompt, pairs, hint: hint || '', ref: ref || '' }; }
+
+    const MODULES = [
+      /* ==================== CHƯƠNG IV: NGUYÊN HÀM & TÍCH PHÂN ==================== */
+      {
+        id: 'b11', ch: 'c4', kind: 'lesson', num: 'B11',
+        title: 'Bài 11: Nguyên hàm',
+        desc: 'Định nghĩa, tính chất, bảng nguyên hàm đầy đủ chuẩn SGK và hàm hợp bậc nhất.',
+        theory: [
+          { t: 'Định nghĩa & Tính chất nguyên hàm', b: '• <b>Định nghĩa:</b> Hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ nếu <b>$F\'(x) = f(x)$</b> với mọi $x \\in K$.<br/>• <b>Họ nguyên hàm:</b> $\\int f(x)\\,dx = F(x) + C$ ($C \\in \\mathbb{R}$).<br/>• <b>Tính chất 1 (Hằng số):</b> $\\int k\\,f(x)\\,dx = k\\int f(x)\\,dx\\ (k \\ne 0)$.<br/>• <b>Tính chất 2 (Tổng/Hiệu):</b> $\\int [f(x) \\pm g(x)]\\,dx = \\int f(x)\\,dx \\pm \\int g(x)\\,dx$.', tip: 'Luôn kiểm tra lại kết quả bằng cách <b>lấy đạo hàm</b> của đáp án xem có ra đúng hàm trong dấu tích phân không!' },
+          { t: 'Bảng nguyên hàm cơ bản (đầy đủ SGK)', b: '• $\\int 0\\,dx = C$; &nbsp; $\\int k\\,dx = kx + C$.<br/>• $\\int x^\\alpha\\,dx = \\dfrac{x^{\\alpha+1}}{\\alpha+1} + C\\ (\\alpha \\ne -1)$.<br/>• $\\int \\dfrac{1}{x}\\,dx = \\ln|x| + C$; &nbsp; $\\int \\dfrac{1}{x^2}\\,dx = -\\dfrac{1}{x} + C$.<br/>• $\\int e^x\\,dx = e^x + C$; &nbsp; $\\int a^x\\,dx = \\dfrac{a^x}{\\ln a} + C\\ (a&gt;0, a\\ne 1)$.<br/>• $\\int \\sin x\\,dx = -\\cos x + C$; &nbsp; $\\int \\cos x\\,dx = \\sin x + C$.<br/>• $\\int \\dfrac{1}{\\cos^2 x}\\,dx = \\tan x + C$; &nbsp; $\\int \\dfrac{1}{\\sin^2 x}\\,dx = -\\cot x + C$.', tip: 'Phân biệt dấu: nguyên hàm của <b>$\\sin x$</b> có dấu trừ (<b>$-\\cos x$</b>), còn của <b>$\\cos x$</b> mang dấu cộng (<b>$\\sin x$</b>).' },
+          { t: 'Nguyên hàm hàm hợp bậc nhất', b: '• $\\int f(ax+b)\\,dx = \\dfrac{1}{a}F(ax+b) + C\\ (a \\ne 0)$.<br/>• Ví dụ: $\\int e^{2x}\\,dx = \\dfrac{1}{2}e^{2x} + C$; &nbsp; $\\int \\cos(3x+1)\\,dx = \\dfrac{1}{3}\\sin(3x+1) + C$; &nbsp; $\\int \\dfrac{1}{2x-1}\\,dx = \\dfrac{1}{2}\\ln|2x-1| + C$.', tip: 'Học sinh rất hay quên <b>chia cho hệ số $a$</b> đứng trước $x$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Họ nguyên hàm của hàm số $f(x) = 3x^2$ là:', ['$x^3 + C$', '$6x + C$', '$3x^3 + C$', '$\\dfrac{x^3}{3} + C$'], 'A', 'Đạo hàm của $x^3$ bằng $3x^2$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Nguyên hàm $\\int \\cos x\\,dx$ bằng:', ['$\\sin x + C$', '$-\\sin x + C$', '$\\cos x + C$', '$-\\cos x + C$'], 'A', '$(\\sin x)\' = \\cos x$.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Họ nguyên hàm của $f(x) = e^{2x}$ là:', ['$\\dfrac{1}{2}e^{2x} + C$', '$2e^{2x} + C$', '$e^{2x} + C$', '$\\dfrac{e^x}{2} + C$'], 'A', 'Chia cho hệ số $a = 2$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'TH', 'Tìm $F(x)$ biết $F\'(x) = 2x + 1$ và $F(0) = 3$.', ['$x^2 + x + 3$', '$x^2 + x$', '$2x^2 + x + 3$', '$x^2 + 3$'], 'A', '$F(x) = x^2 + x + C$, thay $x = 0$.', '$C = 3 \\Rightarrow F(x) = x^2 + x + 3$. Chọn <b>A</b>.'),
+          sh('q5', 'TH', 'Biết $F(x)$ là nguyên hàm của $f(x) = 4x^3$ thỏa $F(1) = 2$. Tính $F(2)$.', 17, 'Nhập số', '$F(x) = x^4 + C$, thay $x = 1$ tìm $C = 1$.', '$F(2) = 16 + 1 = 17$.'),
+          tf('q6', 'NB', 'Xét tính đúng/sai của các nguyên hàm sau:', [
+            ['$\\int 2x\\,dx = x^2 + C$.', true, 'Đúng.'],
+            ['$\\int \\sin x\\,dx = \\cos x + C$.', false, 'Sai! Phải là $-\\cos x + C$.'],
+            ['$\\int \\dfrac{1}{x}\\,dx = \\ln|x| + C$.', true, 'Đúng.'],
+            ['$\\int e^x\\,dx = e^x + C$.', true, 'Đúng.']
+          ], 'Kiểm tra dấu bằng cách lấy đạo hàm ngược lại.'),
+          mt('q7', 'NB', 'Nối đúng hàm số với họ nguyên hàm của nó:', [
+            ['$f(x) = 2x$', 'x² + C'],
+            ['$f(x) = \\sin x$', '-cos x + C'],
+            ['$f(x) = \\cos x$', 'sin x + C'],
+            ['$f(x) = \\dfrac{1}{x}$', 'ln|x| + C']
+          ], 'Ôn nhanh bảng nguyên hàm.'),
+          mcq('q8', 'NB', 'Họ nguyên hàm của $f(x) = \\dfrac{1}{\\cos^2 x}$ là:', ['$\\tan x + C$', '$-\\cot x + C$', '$\\sin x + C$', '$\\cos x + C$'], 'A', '$(\\tan x)\' = \\dfrac{1}{\\cos^2 x}$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'NB', 'Họ nguyên hàm của $f(x) = \\dfrac{1}{x^2}$ là:', ['$-\\dfrac{1}{x} + C$', '$\\dfrac{1}{x} + C$', '$\\ln(x^2) + C$', '$\\dfrac{-2}{x^3} + C$'], 'A', '$x^{-2} \\to \\dfrac{x^{-1}}{-1}$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Nguyên hàm $\\int 2^x\\,dx$ bằng:', ['$\\dfrac{2^x}{\\ln 2} + C$', '$2^x\\ln 2 + C$', '$2^x + C$', '$\\dfrac{2^{x+1}}{x+1} + C$'], 'A', 'Áp dụng công thức $\\int a^x\\,dx$.', 'Chọn <b>A</b>.'),
+          mcq('q11', 'NB', 'Họ nguyên hàm của hàm số $f(x) = 5$ là:', ['$5x + C$', '$0$', '$5x^2 + C$', '$5 + C$'], 'A', 'Đạo hàm của $5x$ bằng $5$.', 'Chọn <b>A</b>.'),
+          mcq('q12', 'NB', 'Họ nguyên hàm của hàm số $f(x) = \\dfrac{1}{\\sin^2 x}$ là:', ['$-\\cot x + C$', '$\\cot x + C$', '$\\tan x + C$', '$-\\tan x + C$'], 'A', 'Nhớ công thức $(-\\cot x)\' = \\dfrac{1}{\\sin^2 x}$.', 'Chọn <b>A</b>.'),
+          mcq('q13', 'TH', 'Họ nguyên hàm của $f(x) = \\cos(2x + 1)$ là:', ['$\\dfrac{1}{2}\\sin(2x + 1) + C$', '$2\\sin(2x + 1) + C$', '$-\\dfrac{1}{2}\\sin(2x + 1) + C$', '$\\sin(2x + 1) + C$'], 'A', 'Chia cho hệ số $a = 2$ trước $x$.', 'Chọn <b>A</b>.'),
+          mcq('q14', 'TH', 'Họ nguyên hàm của $f(x) = \\dfrac{1}{2x - 1}$ là:', ['$\\dfrac{1}{2}\\ln|2x - 1| + C$', '$\\ln|2x - 1| + C$', '$2\\ln|2x - 1| + C$', '$\\dfrac{-2}{(2x-1)^2} + C$'], 'A', 'Dùng $\\int \\dfrac{1}{ax+b}\\,dx = \\dfrac{1}{a}\\ln|ax+b| + C$.', 'Chọn <b>A</b>.'),
+          sh('q15', 'TH', 'Biết $F(x)$ là nguyên hàm của $f(x) = 2x + 3$ thỏa $F(0) = 1$. Tính $F(2)$.', 11, 'Nhập số', '$F(x) = x^2 + 3x + C$, thay $x = 0 \\Rightarrow C = 1$.', '$F(2) = 4 + 6 + 1 = 11$.'),
+          sh('q16', 'TH', 'Biết $F\'(x) = 3x^2 - 1$ và $F(1) = 4$. Tính $F(2)$.', 10, 'Nhập số', '$F(x) = x^3 - x + C$, tìm $C = 4$.', '$F(2) = 8 - 2 + 4 = 10$.'),
+          sh('q17', 'TH', 'Cho $F(x)$ là nguyên hàm của $f(x) = \\cos x$ thỏa $F(0) = 2$. Tính $F\\left(\\dfrac{\\pi}{2}\\right)$.', 3, 'Nhập số', '$F(x) = \\sin x + C$, thay $x = 0 \\Rightarrow C = 2$.', '$F\\left(\\dfrac{\\pi}{2}\\right) = 1 + 2 = 3$.'),
+          sh('q18', 'VD', 'Cho $F(x)$ là nguyên hàm của $f(x) = 6x^2 + 2x$ thỏa $F(1) = 5$. Tính $F(0)$.', 2, 'Nhập số', '$F(x) = 2x^3 + x^2 + C$, thay $x = 1 \\Rightarrow C = 2$.', '$F(0) = C = 2$.'),
+          tf('q19', 'TH', 'Xét tính đúng/sai của các nguyên hàm hàm hợp:', [
+            ['$\\int e^{3x}\\,dx = \\dfrac{1}{3}e^{3x} + C$.', true, 'Đúng.'],
+            ['$\\int \\sin(2x)\\,dx = \\cos(2x) + C$.', false, 'Sai! Phải là $-\\dfrac{1}{2}\\cos(2x) + C$.'],
+            ['$\\int (2x + 1)^2\\,dx = \\dfrac{(2x+1)^3}{6} + C$.', true, 'Đúng ($\\dfrac{1}{2}\\cdot\\dfrac{(2x+1)^3}{3}$).'],
+            ['$\\int 3^x\\,dx = \\dfrac{3^x}{\\ln 3} + C$.', true, 'Đúng.']
+          ], 'Nhớ luôn chia cho hệ số $a$ trước $x$.'),
+          mt('q20', 'NB', 'Nối đúng mỗi hàm số với họ nguyên hàm tương ứng:', [
+            ['$e^{2x}$', '(1/2)e^(2x) + C'],
+            ['$\\dfrac{1}{\\cos^2 x}$', 'tan x + C'],
+            ['$\\dfrac{1}{\\sin^2 x}$', '−cot x + C'],
+            ['$2^x$', '2ˣ / ln 2 + C']
+          ], 'Ôn nhanh các nguyên hàm dễ nhầm nhất.')
+        ]
+      },
+      {
+        id: 'b12', ch: 'c4', kind: 'lesson', num: 'B12',
+        title: 'Bài 12: Tích phân',
+        desc: 'Định nghĩa, công thức Newton – Leibniz và đầy đủ 4 tính chất chuẩn SGK.',
+        theory: [
+          { t: 'Định nghĩa & Công thức Newton – Leibniz', b: 'Cho $f(x)$ liên tục trên $[a; b]$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $[a; b]$:$$\\int_a^b f(x)\\,dx = F(x)\\Big|_a^b = F(b) - F(a)$$<br/>• Tích phân chỉ phụ thuộc vào hàm $f$ và 2 cận $a, b$ — <b>không phụ thuộc tên biến</b> ($\\int_a^b f(x)\\,dx = \\int_a^b f(t)\\,dt$).', tip: 'Luôn lấy <b>cận trên $b$ trừ cận dưới $a$</b>!' },
+          { t: '4 tính chất tích phân chuẩn SGK', b: '1. $\\int_a^a f(x)\\,dx = 0$.<br/>2. $\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$ (đổi cận thêm dấu trừ).<br/>3. $\\int_a^b k\\,f(x)\\,dx = k\\int_a^b f(x)\\,dx$; &nbsp; $\\int_a^b [f(x) \\pm g(x)]\\,dx = \\int_a^b f(x)\\,dx \\pm \\int_a^b g(x)\\,dx$.<br/>4. $\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$ (tính chất chèn cận).', tip: 'Với hàm chứa dấu trị tuyệt đối $|f(x)|$, tìm nghiệm $f(x) = 0$ trong $(a; b)$ để tách cận!' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Tính tích phân $I = \\int_0^2 2x\\,dx$.', 4, 'Nhập số', '$F(x) = x^2$.', '$2^2 - 0^2 = 4$.'),
+          sh('q2', 'NB', 'Tính $I = \\int_1^3 3x^2\\,dx$.', 26, 'Nhập số', '$F(x) = x^3$.', '$27 - 1 = 26$.'),
+          mcq('q3', 'NB', 'Cho $\\int_0^2 f(x)\\,dx = 5$ và $\\int_2^5 f(x)\\,dx = 3$. Giá trị của $\\int_0^5 f(x)\\,dx$ là:', ['$8$', '$2$', '$15$', '$-2$'], 'A', 'Cộng hai tích phân liên tiếp.', '$5 + 3 = 8$. Chọn <b>A</b>.'),
+          sh('q4', 'TH', 'Cho $\\int_0^3 f(x)\\,dx = 4$. Tính $\\int_0^3 [2f(x) + 1]\\,dx$.', 11, 'Nhập số', '$2\\cdot 4 + \\int_0^3 1\\,dx$.', '$8 + 3 = 11$.'),
+          mcq('q5', 'TH', 'Giá trị của $\\int_0^{\\pi/2} \\cos x\\,dx$ bằng:', ['$1$', '$0$', '$-1$', '$2$'], 'A', '$\\sin x\\big|_0^{\\pi/2}$.', '$1 - 0 = 1$. Chọn <b>A</b>.'),
+          sh('q6', 'TH', 'Cho $\\int_1^4 f(x)\\,dx = 7$ và $\\int_1^2 f(x)\\,dx = 2$. Tính $\\int_2^4 f(x)\\,dx$.', 5, 'Nhập số', 'Lấy tích phân lớn trừ tích phân nhỏ.', '$7 - 2 = 5$.'),
+          tf('q7', 'NB', 'Xét tính đúng/sai của các tính chất tích phân:', [
+            ['$\\int_a^a f(x)\\,dx = 0$.', true, 'Đúng.'],
+            ['$\\int_a^b f(x)\\,dx = \\int_b^a f(x)\\,dx$.', false, 'Sai! Đổi cận phải thêm dấu trừ.'],
+            ['$\\int_a^b k\\cdot f(x)\\,dx = k\\int_a^b f(x)\\,dx$.', true, 'Đúng.'],
+            ['$\\int_0^1 1\\,dx = 1$.', true, 'Đúng.']
+          ], 'Chú ý dấu khi đổi cận.'),
+          sh('q8', 'TH', 'Tính tích phân $I = \\int_0^1 e^x\\,dx$ (làm tròn 2 chữ số, biết $e \\approx 2,72$).', 1.72, 'Ví dụ: 1,72', '$e^1 - e^0 = e - 1$.', '$2,72 - 1 = 1,72$.'),
+          sh('q9', 'TH', 'Cho $\\int_1^5 f(x)\\,dx = 10$. Tính $\\int_5^1 f(x)\\,dx$.', -10, 'Nhập số', 'Đổi cận thêm dấu trừ.', '$-10$.'),
+          sh('q10', 'NB', 'Tính tích phân $I = \\int_0^4 1\\,dx$.', 4, 'Nhập số', 'Nguyên hàm của $1$ là $x$.', '$4 - 0 = 4$.'),
+          sh('q11', 'NB', 'Tính tích phân $I = \\int_1^4 2x\\,dx$.', 15, 'Nhập số', '$x^2\\big|_1^4$.', '$16 - 1 = 15$.'),
+          sh('q12', 'NB', 'Tính tích phân $I = \\int_0^1 4x^3\\,dx$.', 1, 'Nhập số', '$x^4\\big|_0^1$.', '$1 - 0 = 1$.'),
+          mcq('q13', 'NB', 'Giá trị của $\\int_0^{\\pi} \\sin x\\,dx$ bằng:', ['$2$', '$0$', '$-2$', '$1$'], 'A', '$-\\cos x\\big|_0^{\\pi} = -(-1) - (-1)$.', '$2$. Chọn <b>A</b>.'),
+          mcq('q14', 'NB', 'Tích phân $\\int_1^e \\dfrac{1}{x}\\,dx$ bằng:', ['$1$', '$0$', '$e$', '$e - 1$'], 'A', '$\\ln|x|\\big|_1^e = \\ln e - \\ln 1$.', '$1 - 0 = 1$. Chọn <b>A</b>.'),
+          mcq('q15', 'TH', 'Cho $\\int_0^2 f(x)\\,dx = 3$ và $\\int_0^2 g(x)\\,dx = 5$. Giá trị $\\int_0^2 [f(x) - g(x)]\\,dx$ là:', ['$-2$', '$8$', '$2$', '$15$'], 'A', 'Tách thành hiệu hai tích phân.', '$3 - 5 = -2$. Chọn <b>A</b>.'),
+          sh('q16', 'TH', 'Cho $\\int_0^2 f(x)\\,dx = 6$. Tính $\\int_0^2 3f(x)\\,dx$.', 18, 'Nhập số', 'Đưa hằng số $3$ ra ngoài dấu tích phân.', '$3\\cdot 6 = 18$.'),
+          sh('q17', 'TH', 'Tính tích phân $I = \\int_{-1}^{1} |x|\\,dx$.', 1, 'Nhập số', 'Tách cận tại $x = 0$: $\\int_{-1}^0 (-x)\\,dx + \\int_0^1 x\\,dx$.', '$0,5 + 0,5 = 1$.'),
+          sh('q18', 'VD', 'Cho $\\int_0^2 [2f(x) + 3]\\,dx = 12$. Tính $\\int_0^2 f(x)\\,dx$.', 3, 'Nhập số', '$2\\int_0^2 f(x)\\,dx + 6 = 12$.', '$\\int_0^2 f(x)\\,dx = 3$.'),
+          tf('q19', 'TH', 'Cho $\\int_0^1 f(x)\\,dx = 2$ và $\\int_1^3 f(x)\\,dx = 5$:', [
+            ['$\\int_0^3 f(x)\\,dx = 7$.', true, 'Đúng.'],
+            ['$\\int_3^1 f(x)\\,dx = -5$.', true, 'Đúng.'],
+            ['$\\int_0^1 4f(x)\\,dx = 8$.', true, 'Đúng.'],
+            ['$\\int_0^3 [f(x) + 1]\\,dx = 8$.', false, 'Sai! Phải là $7 + 3 = 10$.']
+          ], 'Nhớ cộng thêm tích phân của hằng số $1$.'),
+          mt('q20', 'NB', 'Nối đúng mỗi tích phân với giá trị của nó:', [
+            ['$\\int_0^2 1\\,dx$', '2'],
+            ['$\\int_0^2 2x\\,dx$', '4'],
+            ['$\\int_0^{\\pi/2} \\cos x\\,dx$', '1'],
+            ['$\\int_1^e \\dfrac{1}{x}\\,dx$', '1']
+          ], 'Ôn nhanh công thức Newton – Leibniz.')
+        ]
+      },
+      {
+        id: 'b13', ch: 'c4', kind: 'lesson', num: 'B13',
+        title: 'Bài 13: Ứng dụng hình học của tích phân',
+        desc: 'Diện tích hình phẳng (1 & 2 đồ thị), thể tích vật thể theo thiết diện S(x) và khối tròn xoay.',
+        theory: [
+          { t: 'Diện tích hình phẳng', b: '• Giới hạn bởi $y = f(x)$, trục $Ox$ và $x = a,\\ x = b$: $$S = \\int_a^b |f(x)|\\,dx$$<br/>• Giữa 2 đồ thị $y = f(x)$ và $y = g(x)$: $$S = \\int_a^b |f(x) - g(x)|\\,dx$$' + SVG_AREA_B13, tip: 'Nếu đề chưa cho cận $a, b$, giải phương trình hoành độ giao điểm <b>$f(x) = g(x)$</b> để tìm cận!' },
+          { t: 'Thể tích vật thể & Khối tròn xoay', b: '• <b>Theo diện tích thiết diện $S(x)$</b> vuông góc $Ox$: $$V = \\int_a^b S(x)\\,dx$$<br/>• <b>Khối tròn xoay</b> (quay hình phẳng giới hạn bởi $y = f(x), Ox, x=a, x=b$ quanh $Ox$): $$V = \\pi \\int_a^b [f(x)]^2\\,dx$$', tip: 'Phân biệt rõ: công thức thiết diện $S(x)$ <b>không có $\\pi$</b>; công thức tròn xoay luôn có <b>$\\pi$ và bình phương $[f(x)]^2$</b>!' }
+        ],
+        questions: [
+          sh('q1', 'NB', 'Diện tích hình phẳng giới hạn bởi $y = 2x$, trục $Ox$, $x = 0,\\ x = 3$ bằng:', 9, 'Nhập số', '$S = \\int_0^3 2x\\,dx$.', '$x^2\\big|_0^3 = 9$.'),
+          mcq('q2', 'NB', 'Công thức tính thể tích khối tròn xoay khi quay $y = f(x)$ trên $[a; b]$ quanh $Ox$ là:', ['$V = \\pi\\int_a^b [f(x)]^2\\,dx$', '$V = \\int_a^b [f(x)]^2\\,dx$', '$V = \\pi\\int_a^b |f(x)|\\,dx$', '$V = 2\\pi\\int_a^b f(x)\\,dx$'], 'A', 'Có cả $\\pi$ và bình phương.', 'Chọn <b>A</b>.'),
+          sh('q3', 'TH', 'Diện tích giới hạn bởi $y = x^2$, trục $Ox$, $x = 0,\\ x = 3$ bằng:', 9, 'Nhập số', '$\\int_0^3 x^2\\,dx = \\dfrac{x^3}{3}\\big|_0^3$.', '$\\dfrac{27}{3} = 9$.'),
+          mcq('q4', 'TH', 'Thể tích khi quay $y = \\sqrt{x}$ trên $[0; 2]$ quanh $Ox$ là:', ['$2\\pi$', '$4\\pi$', '$\\pi$', '$2$'], 'A', '$V = \\pi\\int_0^2 x\\,dx$.', '$\\pi\\cdot\\dfrac{2^2}{2} = 2\\pi$. Chọn <b>A</b>.'),
+          tf('q5', 'TH', 'Xét tính đúng/sai:', [
+            ['Diện tích hình phẳng luôn $\\ge 0$.', true, 'Đúng.'],
+            ['Quay $y = 1$ trên $[0; 3]$ quanh $Ox$ được khối trụ có $V = 3\\pi$.', true, '$\\pi\\int_0^3 1^2\\,dx = 3\\pi$.'],
+            ['$S = \\int_a^b |f(x) - g(x)|\\,dx$ là diện tích giữa 2 đồ thị.', true, 'Đúng.'],
+            ['Công thức tính thể tích khối tròn xoay không có $\\pi$.', false, 'Sai! Luôn có $\\pi$.']
+          ], 'Ôn kỹ 2 công thức lõi.'),
+          sh('q6', 'TH', 'Một vật thể có diện tích thiết diện $S(x) = 3x^2$ với $x \\in [0; 2]$. Tính thể tích vật thể.', 8, 'Nhập số', '$V = \\int_0^2 3x^2\\,dx$.', '$x^3\\big|_0^2 = 8$.'),
+          mcq('q7', 'NB', 'Công thức tính diện tích hình phẳng giới hạn bởi 2 đồ thị $y=f(x), y=g(x)$ trên $[a; b]$ là:', ['$S = \\int_a^b |f(x) - g(x)|\\,dx$', '$S = \\pi\\int_a^b [f(x)-g(x)]^2\\,dx$', '$S = \\int_a^b [f(x)+g(x)]\\,dx$', '$S = \\int_a^b f(x)g(x)\\,dx$'], 'A', 'Luôn có dấu trị tuyệt đối.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'NB', 'Công thức tính thể tích vật thể theo diện tích thiết diện $S(x)$ trên $[a; b]$ là:', ['$V = \\int_a^b S(x)\\,dx$', '$V = \\pi\\int_a^b S(x)\\,dx$', '$V = \\pi\\int_a^b [S(x)]^2\\,dx$', '$V = \\int_a^b |S(x)|^2\\,dx$'], 'A', 'Thiết diện $S(x)$ không có $\\pi$.', 'Chọn <b>A</b>.'),
+          sh('q9', 'NB', 'Diện tích hình phẳng giới hạn bởi $y = 3$, trục $Ox$, $x = 1,\\ x = 5$ bằng:', 12, 'Nhập số', 'Hình chữ nhật cao $3$, rộng $4$.', '$\\int_1^5 3\\,dx = 12$.'),
+          sh('q10', 'NB', 'Diện tích hình phẳng giới hạn bởi $y = 4x$, trục $Ox$, $x = 0,\\ x = 2$ bằng:', 8, 'Nhập số', '$S = 2x^2\\big|_0^2$.', '$8$.'),
+          sh('q11', 'TH', 'Diện tích hình phẳng giới hạn bởi $y = x^2$, $y = 0$, $x = 0,\\ x = 2$ (làm tròn 2 chữ số) bằng:', 2.67, 'Ví dụ: 2,67', '$\\dfrac{x^3}{3}\\big|_0^2 = \\dfrac{8}{3}$.', '$2,67$.'),
+          sh('q12', 'TH', 'Diện tích hình phẳng giới hạn bởi $y = 2x + 1$, $y = 1$, $x = 0,\\ x = 3$ bằng:', 9, 'Nhập số', '$S = \\int_0^3 2x\\,dx$.', '$x^2\\big|_0^3 = 9$.'),
+          mcq('q13', 'TH', 'Thể tích khối tròn xoay khi quay $y = x$ trên $[0; 2]$ quanh $Ox$ là:', ['$\\dfrac{8\\pi}{3}$', '$4\\pi$', '$2\\pi$', '$\\dfrac{8}{3}$'], 'A', '$V = \\pi\\int_0^2 x^2\\,dx$.', '$\\pi\\cdot\\dfrac{8}{3}$. Chọn <b>A</b>.'),
+          mcq('q14', 'TH', 'Thể tích khối tròn xoay khi quay $y = 3$ trên $[0; 2]$ quanh $Ox$ là:', ['$18\\pi$', '$6\\pi$', '$9\\pi$', '$18$'], 'A', '$V = \\pi\\int_0^2 9\\,dx$.', '$18\\pi$. Chọn <b>A</b>.'),
+          sh('q15', 'TH', 'Vật thể có thiết diện $S(x) = 2x + 1$ trên $[0; 3]$. Tính thể tích vật thể.', 12, 'Nhập số', '$V = \\int_0^3 (2x + 1)\\,dx$.', '$(x^2 + x)\\big|_0^3 = 12$.'),
+          sh('q16', 'TH', 'Vật thể có thiết diện $S(x) = 4$ trên $[1; 6]$. Tính thể tích vật thể.', 20, 'Nhập số', '$V = \\int_1^6 4\\,dx$.', '$20$.'),
+          mcq('q17', 'VD', 'Diện tích hình phẳng giới hạn bởi $y = \\sin x$, $Ox$ trên đoạn $[0; \\pi]$ là:', ['$2$', '$1$', '$0$', '$\\pi$'], 'A', '$\\int_0^{\\pi} \\sin x\\,dx = -\\cos x\\big|_0^{\\pi}$.', '$2$. Chọn <b>A</b>.'),
+          sh('q18', 'VD', 'Cho hình phẳng giới hạn bởi $y = x$ và $y = x^2$. Tìm hoành độ giao điểm lớn hơn $0$.', 1, 'Nhập số', 'Giải $x^2 = x$.', '$x = 0$ hoặc $x = 1$.'),
+          tf('q19', 'TH', 'Phân biệt công thức diện tích và thể tích:', [
+            ['$S = \\int_a^b |f(x)|\\,dx$ luôn $\\ge 0$.', true, 'Đúng.'],
+            ['$V_{\\text{thiết diện}} = \\int_a^b S(x)\\,dx$.', true, 'Đúng.'],
+            ['$V_{\\text{tròn xoay}} = \\pi\\int_a^b [f(x)]^2\\,dx$.', true, 'Đúng.'],
+            ['Quay $y = 1$ trên $[0; 2]$ quanh $Ox$ được $V = 2$.', false, 'Sai! Phải có $\\pi$: $V = 2\\pi$.']
+          ], 'Kiểm tra kỹ hệ số $\\pi$.'),
+          mt('q20', 'NB', 'Nối đúng mỗi bài toán với công thức tương ứng:', [
+            ['Diện tích dưới 1 đồ thị', '∫ |f(x)| dx'],
+            ['Diện tích giữa 2 đồ thị', '∫ |f(x) − g(x)| dx'],
+            ['Thể tích theo thiết diện', '∫ S(x) dx'],
+            ['Thể tích tròn xoay', 'π ∫ [f(x)]² dx']
+          ], '4 công thức vàng Bài 13.')
+        ]
+      },
+      {
+        id: 'tx4', ch: 'c4', kind: 'exam', num: 'Đề TX4', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương IV (15 phút)',
+        desc: '8 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          mcq('q1', 'NB', 'Họ nguyên hàm của $f(x) = 4x^3$ là:', ['$x^4 + C$', '$12x^2 + C$', '$4x^4 + C$', '$\\dfrac{x^4}{4} + C$'], 'A', '', 'Chọn <b>A</b>.', 'b11'),
+          mcq('q2', 'NB', 'Nguyên hàm $\\int e^{3x}\\,dx$ là:', ['$\\dfrac{1}{3}e^{3x} + C$', '$3e^{3x} + C$', '$e^{3x} + C$', '$e^x + C$'], 'A', '', 'Chọn <b>A</b>.', 'b11'),
+          sh('q3', 'NB', 'Tính $\\int_0^2 3x^2\\,dx$.', 8, 'Nhập số', '', '$x^3\\big|_0^2 = 8$.', 'b12'),
+          sh('q4', 'TH', 'Cho $\\int_0^1 f(x)\\,dx = 3$ và $\\int_1^4 f(x)\\,dx = 5$. Tính $\\int_0^4 f(x)\\,dx$.', 8, 'Nhập số', '', '$3 + 5 = 8$.', 'b12'),
+          sh('q5', 'TH', 'Tính diện tích hình phẳng giới hạn bởi $y = 4x$, $Ox$, $x = 0,\\ x = 2$.', 8, 'Nhập số', '', '$2x^2\\big|_0^2 = 8$.', 'b13'),
+          mcq('q6', 'TH', 'Thể tích khối tròn xoay khi quay $y = 2$ trên $[0; 3]$ quanh $Ox$ là:', ['$12\\pi$', '$6\\pi$', '$4\\pi$', '$12$'], 'A', '', '$\\pi\\int_0^3 4\\,dx = 12\\pi$.', 'b13'),
+          sh('q7', 'TH', 'Cho $F\'(x) = 2x$ và $F(1) = 4$. Tính $F(3)$.', 12, 'Nhập số', '', '$F(x) = x^2 + 3 \\Rightarrow F(3) = 12$.', 'b11'),
+          tf('q8', 'VD', 'Xét tính đúng/sai:', [
+            ['$\\int_0^1 e^x\\,dx = e - 1$.', true, 'Đúng.'],
+            ['$\\int_a^b f(x)\\,dx = -\\int_b^a f(x)\\,dx$.', true, 'Đúng.'],
+            ['$V = \\pi\\int_a^b f(x)\\,dx$ là công thức thể tích.', false, 'Sai! Thiếu bình phương $[f(x)]^2$.'],
+            ['$\\int \\dfrac{1}{x}\\,dx = \\ln|x| + C$.', true, 'Đúng.']
+          ], '', 'b12')
+        ]
+      },
+
+      /* ==================== CHƯƠNG V: TỌA ĐỘ TRONG KHÔNG GIAN ==================== */
+      {
+        id: 'b14', ch: 'c5', kind: 'lesson', num: 'B14',
+        title: 'Bài 14: Phương trình mặt phẳng',
+        desc: 'VTPT, cặp vectơ chỉ phương, PTTQ, PT đoạn chắn, vị trí tương đối & khoảng cách.',
+        theory: [
+          { t: 'Phương trình tổng quát & Đoạn chắn', b: '• <b>PTTQ:</b> $(P): Ax + By + Cz + D = 0$ có VTPT <b>$\\vec{n} = (A; B; C) \\ne \\vec{0}$</b>.<br/>• Qua $M(x_0; y_0; z_0)$ nhận $\\vec{n}$ làm VTPT: $A(x-x_0)+B(y-y_0)+C(z-z_0)=0$.<br/>• <b>Cặp VTCP:</b> Nếu $\\vec{u}, \\vec{v}$ không cùng phương có giá song song/nằm trên $(P)$ thì $\\vec{n} = [\\vec{u}, \\vec{v}]$.<br/>• <b>PT đoạn chắn</b> qua $A(a;0;0), B(0;b;0), C(0;0;c)$: $$\\dfrac{x}{a} + \\dfrac{y}{b} + \\dfrac{z}{c} = 1$$' + SVG_PLANE_B14, tip: 'Phương trình 3 mặt phẳng tọa độ: $(Oxy): z=0$; $(Oyz): x=0$; $(Oxz): y=0$.' },
+          { t: 'Khoảng cách & Vị trí tương đối', b: '• <b>Khoảng cách:</b> $$d(M_0, (P)) = \\dfrac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$$<br/>• <b>Song song:</b> $\\vec{n}_1 = k\\vec{n}_2$ và $D_1 \\ne kD_2$.<br/>• <b>Trùng nhau:</b> $\\vec{n}_1 = k\\vec{n}_2$ và $D_1 = kD_2$.<br/>• <b>Vuông góc:</b> $(P) \\perp (Q) \\Leftrightarrow \\vec{n}_P \\cdot \\vec{n}_Q = 0$.', tip: 'Luôn kiểm tra dấu giá trị tuyệt đối $|...|$ ở tử số khi tính khoảng cách.' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Một vectơ pháp tuyến của mặt phẳng $(P): 2x - 3y + z - 5 = 0$ là:', ['$(2; -3; 1)$', '$(2; 3; 1)$', '$(2; -3; -5)$', '$(-2; 3; 1)$'], 'A', 'Đọc thẳng hệ số của $x, y, z$.', 'Chọn <b>A</b>.'),
+          sh('q2', 'TH', 'Tính khoảng cách từ $O(0; 0; 0)$ đến $(P): 2x + 2y + z - 6 = 0$.', 2, 'Nhập số', '$\\dfrac{|-6|}{\\sqrt{4 + 4 + 1}}$.', '$\\dfrac{6}{3} = 2$.'),
+          mcq('q3', 'NB', 'Mặt phẳng $(Oxy)$ có phương trình là:', ['$z = 0$', '$x = 0$', '$y = 0$', '$x + y = 0$'], 'A', 'Mọi điểm trên $(Oxy)$ đều có $z = 0$.', 'Chọn <b>A</b>.'),
+          sh('q4', 'TH', 'Điểm $M(1; 2; m)$ thuộc $(P): x + y + z - 6 = 0$. Tìm $m$.', 3, 'Nhập số', 'Thay $x=1, y=2, z=m$ vào phương trình.', '$1 + 2 + m - 6 = 0 \\Rightarrow m = 3$.'),
+          tf('q5', 'TH', 'Cho $(P): x - 2y + 2z - 3 = 0$:', [
+            ['VTPT là $\\vec{n} = (1; -2; 2)$.', true, 'Đúng.'],
+            ['$|\\vec{n}| = 3$.', true, '$\\sqrt{1+4+4} = 3$.'],
+            ['Điểm $O(0;0;0)$ thuộc $(P)$.', false, 'Sai! $0 - 0 + 0 - 3 = -3 \\ne 0$.'],
+            ['$d(O, (P)) = 1$.', true, '$\\dfrac{|-3|}{3} = 1$.']
+          ], 'Kiểm tra bằng cách thay tọa độ.'),
+          mcq('q6', 'NB', 'Mặt phẳng $(Oyz)$ có phương trình là:', ['$x = 0$', '$y = 0$', '$z = 0$', '$y + z = 0$'], 'A', 'Mọi điểm trên $(Oyz)$ có hoành độ $x = 0$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Mặt phẳng $(Oxz)$ có phương trình là:', ['$y = 0$', '$x = 0$', '$z = 0$', '$x + z = 0$'], 'A', 'Mọi điểm trên $(Oxz)$ có tung độ $y = 0$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'NB', 'Phương trình đoạn chắn của mặt phẳng đi qua $A(2;0;0), B(0;3;0), C(0;0;4)$ là:', ['$\\dfrac{x}{2}+\\dfrac{y}{3}+\\dfrac{z}{4}=1$', '$2x+3y+4z=1$', '$\\dfrac{x}{2}+\\dfrac{y}{3}+\\dfrac{z}{4}=0$', '$x+y+z=9$'], 'A', 'Áp dụng công thức $\\dfrac{x}{a}+\\dfrac{y}{b}+\\dfrac{z}{c}=1$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'NB', 'Một VTPT của mặt phẳng $(Q): 4x - z + 2 = 0$ là:', ['$(4; 0; -1)$', '$(4; -1; 2)$', '$(4; 1; 0)$', '$(0; 4; -1)$'], 'A', 'Khuyết $y$ nên hệ số của $y$ bằng $0$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Hai mặt phẳng $(P): x + 2y - z + 1 = 0$ và $(Q): 2x + 4y - 2z + 5 = 0$:', ['Song song với nhau', 'Trùng nhau', 'Vuông góc với nhau', 'Cắt nhau'], 'A', 'So sánh tỉ số hệ số $A, B, C, D$.', '$\\dfrac{1}{2}=\\dfrac{2}{4}=\\dfrac{-1}{-2}\\ne\\dfrac{1}{5} \\Rightarrow$ song song. Chọn <b>A</b>.'),
+          mcq('q11', 'TH', 'Mặt phẳng qua $M(1; 0; -1)$ và có VTPT $\\vec{n} = (2; -1; 3)$ có phương trình là:', ['$2x - y + 3z + 1 = 0$', '$2x - y + 3z - 1 = 0$', '$x - z + 2 = 0$', '$2x - y + 3z - 5 = 0$'], 'A', '$2(x-1) - 1(y-0) + 3(z+1) = 0$.', 'Chọn <b>A</b>.'),
+          sh('q12', 'NB', 'Tính độ dài VTPT $\\vec{n} = (3; 4; 0)$ của mặt phẳng $3x + 4y - 7 = 0$.', 5, 'Nhập số', '$\\sqrt{3^2 + 4^2 + 0^2}$.', '$5$.'),
+          sh('q13', 'TH', 'Tính khoảng cách từ $M(1; 1; 1)$ đến $(P): 2x - 2y + z - 4 = 0$.', 1, 'Nhập số', '$\\dfrac{|2 - 2 + 1 - 4|}{\\sqrt{4+4+1}}$.', '$\\dfrac{3}{3} = 1$.'),
+          sh('q14', 'TH', 'Tìm $m$ để $(P): x + my + 2z - 1 = 0$ vuông góc $(Q): 2x - y + z + 3 = 0$.', 4, 'Nhập số', '$\\vec{n}_P \\cdot \\vec{n}_Q = 0 \\Rightarrow 2 - m + 2 = 0$.', '$m = 4$.'),
+          sh('q15', 'TH', 'Điểm $A(a; 0; 0)$ nằm trên $(P): 2x + y - 3z - 8 = 0$. Tìm $a$.', 4, 'Nhập số', 'Thay $y=0, z=0$ vào $(P)$.', '$2a - 8 = 0 \\Rightarrow a = 4$.'),
+          sh('q16', 'VD', 'Tính khoảng cách giữa hai mặt phẳng song song $(P): 2x+2y+z-3=0$ và $(Q): 2x+2y+z-9=0$.', 2, 'Nhập số', 'Dùng $\\dfrac{|D_1 - D_2|}{\\sqrt{A^2+B^2+C^2}}$.', '$\\dfrac{|-3-(-9)|}{3} = 2$.'),
+          tf('q17', 'NB', 'Xét 3 mặt phẳng tọa độ trong $Oxyz$:', [
+            ['$(Oxy)$ có phương trình $z = 0$.', true, 'Đúng.'],
+            ['$(Oyz)$ có VTPT là $\\vec{i} = (1; 0; 0)$.', true, 'Đúng.'],
+            ['$(Oxz)$ đi qua gốc tọa độ $O(0; 0; 0)$.', true, 'Đúng.'],
+            ['$(Oxy)$ song song với $(Oyz)$.', false, 'Sai! Hai mặt phẳng này vuông góc.']
+          ], 'Ôn nhanh 3 mặt phẳng tọa độ.'),
+          tf('q18', 'TH', 'Xét $(P): 2x - y + 2z - 6 = 0$:', [
+            ['Điểm $A(3; 0; 0)$ thuộc $(P)$.', true, 'Đúng.'],
+            ['Điểm $B(0; -6; 0)$ thuộc $(P)$.', true, 'Đúng.'],
+            ['Điểm $C(0; 0; 3)$ thuộc $(P)$.', true, 'Đúng.'],
+            ['Khoảng cách từ $O$ đến $(P)$ bằng $6$.', false, 'Sai! $d(O, (P)) = \\dfrac{6}{3} = 2$.']
+          ], 'Nhớ chia cho $|\\vec{n}| = 3$.'),
+          mt('q19', 'NB', 'Nối đúng mỗi mặt phẳng tọa độ với phương trình:', [
+            ['$(Oxy)$', 'z = 0'],
+            ['$(Oyz)$', 'x = 0'],
+            ['$(Oxz)$', 'y = 0'],
+            ['Qua $(a;0;0),(0;b;0),(0;0;c)$', 'x/a + y/b + z/c = 1']
+          ], 'Ôn nhanh phương trình đặc biệt.'),
+          mt('q20', 'TH', 'Nối đúng điều kiện vị trí tương đối 2 mặt phẳng:', [
+            ['$(P) \\perp (Q)$', 'n⃗₁ · n⃗₂ = 0'],
+            ['$(P) \\parallel (Q)$', 'n⃗₁ = k·n⃗₂, D₁ ≠ k·D₂'],
+            ['$(P) \\equiv (Q)$', 'n⃗₁ = k·n⃗₂, D₁ = k·D₂'],
+            ['$d(M_0, (P))$', '|Ax₀+By₀+Cz₀+D| / |n⃗|']
+          ], 'Tổng hợp công thức vàng Bài 14.')
+        ]
+      },
+      {
+        id: 'b15', ch: 'c5', kind: 'lesson', num: 'B15',
+        title: 'Bài 15: Phương trình đường thẳng trong không gian',
+        desc: 'VTCP, phương trình tham số, chính tắc và vị trí tương đối 2 đường thẳng.',
+        theory: [
+          { t: 'Phương trình tham số & chính tắc', b: 'Đường thẳng $d$ đi qua $M(x_0; y_0; z_0)$ và có VTCP $\\vec{u} = (a; b; c)$:<br/>• <b>Tham số:</b> $\\begin{cases}x = x_0 + at\\\\ y = y_0 + bt\\\\ z = z_0 + ct\\end{cases}$ ($t \\in \\mathbb{R}$).<br/>• <b>Chính tắc:</b> $\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$ (khi $a,b,c \\ne 0$).', tip: 'Đọc nhanh: <b>tham số</b> nhìn hệ số của $t$; <b>chính tắc</b> nhìn 3 số ở mẫu!' },
+          { t: 'Vị trí tương đối 2 đường thẳng', b: 'Cho $d_1$ qua $M_1$, VTCP $\\vec{u}_1$ và $d_2$ qua $M_2$, VTCP $\\vec{u}_2$:<br/>• <b>Song song:</b> $\\vec{u}_1, \\vec{u}_2$ cùng phương và $M_1 \\notin d_2$.<br/>• <b>Trùng nhau:</b> $\\vec{u}_1, \\vec{u}_2$ cùng phương và $M_1 \\in d_2$.<br/>• <b>Cắt nhau:</b> $[\\vec{u}_1, \\vec{u}_2] \\ne \\vec{0}$ và hệ phương trình có nghiệm duy nhất.<br/>• <b>Chéo nhau:</b> Không cùng phương và không cắt nhau ($[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{M_1M_2} \\ne 0$).', tip: 'Hai đường thẳng vuông góc nhau khi và chỉ khi <b>$\\vec{u}_1 \\cdot \\vec{u}_2 = 0$</b>.' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 2}{-1} = \\dfrac{z}{3}$ có một VTCP là:', ['$(2; -1; 3)$', '$(1; -2; 0)$', '$(-1; 2; 0)$', '$(2; 1; 3)$'], 'A', 'Đọc 3 số ở mẫu.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Điểm nào thuộc đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 3}{1} = \\dfrac{z - 2}{-1}$?', ['$M(1; -3; 2)$', '$N(-1; 3; -2)$', '$P(2; 1; -1)$', '$Q(1; 3; 2)$'], 'A', 'Thay để cả 3 phân số bằng $0$.', 'Chọn <b>A</b>.'),
+          sh('q3', 'TH', 'Đường thẳng $d: x = 1 + 2t,\\ y = -t,\\ z = 3 + t$. Tìm tung độ điểm trên $d$ ứng với $t = -2$.', 2, 'Nhập số', 'Thay $t = -2$ vào $y = -t$.', '$y = -(-2) = 2$.'),
+          tf('q4', 'TH', 'Cho $d: \\dfrac{x}{1} = \\dfrac{y - 2}{2} = \\dfrac{z + 1}{-2}$:', [
+            ['Một VTCP là $\\vec{u} = (1; 2; -2)$.', true, 'Đúng.'],
+            ['$|\\vec{u}| = 3$.', true, '$\\sqrt{1+4+4}=3$.'],
+            ['Điểm $A(0; 2; -1)$ thuộc $d$.', true, 'Thay vào đều bằng $0$.'],
+            ['Điểm $B(1; 2; 1)$ thuộc $d$.', false, 'Sai! Thay vào không bằng nhau.']
+          ], 'Kiểm tra tỉ số.'),
+          mcq('q5', 'NB', 'Trục $Ox$ có một vectơ chỉ phương là:', ['$(1; 0; 0)$', '$(0; 1; 0)$', '$(0; 0; 1)$', '$(1; 1; 1)$'], 'A', 'Vectơ đơn vị $\\vec{i}$ nằm trên trục $Ox$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Trục $Oz$ có phương trình tham số là:', ['$\\begin{cases}x=0\\\\y=0\\\\z=t\\end{cases}$', '$\\begin{cases}x=t\\\\y=0\\\\z=0\\end{cases}$', '$\\begin{cases}x=0\\\\y=t\\\\z=0\\end{cases}$', '$\\begin{cases}x=t\\\\y=t\\\\z=t\\end{cases}$'], 'A', 'Mọi điểm trên $Oz$ có $x=0, y=0$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Đường thẳng $d: \\begin{cases}x=2-t\\\\y=3+4t\\\\z=1+5t\\end{cases}$ có một VTCP là:', ['$(-1; 4; 5)$', '$(2; 3; 1)$', '$(1; 4; 5)$', '$(2; -1; 4)$'], 'A', 'Đọc hệ số đứng trước tham số $t$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'NB', 'Đường thẳng đi qua $A(1; 2; 3)$ và $B(3; 5; 2)$ có một VTCP là:', ['$(2; 3; -1)$', '$(4; 7; 5)$', '$(1; 2; 3)$', '$(3; 5; 2)$'], 'A', 'Tính $\\overrightarrow{AB} = B - A$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Hai đường thẳng $d_1$ có VTCP $\\vec{u}_1 = (1; 2; -1)$ và $d_2$ có VTCP $\\vec{u}_2 = (2; 4; -2)$:', ['Song song hoặc trùng nhau', 'Vuông góc nhau', 'Chéo nhau', 'Cắt nhau'], 'A', 'Kiểm tra $\\vec{u}_2 = 2\\vec{u}_1$ cùng phương.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Đường thẳng nào sau đây vuông góc với $d$ có VTCP $\\vec{u} = (1; 2; 3)$?', ['VTCP $(2; -1; 0)$', 'VTCP $(1; 2; 3)$', 'VTCP $(1; 1; 1)$', 'VTCP $(2; 4; 6)$'], 'A', 'Kiểm tra tích vô hướng bằng $0$.', '$1\\cdot 2 + 2(-1) + 3\\cdot 0 = 0$. Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Cho $d: x = 2 + 3t,\\ y = 1 - t,\\ z = 4t$. Tính hoành độ điểm trên $d$ khi $t = 2$.', 8, 'Nhập số', 'Thay $t = 2$ vào $x = 2 + 3t$.', '$2 + 6 = 8$.'),
+          sh('q12', 'NB', 'Cho $d: x = 1 + t,\\ y = 2 - 2t,\\ z = 3 + t$. Tính cao độ điểm trên $d$ khi $t = 0$.', 3, 'Nhập số', 'Thay $t = 0$ vào $z$.', '$3$.'),
+          sh('q13', 'TH', 'Tính độ dài VTCP $\\vec{u} = (2; -2; 1)$ của đường thẳng $d$.', 3, 'Nhập số', '$\\sqrt{2^2 + (-2)^2 + 1^2}$.', '$3$.'),
+          sh('q14', 'TH', 'Tìm $m$ để $d_1$ (VTCP $(m; 2; 1)$) vuông góc $d_2$ (VTCP $(3; -1; -4)$).', 2, 'Nhập số', '$3m - 2 - 4 = 0$.', '$3m = 6 \\Rightarrow m = 2$.'),
+          sh('q15', 'TH', 'Điểm $M(a; 5; 2)$ thuộc $d: \\dfrac{x - 1}{2} = \\dfrac{y - 1}{2} = \\dfrac{z}{1}$. Tìm $a$.', 5, 'Nhập số', 'Từ $\\dfrac{z}{1} = 2 \\Rightarrow \\dfrac{a - 1}{2} = 2$.', '$a = 5$.'),
+          sh('q16', 'VD', 'Tìm tham số $t$ để điểm $M(3; -1; 4)$ nằm trên $d: x = 1 + t,\\ y = 2 - 3t,\\ z = 2 + t$ (nếu không khớp thì nhập 0; kiểm tra $x$ và $z$).', 2, 'Nhập số', 'Giải $1 + t = 3$ và $2 + t = 4$.', '$t = 2$.'),
+          tf('q17', 'NB', 'Xét đường thẳng $d: \\begin{cases}x = 1 + 2t\\\\ y = -3 + t\\\\ z = 4 - t\\end{cases}$:', [
+            ['Điểm $M(1; -3; 4)$ thuộc $d$.', true, 'Ứng với $t = 0$.'],
+            ['VTCP là $\\vec{u} = (2; 1; -1)$.', true, 'Đúng.'],
+            ['Ứng với $t = 1$ ta được điểm $(3; -2; 3)$.', true, 'Đúng.'],
+            ['$d$ đi qua gốc tọa độ $O(0; 0; 0)$.', false, 'Sai! Không có $t$ nào thỏa mãn đồng thời.']
+          ], 'Kiểm tra bằng cách thay $t$.'),
+          tf('q18', 'TH', 'Xét hai đường thẳng vuông góc $d_1 \\perp d_2$:', [
+            ['$\\vec{u}_1 \\cdot \\vec{u}_2 = 0$.', true, 'Đúng.'],
+            ['Góc giữa $d_1$ và $d_2$ bằng $90^\\circ$.', true, 'Đúng.'],
+            ['$d_1$ và $d_2$ bắt buộc phải cắt nhau.', false, 'Sai! Có thể chéo nhau.'],
+            ['Trục $Ox \\perp Oy$ là một ví dụ.', true, 'Đúng.']
+          ], 'Trong không gian, vuông góc có thể chéo nhau.'),
+          mt('q19', 'NB', 'Nối đúng mỗi trục tọa độ với VTCP của nó:', [
+            ['Trục $Ox$', '(1; 0; 0)'],
+            ['Trục $Oy$', '(0; 1; 0)'],
+            ['Trục $Oz$', '(0; 0; 1)'],
+            ['Đường qua $A, B$', 'AB⃗ = B − A']
+          ], 'Ôn nhanh VTCP đặc biệt.'),
+          mt('q20', 'TH', 'Nối đúng dạng phương trình đường thẳng:', [
+            ['Tham số', 'x = x₀ + at'],
+            ['Chính tắc', '(x − x₀)/a'],
+            ['Điều kiện song song', 'u⃗₁ = k·u⃗₂, M₁ ∉ d₂'],
+            ['Điều kiện vuông góc', 'u⃗₁ · u⃗₂ = 0']
+          ], 'Tổng hợp Bài 15.')
+        ]
+      },
+      {
+        id: 'b16', ch: 'c5', kind: 'lesson', num: 'B16',
+        title: 'Bài 16: Góc và khoảng cách trong không gian',
+        desc: 'Công thức sin góc (đường thẳng – mặt phẳng) và cos góc (2 đường thẳng / 2 mặt phẳng).',
+        theory: [
+          { t: '3 công thức góc cần thuộc lòng', b: '• <b>Giữa 2 đường thẳng:</b> $\\cos(d_1, d_2) = \\dfrac{|\\vec{u}_1\\cdot\\vec{u}_2|}{|\\vec{u}_1|\\cdot|\\vec{u}_2|}$.<br/>• <b>Giữa 2 mặt phẳng:</b> $\\cos((P), (Q)) = \\dfrac{|\\vec{n}_P\\cdot\\vec{n}_Q|}{|\\vec{n}_P|\\cdot|\\vec{n}_Q|}$.<br/>• <b>Giữa đường thẳng & mặt phẳng:</b> <b>$\\sin(d, (P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$</b>.', tip: 'Nhớ mẹo: <i>Cùng loại dùng <b>cos</b>, khác loại (đường – mặt) dùng <b>sin</b></i>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ được tính bằng công thức nào?', ['$\\sin(d,(P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$', '$\\cos(d,(P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$', '$\\tan(d,(P)) = \\dfrac{\\vec{u}_d\\cdot\\vec{n}_P}{|\\vec{u}_d|}$', '$\\sin = \\vec{u}_d\\cdot\\vec{n}_P$'], 'A', 'Khác loại dùng $\\sin$.', 'Chọn <b>A</b>.'),
+          sh('q2', 'TH', 'Góc giữa hai mặt phẳng $(Oxy)$ và $(Oyz)$ bằng bao nhiêu độ?', 90, 'Nhập số', 'Hai mặt phẳng tọa độ vuông góc nhau.', '$90^\\circ$.'),
+          sh('q3', 'TH', 'Đường thẳng $d$ có VTCP $\\vec{u} = (1; 0; 0)$ song song với $(Oxy)$. Góc $(d, (Oxy))$ bằng bao nhiêu độ?', 0, 'Nhập số', '$\\vec{u} \\perp \\vec{k} \\Rightarrow \\sin = 0$.', '$0^\\circ$.'),
+          mcq('q4', 'NB', 'Góc giữa hai đường thẳng luôn thuộc đoạn nào sau đây?', ['$[0^\\circ; 90^\\circ]$', '$[0^\\circ; 180^\\circ]$', '$(0^\\circ; 90^\\circ)$', '$[90^\\circ; 180^\\circ]$'], 'A', 'Vì công thức có dấu trị tuyệt đối $|\\vec{u}_1\\cdot\\vec{u}_2|$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Góc giữa hai mặt phẳng luôn thuộc đoạn nào sau đây?', ['$[0^\\circ; 90^\\circ]$', '$[0^\\circ; 180^\\circ]$', '$(0^\\circ; 180^\\circ)$', '$[45^\\circ; 90^\\circ]$'], 'A', 'Có dấu trị tuyệt đối nên $\\cos \\ge 0$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ bằng $90^\\circ$ khi nào?', ['$d \\perp (P)$', '$d \\parallel (P)$', '$d \\subset (P)$', '$\\vec{u}_d \\perp \\vec{n}_P$'], 'A', 'Khi $\\vec{u}_d$ cùng phương $\\vec{n}_P$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ bằng $0^\\circ$ khi:', ['$d \\parallel (P)$ hoặc $d \\subset (P)$', '$d \\perp (P)$', '$\\vec{u}_d \\parallel \\vec{n}_P$', '$d$ cắt $(P)$ tại 1 điểm'], 'A', 'Khi $\\vec{u}_d \\perp \\vec{n}_P$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Tính $\\cos(d_1, d_2)$ với $\\vec{u}_1 = (1; 0; 0)$ và $\\vec{u}_2 = (1; 1; 0)$.', ['$\\dfrac{\\sqrt{2}}{2}$', '$\\dfrac{1}{2}$', '$0$', '$1$'], 'A', '$\\dfrac{|1\\cdot 1|}{1\\cdot\\sqrt{2}}$.', 'Chọn <b>A</b> (góc $45^\\circ$).'),
+          mcq('q9', 'TH', 'Tính $\\sin(d, (P))$ với $\\vec{u}_d = (1; 0; 1)$ và $\\vec{n}_P = (0; 0; 1)$.', ['$\\dfrac{\\sqrt{2}}{2}$', '$\\dfrac{1}{2}$', '$1$', '$0$'], 'A', '$\\dfrac{|1|}{\\sqrt{2}\\cdot 1}$.', 'Chọn <b>A</b> (góc $45^\\circ$).'),
+          sh('q10', 'NB', 'Góc giữa trục $Ox$ và trục $Oy$ bằng bao nhiêu độ?', 90, 'Nhập số', 'Hai trục tọa độ vuông góc nhau.', '$90^\\circ$.'),
+          sh('q11', 'NB', 'Góc giữa trục $Oz$ và mặt phẳng $(Oxy)$ bằng bao nhiêu độ?', 90, 'Nhập số', 'Trục $Oz \\perp (Oxy)$.', '$90^\\circ$.'),
+          sh('q12', 'NB', 'Góc giữa trục $Ox$ và mặt phẳng $(Oxz)$ bằng bao nhiêu độ?', 0, 'Nhập số', 'Trục $Ox$ nằm trong $(Oxz)$.', '$0^\\circ$.'),
+          sh('q13', 'TH', 'Hai đường thẳng có VTCP $(1; 1; 0)$ và $(1; 0; 0)$ tạo với nhau góc bao nhiêu độ?', 45, 'Nhập số', '$\\cos = \\dfrac{1}{\\sqrt{2}}$.', '$45^\\circ$.'),
+          sh('q14', 'TH', 'Hai mặt phẳng có VTPT $(1; 0; 0)$ và $(0; 1; 0)$ tạo với nhau góc bao nhiêu độ?', 90, 'Nhập số', 'Tích vô hướng bằng $0$.', '$90^\\circ$.'),
+          sh('q15', 'TH', 'Khoảng cách từ điểm $M(1; 2; 3)$ đến mặt phẳng $(Oxy): z = 0$ bằng:', 3, 'Nhập số', 'Bằng $|z_M|$.', '$3$.'),
+          sh('q16', 'VD', 'Khoảng cách từ điểm $A(2; -4; 5)$ đến mặt phẳng $(Oxz): y = 0$ bằng:', 4, 'Nhập số', 'Bằng $|y_A|$.', '$|-4| = 4$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai về công thức góc:', [
+            ['Cùng loại (đường–đường, mặt–mặt) dùng $\\cos$.', true, 'Đúng.'],
+            ['Khác loại (đường–mặt) dùng $\\sin$.', true, 'Đúng.'],
+            ['Công thức góc luôn có dấu giá trị tuyệt đối ở tử.', true, 'Đúng.'],
+            ['Góc giữa 2 mặt phẳng có thể bằng $120^\\circ$.', false, 'Sai! Luôn $\\le 90^\\circ$.']
+          ], 'Nhớ mẹo: cùng loại cos, khác loại sin.'),
+          tf('q18', 'TH', 'Xét điểm $M(2; 3; 6)$ trong $Oxyz$:', [
+            ['$d(M, (Oxy)) = 6$.', true, 'Đúng.'],
+            ['$d(M, (Oyz)) = 2$.', true, 'Đúng.'],
+            ['$d(M, (Oxz)) = 3$.', true, 'Đúng.'],
+            ['$OM = 6$.', false, 'Sai! $OM = \\sqrt{4+9+36} = 7$.']
+          ], 'Ôn nhanh khoảng cách tới 3 mặt phẳng tọa độ.'),
+          mt('q19', 'NB', 'Nối đúng mỗi cặp đối tượng với hàm lượng giác tính góc:', [
+            ['2 đường thẳng', 'cos(d₁, d₂)'],
+            ['2 mặt phẳng', 'cos((P), (Q))'],
+            ['Đường thẳng & mặt phẳng', 'sin(d, (P))'],
+            ['2 vectơ', 'cos(u⃗, v⃗) (không có |...|)']
+          ], 'Phân biệt cực kỳ quan trọng.'),
+          mt('q20', 'TH', 'Nối đúng khoảng cách từ $M(a; b; c)$ đến mặt phẳng tọa độ:', [
+            ['Đến $(Oxy)$', '|c|'],
+            ['Đến $(Oyz)$', '|a|'],
+            ['Đến $(Oxz)$', '|b|'],
+            ['Đến gốc $O$', '√(a² + b² + c²)']
+          ], 'Mẹo nhớ siêu nhanh.')
+        ]
+      },
+      {
+        id: 'b17', ch: 'c5', kind: 'lesson', num: 'B17',
+        title: 'Bài 17: Phương trình mặt cầu',
+        desc: 'Tâm I(a; b; c), bán kính R, điều kiện tồn tại mặt cầu và vị trí tương đối.',
+        theory: [
+          { t: 'Hai dạng phương trình mặt cầu', b: '• <b>Dạng chính tắc:</b> $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$ có tâm $I(a; b; c)$, bán kính $R &gt; 0$.<br/>• <b>Dạng khai triển:</b> $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ là mặt cầu khi <b>$a^2 + b^2 + c^2 - d &gt; 0$</b>.<br/>• Khi đó tâm $I(a; b; c)$ và bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.' + SVG_SPHERE_B16, tip: 'Tìm tâm dạng khai triển: lấy hệ số $x, y, z$ <b>chia cho $-2$</b>!' },
+          { t: 'Vị trí tương đối mặt phẳng & mặt cầu', b: 'So sánh khoảng cách $h = d(I, (P))$ với bán kính $R$:<br/>• $h &gt; R \\Rightarrow (P)$ không cắt $(S)$.<br/>• $h = R \\Rightarrow (P)$ <b>tiếp xúc</b> $(S)$ (gọi là tiếp diện).<br/>• $h &lt; R \\Rightarrow (P)$ cắt $(S)$ theo đường tròn bán kính $r = \\sqrt{R^2 - h^2}$.', tip: 'Bẫy đề hay gặp: cho $R^2 = 16$ nhưng học sinh lại ghi $R = 16$ thay vì $R = 4$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Mặt cầu $(x - 1)^2 + (y + 2)^2 + z^2 = 9$ có tâm và bán kính là:', ['$I(1; -2; 0),\\ R = 3$', '$I(-1; 2; 0),\\ R = 3$', '$I(1; -2; 0),\\ R = 9$', '$I(1; 2; 0),\\ R = 3$'], 'A', 'Đổi dấu trong ngoặc; lấy căn của $9$.', 'Chọn <b>A</b>.'),
+          sh('q2', 'TH', 'Mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 4 = 0$ có bán kính $R$ bằng:', 3, 'Nhập số', '$I(1; -2; 0),\\ d = -4 \\Rightarrow R = \\sqrt{1 + 4 - (-4)}$.', '$\\sqrt{9} = 3$.'),
+          sh('q3', 'TH', 'Mặt cầu tâm $O(0; 0; 0)$ đi qua $A(3; 4; 0)$ có bán kính $R$ bằng:', 5, 'Nhập số', '$R = OA = \\sqrt{3^2 + 4^2}$.', '$R = 5$.'),
+          tf('q4', 'NB', 'Cho mặt cầu $(S): (x - 2)^2 + (y - 1)^2 + (z + 3)^2 = 16$:', [
+            ['Tâm mặt cầu là $I(2; 1; -3)$.', true, 'Đúng.'],
+            ['Bán kính mặt cầu là $R = 4$.', true, '$\\sqrt{16} = 4$.'],
+            ['Đường kính mặt cầu bằng $8$.', true, '$2R = 8$.'],
+            ['Điểm $I$ nằm trên mặt cầu.', false, 'Sai! $I$ là tâm mặt cầu.']
+          ], 'Phân biệt $R$ và $R^2$.'),
+          mcq('q5', 'NB', 'Phương trình mặt cầu tâm $O(0; 0; 0)$, bán kính $R = 2$ là:', ['$x^2 + y^2 + z^2 = 4$', '$x^2 + y^2 + z^2 = 2$', '$x^2 + y^2 = 4$', '$x^2 + y^2 + z^2 = 1$'], 'A', 'Vế phải là $R^2 = 4$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Tâm của mặt cầu $x^2 + y^2 + z^2 - 6x + 2y - 4z + 1 = 0$ là:', ['$I(3; -1; 2)$', '$I(-3; 1; -2)$', '$I(6; -2; 4)$', '$I(3; 1; 2)$'], 'A', 'Chia hệ số $x, y, z$ cho $-2$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Điều kiện để $x^2+y^2+z^2-2ax-2by-2cz+d=0$ là phương trình mặt cầu:', ['$a^2+b^2+c^2-d &gt; 0$', '$a^2+b^2+c^2-d \\ge 0$', '$a^2+b^2+c^2+d &gt; 0$', '$a^2+b^2+c^2-d &lt; 0$'], 'A', 'Biểu thức dưới căn phải dương nghiêm ngặt.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Mặt cầu tâm $I(1; 2; 3)$ và bán kính $R = 5$ có phương trình:', ['$(x-1)^2+(y-2)^2+(z-3)^2=25$', '$(x+1)^2+(y+2)^2+(z+3)^2=25$', '$(x-1)^2+(y-2)^2+(z-3)^2=5$', '$(x-1)^2+(y-2)^2+(z-3)^2=10$'], 'A', 'Đổi dấu tọa độ tâm; bình phương $R$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Nếu mặt phẳng $(P)$ tiếp xúc mặt cầu $(S)$ tâm $I$, bán kính $R$ thì:', ['$d(I, (P)) = R$', '$d(I, (P)) &lt; R$', '$d(I, (P)) &gt; R$', '$d(I, (P)) = 0$'], 'A', 'Khoảng cách từ tâm đến tiếp diện bằng đúng $R$.', 'Chọn <b>A</b>.'),
+          sh('q10', 'NB', 'Mặt cầu $(x + 3)^2 + (y - 1)^2 + z^2 = 36$ có bán kính $R$ bằng:', 6, 'Nhập số', '$R = \\sqrt{36}$.', '$6$.'),
+          sh('q11', 'NB', 'Đường kính của mặt cầu $(x - 1)^2 + y^2 + z^2 = 25$ bằng:', 10, 'Nhập số', 'Đường kính $d = 2R = 2\\cdot 5$.', '$10$.'),
+          sh('q12', 'TH', 'Mặt cầu $x^2 + y^2 + z^2 - 4x - 2y + 4z = 0$ có bán kính $R$ bằng:', 3, 'Nhập số', '$I(2; 1; -2),\\ d = 0 \\Rightarrow R = \\sqrt{4+1+4}$.', '$3$.'),
+          sh('q13', 'TH', 'Mặt cầu đường kính $AB$ với $A(0; 0; 0)$ và $B(2; 4; 4)$ có bán kính $R$ bằng:', 3, 'Nhập số', '$R = \\dfrac{AB}{2} = \\dfrac{\\sqrt{4+16+16}}{2}$.', '$3$.'),
+          sh('q14', 'TH', 'Tính tổng tọa độ tâm $I(a; b; c)$ của mặt cầu $(x-2)^2+(y+1)^2+(z-4)^2=9$.', 5, 'Nhập số', '$I(2; -1; 4)$.', '$2 + (-1) + 4 = 5$.'),
+          sh('q15', 'VD', 'Mặt cầu $(S)$ bán kính $R = 5$ bị $(P)$ cắt theo đường tròn cách tâm $h = 3$. Tính bán kính $r$ đường tròn giao tuyến.', 4, 'Nhập số', 'Dùng Pitago: $r = \\sqrt{R^2 - h^2}$.', '$\\sqrt{25 - 9} = 4$.'),
+          tf('q16', 'NB', 'Xét mặt cầu $(S): x^2 + y^2 + z^2 = 49$:', [
+            ['Tâm là gốc tọa độ $O(0; 0; 0)$.', true, 'Đúng.'],
+            ['Bán kính $R = 7$.', true, 'Đúng.'],
+            ['Điểm $A(7; 0; 0)$ thuộc $(S)$.', true, 'Đúng.'],
+            ['Điểm $B(7; 7; 0)$ thuộc $(S)$.', false, 'Sai! $49 + 49 = 98 \\ne 49$.']
+          ], 'Kiểm tra bằng cách thay tọa độ.'),
+          tf('q17', 'TH', 'Xét vị trí tương đối giữa mặt cầu $(S)$ ($R = 5$) và mặt phẳng $(P)$:', [
+            ['Nếu $d(I, (P)) = 3$ thì $(P)$ cắt $(S)$.', true, 'Đúng ($3 &lt; 5$).'],
+            ['Nếu $d(I, (P)) = 5$ thì $(P)$ tiếp xúc $(S)$.', true, 'Đúng.'],
+            ['Nếu $d(I, (P)) = 6$ thì $(P)$ không cắt $(S)$.', true, 'Đúng ($6 &gt; 5$).'],
+            ['Khi cắt nhau, $r = R + h$.', false, 'Sai! $r = \\sqrt{R^2 - h^2}$.']
+          ], 'Nhớ so sánh $h = d(I, (P))$ với $R$.'),
+          tf('q18', 'NB', 'Kiểm tra phương trình nào là mặt cầu:', [
+            ['$x^2+y^2+z^2=1$ là mặt cầu.', true, 'Đúng.'],
+            ['$x^2+y^2+z^2-2x=0$ là mặt cầu.', true, '$a=1, b=c=d=0 \\Rightarrow R=1$.'],
+            ['$x^2+y^2+z^2+4=0$ là mặt cầu.', false, 'Sai! $R^2 = -4 &lt; 0$.'],
+            ['$x^2+y^2=9$ là mặt cầu trong $Oxyz$.', false, 'Sai! Thiếu $z^2$.']
+          ], 'Luôn kiểm tra $R^2 &gt; 0$.'),
+          mt('q19', 'NB', 'Nối đúng mặt cầu với bán kính $R$:', [
+            ['$x^2+y^2+z^2=4$', 'R = 2'],
+            ['$x^2+y^2+z^2=9$', 'R = 3'],
+            ['$x^2+y^2+z^2=16$', 'R = 4'],
+            ['$x^2+y^2+z^2=25$', 'R = 5']
+          ], 'Bẫy hay gặp: đừng quên lấy căn bậc hai.'),
+          mt('q20', 'TH', 'Nối đúng vị trí tương đối giữa $(P)$ và $(S)$:', [
+            ['$h &gt; R$', 'Không cắt nhau'],
+            ['$h = R$', 'Tiếp xúc nhau'],
+            ['$h &lt; R$', 'Cắt theo đường tròn'],
+            ['$h = 0$', 'Đường tròn lớn (r = R)']
+          ], 'Tổng kết nhanh Bài 17.')
+        ]
+      },
+      {
+        id: 'b15', ch: 'c5', kind: 'lesson', num: 'B15',
+        title: 'Bài 15: Phương trình đường thẳng trong không gian',
+        desc: 'VTCP, phương trình tham số, chính tắc và vị trí tương đối 2 đường thẳng.',
+        theory: [
+          { t: 'Phương trình tham số & chính tắc', b: 'Đường thẳng $d$ đi qua $M(x_0; y_0; z_0)$ và có VTCP $\\vec{u} = (a; b; c)$:<br/>• <b>Tham số:</b> $\\begin{cases}x = x_0 + at\\\\ y = y_0 + bt\\\\ z = z_0 + ct\\end{cases}$ ($t \\in \\mathbb{R}$).<br/>• <b>Chính tắc:</b> $\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$ (khi $a,b,c \\ne 0$).', tip: 'Đọc nhanh: <b>tham số</b> nhìn hệ số của $t$; <b>chính tắc</b> nhìn 3 số ở mẫu!' },
+          { t: 'Vị trí tương đối 2 đường thẳng', b: 'Cho $d_1$ qua $M_1$, VTCP $\\vec{u}_1$ và $d_2$ qua $M_2$, VTCP $\\vec{u}_2$:<br/>• <b>Song song:</b> $\\vec{u}_1, \\vec{u}_2$ cùng phương và $M_1 \\notin d_2$.<br/>• <b>Trùng nhau:</b> $\\vec{u}_1, \\vec{u}_2$ cùng phương và $M_1 \\in d_2$.<br/>• <b>Cắt nhau:</b> $[\\vec{u}_1, \\vec{u}_2] \\ne \\vec{0}$ và hệ phương trình có nghiệm duy nhất.<br/>• <b>Chéo nhau:</b> Không cùng phương và không cắt nhau ($[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{M_1M_2} \\ne 0$).', tip: 'Hai đường thẳng vuông góc nhau khi và chỉ khi <b>$\\vec{u}_1 \\cdot \\vec{u}_2 = 0$</b>.' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 2}{-1} = \\dfrac{z}{3}$ có một VTCP là:', ['$(2; -1; 3)$', '$(1; -2; 0)$', '$(-1; 2; 0)$', '$(2; 1; 3)$'], 'A', 'Đọc 3 số ở mẫu.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Điểm nào thuộc đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 3}{1} = \\dfrac{z - 2}{-1}$?', ['$M(1; -3; 2)$', '$N(-1; 3; -2)$', '$P(2; 1; -1)$', '$Q(1; 3; 2)$'], 'A', 'Thay để cả 3 phân số bằng $0$.', 'Chọn <b>A</b>.'),
+          sh('q3', 'TH', 'Đường thẳng $d: x = 1 + 2t,\\ y = -t,\\ z = 3 + t$. Tìm tung độ điểm trên $d$ ứng với $t = -2$.', 2, 'Nhập số', 'Thay $t = -2$ vào $y = -t$.', '$y = -(-2) = 2$.'),
+          tf('q4', 'TH', 'Cho $d: \\dfrac{x}{1} = \\dfrac{y - 2}{2} = \\dfrac{z + 1}{-2}$:', [
+            ['Một VTCP là $\\vec{u} = (1; 2; -2)$.', true, 'Đúng.'],
+            ['$|\\vec{u}| = 3$.', true, '$\\sqrt{1+4+4}=3$.'],
+            ['Điểm $A(0; 2; -1)$ thuộc $d$.', true, 'Thay vào đều bằng $0$.'],
+            ['Điểm $B(1; 2; 1)$ thuộc $d$.', false, 'Sai! Thay vào không bằng nhau.']
+          ], 'Kiểm tra tỉ số.')
+        ]
+      },
+      {
+        id: 'b16', ch: 'c5', kind: 'lesson', num: 'B16',
+        title: 'Bài 16: Góc và khoảng cách trong không gian',
+        desc: 'Công thức sin góc (đường thẳng – mặt phẳng) và cos góc (2 đường thẳng / 2 mặt phẳng).',
+        theory: [
+          { t: '3 công thức góc cần thuộc lòng', b: '• <b>Giữa 2 đường thẳng:</b> $\\cos(d_1, d_2) = \\dfrac{|\\vec{u}_1\\cdot\\vec{u}_2|}{|\\vec{u}_1|\\cdot|\\vec{u}_2|}$.<br/>• <b>Giữa 2 mặt phẳng:</b> $\\cos((P), (Q)) = \\dfrac{|\\vec{n}_P\\cdot\\vec{n}_Q|}{|\\vec{n}_P|\\cdot|\\vec{n}_Q|}$.<br/>• <b>Giữa đường thẳng & mặt phẳng:</b> <b>$\\sin(d, (P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$</b>.', tip: 'Nhớ mẹo: <i>Cùng loại dùng <b>cos</b>, khác loại (đường – mặt) dùng <b>sin</b></i>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ được tính bằng công thức nào?', ['$\\sin(d,(P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$', '$\\cos(d,(P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$', '$\\tan(d,(P)) = \\dfrac{\\vec{u}_d\\cdot\\vec{n}_P}{|\\vec{u}_d|}$', '$\\sin = \\vec{u}_d\\cdot\\vec{n}_P$'], 'A', 'Khác loại dùng $\\sin$.', 'Chọn <b>A</b>.'),
+          sh('q2', 'TH', 'Góc giữa hai mặt phẳng $(Oxy)$ và $(Oyz)$ bằng bao nhiêu độ?', 90, 'Nhập số', 'Hai mặt phẳng tọa độ vuông góc nhau.', '$90^\\circ$.'),
+          sh('q3', 'TH', 'Đường thẳng $d$ có VTCP $\\vec{u} = (1; 0; 0)$ song song với $(Oxy)$. Góc $(d, (Oxy))$ bằng bao nhiêu độ?', 0, 'Nhập số', '$\\vec{u} \\perp \\vec{k} \\Rightarrow \\sin = 0$.', '$0^\\circ$.')
+        ]
+      },
+      {
+        id: 'b17', ch: 'c5', kind: 'lesson', num: 'B17',
+        title: 'Bài 17: Phương trình mặt cầu',
+        desc: 'Tâm I(a; b; c), bán kính R, điều kiện tồn tại mặt cầu và vị trí tương đối.',
+        theory: [
+          { t: 'Hai dạng phương trình mặt cầu', b: '• <b>Dạng chính tắc:</b> $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$ có tâm $I(a; b; c)$, bán kính $R &gt; 0$.<br/>• <b>Dạng khai triển:</b> $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ là mặt cầu khi <b>$a^2 + b^2 + c^2 - d &gt; 0$</b>.<br/>• Khi đó tâm $I(a; b; c)$ và bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.' + SVG_SPHERE_B16, tip: 'Tìm tâm dạng khai triển: lấy hệ số $x, y, z$ <b>chia cho $-2$</b>!' },
+          { t: 'Vị trí tương đối mặt phẳng & mặt cầu', b: 'So sánh khoảng cách $h = d(I, (P))$ với bán kính $R$:<br/>• $h &gt; R \\Rightarrow (P)$ không cắt $(S)$.<br/>• $h = R \\Rightarrow (P)$ <b>tiếp xúc</b> $(S)$ (gọi là tiếp diện).<br/>• $h &lt; R \\Rightarrow (P)$ cắt $(S)$ theo đường tròn bán kính $r = \\sqrt{R^2 - h^2}$.', tip: 'Bẫy đề hay gặp: cho $R^2 = 16$ nhưng học sinh lại ghi $R = 16$ thay vì $R = 4$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Mặt cầu $(x - 1)^2 + (y + 2)^2 + z^2 = 9$ có tâm và bán kính là:', ['$I(1; -2; 0),\\ R = 3$', '$I(-1; 2; 0),\\ R = 3$', '$I(1; -2; 0),\\ R = 9$', '$I(1; 2; 0),\\ R = 3$'], 'A', 'Đổi dấu trong ngoặc; lấy căn của $9$.', 'Chọn <b>A</b>.'),
+          sh('q2', 'TH', 'Mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 4 = 0$ có bán kính $R$ bằng:', 3, 'Nhập số', '$I(1; -2; 0),\\ d = -4 \\Rightarrow R = \\sqrt{1 + 4 - (-4)}$.', '$\\sqrt{9} = 3$.'),
+          sh('q3', 'TH', 'Mặt cầu tâm $O(0; 0; 0)$ đi qua $A(3; 4; 0)$ có bán kính $R$ bằng:', 5, 'Nhập số', '$R = OA = \\sqrt{3^2 + 4^2}$.', '$R = 5$.'),
+          tf('q4', 'NB', 'Cho mặt cầu $(S): (x - 2)^2 + (y - 1)^2 + (z + 3)^2 = 16$:', [
+            ['Tâm mặt cầu là $I(2; 1; -3)$.', true, 'Đúng.'],
+            ['Bán kính mặt cầu là $R = 4$.', true, '$\\sqrt{16} = 4$.'],
+            ['Đường kính mặt cầu bằng $8$.', true, '$2R = 8$.'],
+            ['Điểm $I$ nằm trên mặt cầu.', false, 'Sai! $I$ là tâm mặt cầu.']
+          ], 'Phân biệt $R$ và $R^2$.')
+        ]
+      },
+      {
+        id: 'tx5', ch: 'c5', kind: 'exam', num: 'Đề TX5', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương V (15 phút)',
+        desc: '8 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          mcq('q1', 'NB', 'VTPT của mặt phẳng $(P): 3x - y + 2z - 4 = 0$ là:', ['$(3; -1; 2)$', '$(3; 1; 2)$', '$(3; -1; -4)$', '$(-3; 1; 2)$'], 'A', '', 'Chọn <b>A</b>.', 'b14'),
+          mcq('q2', 'NB', 'VTCP của đường thẳng $d: \\dfrac{x+1}{4} = \\dfrac{y-2}{-3} = \\dfrac{z}{1}$ là:', ['$(4; -3; 1)$', '$(-1; 2; 0)$', '$(1; -2; 0)$', '$(4; 3; 1)$'], 'A', '', 'Chọn <b>A</b>.', 'b15'),
+          sh('q3', 'NB', 'Bán kính mặt cầu $(x - 3)^2 + y^2 + (z + 1)^2 = 25$ là:', 5, 'Nhập số', '', '$\\sqrt{25} = 5$.', 'b17'),
+          sh('q4', 'TH', 'Khoảng cách từ $O(0; 0; 0)$ đến $(P): x + 2y + 2z - 9 = 0$ là:', 3, 'Nhập số', '', '$\\dfrac{|-9|}{\\sqrt{9}} = 3$.', 'b14'),
+          sh('q5', 'TH', 'Góc giữa đường thẳng $Oz$ và mặt phẳng $(Oxy)$ bằng bao nhiêu độ?', 90, 'Nhập số', '', 'Vuông góc.', 'b16'),
+          mcq('q6', 'TH', 'Tâm của mặt cầu $x^2 + y^2 + z^2 - 4x + 6y - 2z + 1 = 0$ là:', ['$I(2; -3; 1)$', '$I(-2; 3; -1)$', '$I(4; -6; 2)$', '$I(2; 3; 1)$'], 'A', '', 'Chia hệ số $x,y,z$ cho $-2$.', 'b17'),
+          sh('q7', 'TH', 'Tìm $m$ để $M(m; 1; 2)$ thuộc $(P): 2x + y - z - 3 = 0$.', 2, 'Nhập số', '', '$2m + 1 - 2 - 3 = 0 \\Rightarrow m = 2$.', 'b14'),
+          tf('q8', 'VD', 'Cho $(S): x^2 + y^2 + z^2 = 9$ và $(P): z = 3$:', [
+            ['Tâm của $(S)$ là $O(0; 0; 0)$.', true, 'Đúng.'],
+            ['Bán kính của $(S)$ là $R = 3$.', true, 'Đúng.'],
+            ['$d(O, (P)) = 3$.', true, 'Đúng.'],
+            ['$(P)$ không cắt $(S)$.', false, 'Sai! $(P)$ tiếp xúc với $(S)$ tại $(0;0;3)$.']
+          ], '', 'b17')
+        ]
+      },
+
+      /* ==================== CHƯƠNG VI: XÁC SUẤT CÓ ĐIỀU KIỆN ==================== */
+      {
+        id: 'b18', ch: 'c6', kind: 'lesson', num: 'B18',
+        title: 'Bài 18: Xác suất có điều kiện',
+        desc: 'Định nghĩa P(A|B), quy tắc nhân xác suất và tính chất biến cố độc lập.',
+        theory: [
+          { t: 'Định nghĩa & Quy tắc nhân xác suất', b: 'Với $P(B) &gt; 0$: $$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$$<br/>• <b>Quy tắc nhân xác suất:</b><br/>$P(A \\cap B) = P(B)\\cdot P(A \\mid B) = P(A)\\cdot P(B \\mid A)$.<br/>• <b>Biến cố đối:</b> $P(\\bar{A} \\mid B) = 1 - P(A \\mid B)$.', tip: 'Luôn chia cho xác suất của <b>biến cố đã xảy ra (đứng sau dấu gạch $|$)</b>!' },
+          { t: 'Biến cố độc lập', b: 'Hai biến cố $A$ và $B$ độc lập khi và chỉ khi:<br/>• $P(A \\cap B) = P(A)\\cdot P(B)$.<br/>• $P(A \\mid B) = P(A)$ và $P(B \\mid A) = P(B)$.', tip: 'Chú ý: $P(A \\mid B)$ nói chung <b>khác</b> $P(B \\mid A)$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Với $P(B) &gt; 0$, công thức đúng của $P(A \\mid B)$ là:', ['$\\dfrac{P(A \\cap B)}{P(B)}$', '$\\dfrac{P(A \\cap B)}{P(A)}$', '$P(A)\\cdot P(B)$', '$\\dfrac{P(A)}{P(B)}$'], 'A', 'Chia cho biến cố đứng sau dấu $|$.', 'Chọn <b>A</b>.'),
+          sh('q2', 'TH', 'Cho $P(B) = 0,5$ và $P(A \\cap B) = 0,2$. Tính $P(A \\mid B)$.', 0.4, 'Ví dụ: 0,4', '$0,2 \\div 0,5$.', '$P(A \\mid B) = 0,4$.'),
+          sh('q3', 'TH', 'Cho $P(A) = 0,6$ và $P(B \\mid A) = 0,5$. Tính $P(A \\cap B)$.', 0.3, 'Ví dụ: 0,3', 'Nhân $0,6 \\times 0,5$.', '$0,3$.'),
+          tf('q4', 'NB', 'Xét tính đúng/sai:', [
+            ['$0 \\le P(A \\mid B) \\le 1$.', true, 'Mọi xác suất đều nằm trong $[0; 1]$.'],
+            ['Nếu $A, B$ độc lập thì $P(A \\mid B) = P(A)$.', true, 'Đúng.'],
+            ['$P(A \\mid B) = P(B \\mid A)$ luôn đúng.', false, 'Sai! Chỉ bằng nhau khi $P(A) = P(B)$.'],
+            ['$P(A \\cap B) = P(A)\\cdot P(B \\mid A)$.', true, 'Đúng.']
+          ], 'Ôn kỹ tính chất.'),
+          mcq('q5', 'NB', 'Với $P(A) &gt; 0$, công thức đúng của $P(B \\mid A)$ là:', ['$\\dfrac{P(A \\cap B)}{P(A)}$', '$\\dfrac{P(A \\cap B)}{P(B)}$', '$P(A) + P(B)$', '$1 - P(A)$'], 'A', 'Chia cho xác suất của biến cố đứng sau dấu $|$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Công thức biến cố đối có điều kiện là:', ['$P(\\bar{A} \\mid B) = 1 - P(A \\mid B)$', '$P(\\bar{A} \\mid B) = 1 - P(B)$', '$P(\\bar{A} \\mid B) = P(A \\mid B)$', '$P(\\bar{A} \\mid B) = 0$'], 'A', 'Giống biến cố đối thông thường nhưng giữ nguyên điều kiện $B$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Nếu $A$ và $B$ là hai biến cố độc lập thì:', ['$P(A \\cap B) = P(A)\\cdot P(B)$', '$P(A \\cap B) = 0$', '$P(A \\cap B) = P(A) + P(B)$', '$P(A \\mid B) = 0$'], 'A', 'Định nghĩa biến cố độc lập.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Cho $P(A \\mid B) = 0,7$. Khi đó $P(\\bar{A} \\mid B)$ bằng:', ['$0,3$', '$0,7$', '$1$', '$0,5$'], 'A', 'Lấy $1 - 0,7$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Cho $A, B$ độc lập có $P(A) = 0,4$ và $P(B) = 0,5$. Giá trị $P(A \\mid B)$ là:', ['$0,4$', '$0,5$', '$0,2$', '$0,9$'], 'A', 'Khi độc lập thì $P(A \\mid B) = P(A)$.', 'Chọn <b>A</b>.'),
+          sh('q10', 'NB', 'Cho $P(B) = 0,8$ và $P(A \\cap B) = 0,4$. Tính $P(A \\mid B)$.', 0.5, 'Ví dụ: 0,5', '$0,4 \\div 0,8$.', '$0,5$.'),
+          sh('q11', 'NB', 'Cho $P(A) = 0,5$ và $P(A \\cap B) = 0,15$. Tính $P(B \\mid A)$.', 0.3, 'Ví dụ: 0,3', '$0,15 \\div 0,5$.', '$0,3$.'),
+          sh('q12', 'TH', 'Cho $P(B) = 0,6$ và $P(A \\mid B) = 0,5$. Tính $P(A \\cap B)$.', 0.3, 'Ví dụ: 0,3', '$0,6 \\times 0,5$.', '$0,3$.'),
+          sh('q13', 'TH', 'Cho $P(A) = 0,4;\\ P(B) = 0,5$ và $A, B$ độc lập. Tính $P(A \\cap B)$.', 0.2, 'Ví dụ: 0,2', '$0,4 \\times 0,5$.', '$0,2$.'),
+          sh('q14', 'TH', 'Cho $P(A \\mid B) = 0,65$. Tính $P(\\bar{A} \\mid B)$.', 0.35, 'Ví dụ: 0,35', '$1 - 0,65$.', '$0,35$.'),
+          sh('q15', 'TH', 'Cho $P(B) = 0,4$ và $P(A \\cap B) = 0,1$. Tính $P(A \\mid B)$.', 0.25, 'Ví dụ: 0,25', '$0,1 \\div 0,4$.', '$0,25$.'),
+          sh('q16', 'VD', 'Cho $P(A) = 0,5;\\ P(B) = 0,4;\\ P(A \\cap B) = 0,2$. Tính $P(A \\mid B) - P(B \\mid A)$.', 0.1, 'Ví dụ: 0,1', '$P(A|B) = 0,5;\\ P(B|A) = 0,4$.', '$0,5 - 0,4 = 0,1$.'),
+          tf('q17', 'NB', 'Cho $P(A) = 0,4;\\ P(B) = 0,5;\\ P(A \\cap B) = 0,2$:', [
+            ['$P(A \\mid B) = 0,4$.', true, '$0,2 \\div 0,5 = 0,4$.'],
+            ['$P(B \\mid A) = 0,5$.', true, '$0,2 \\div 0,4 = 0,5$.'],
+            ['$A$ và $B$ là hai biến cố độc lập.', true, 'Vì $P(A)P(B) = P(A\\cap B)$.'],
+            ['$P(\\bar{A} \\mid B) = 0,4$.', false, 'Sai! Phải là $1 - 0,4 = 0,6$.']
+          ], 'Kiểm tra tích $P(A)\\cdot P(B)$.'),
+          tf('q18', 'TH', 'Xét ý nghĩa xác suất có điều kiện:', [
+            ['$P(A \\mid B)$ là xác suất $A$ xảy ra khi biết $B$ đã xảy ra.', true, 'Đúng.'],
+            ['Nếu $A, B$ xung khắc ($P(B)&gt;0$) thì $P(A \\mid B) = 0$.', true, 'Đúng vì $P(A\\cap B) = 0$.'],
+            ['$P(B \\mid B) = 1$ (với $P(B)&gt;0$).', true, 'Đúng.'],
+            ['$P(A \\mid B)$ luôn lớn hơn $P(A)$.', false, 'Sai! Có thể nhỏ hơn hoặc bằng.']
+          ], 'Ôn chắc khái niệm.'),
+          mt('q19', 'NB', 'Nối đúng ký hiệu với công thức:', [
+            ['$P(A \\mid B)$', 'P(A∩B) / P(B)'],
+            ['$P(B \\mid A)$', 'P(A∩B) / P(A)'],
+            ['$P(\\bar{A} \\mid B)$', '1 − P(A|B)'],
+            ['$P(A \\cap B)$', 'P(A)·P(B|A)']
+          ], '4 công thức vàng Bài 18.'),
+          mt('q20', 'TH', 'Nối đúng trường hợp đặc biệt:', [
+            ['$A, B$ độc lập', 'P(A|B) = P(A)'],
+            ['$A, B$ xung khắc', 'P(A|B) = 0'],
+            ['Biến cố chắc chắn', 'P(B|B) = 1'],
+            ['Quy tắc nhân độc lập', 'P(A∩B) = P(A)·P(B)']
+          ], 'Nhận diện nhanh các tính chất.')
+        ]
+      },
+      {
+        id: 'b19', ch: 'c6', kind: 'lesson', num: 'B19',
+        title: 'Bài 19: Công thức xác suất toàn phần và Bayes',
+        desc: 'Sơ đồ hình cây, công thức xác suất toàn phần và công thức Bayes đầy đủ.',
+        theory: [
+          { t: 'Công thức xác suất toàn phần', b: 'Với mọi biến cố $A$ và $B$ ($0 &lt; P(A) &lt; 1$): $$P(B) = P(A)\\cdot P(B \\mid A) + P(\\bar{A})\\cdot P(B \\mid \\bar{A})$$' + SVG_TREE_B19, tip: 'Vẽ nhanh sơ đồ hình cây 2 nhánh rồi cộng các nhánh cùng đi đến $B$!' },
+          { t: 'Công thức Bayes', b: 'Với $P(B) &gt; 0$: $$P(A \\mid B) = \\dfrac{P(A)\\cdot P(B \\mid A)}{P(B)} = \\dfrac{P(A)\\cdot P(B \\mid A)}{P(A)\\cdot P(B \\mid A) + P(\\bar{A})\\cdot P(B \\mid \\bar{A})}$$', tip: 'Trong đề thi TN THPT, công thức Bayes thường hỏi dạng <i>“biết kết quả $B$ đã xảy ra, tính xác suất do nguyên nhân $A$ gây ra”</i>.' }
+        ],
+        questions: [
+          sh('q1', 'TH', 'Cho $P(A) = 0,4;\\ P(B|A) = 0,5;\\ P(B|\\bar{A}) = 0,2$. Tính $P(B)$.', 0.32, 'Ví dụ: 0,32', '$0,4\\cdot 0,5 + 0,6\\cdot 0,2$.', '$0,2 + 0,12 = 0,32$.'),
+          sh('q2', 'VD', 'Với số liệu câu trên ($P(B)=0,32$), tính $P(A \\mid B)$ (làm tròn 3 chữ số).', 0.625, 'Ví dụ: 0,625', '$\\dfrac{0,2}{0,32}$.', '$0,625$.'),
+          mcq('q3', 'NB', 'Biến cố đối $\\bar{A}$ có xác suất $P(\\bar{A}) = 0,35$ thì $P(A)$ bằng:', ['$0,65$', '$0,35$', '$0,75$', '$1,35$'], 'A', '$1 - 0,35$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Biểu thức nào là công thức xác suất toàn phần đúng?', ['$P(A)P(B|A)+P(\\bar{A})P(B|\\bar{A})$', '$P(A)+P(\\bar{A})$', '$P(A)P(B|A)-P(\\bar{A})P(B|\\bar{A})$', '$P(B|A)+P(B|\\bar{A})$'], 'A', 'Cộng 2 nhánh của sơ đồ hình cây dẫn tới $B$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Công thức Bayes tính $P(A \\mid B)$ khi biết $P(B) &gt; 0$ là:', ['$\\dfrac{P(A)P(B|A)}{P(B)}$', '$\\dfrac{P(B)}{P(A)}$', '$P(A)P(B)$', '$\\dfrac{P(A)}{P(B|A)}$'], 'A', 'Lấy nhánh $A \\cap B$ chia cho xác suất toàn phần $P(B)$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Trong sơ đồ hình cây 2 nhánh $A$ và $\\bar{A}$, tổng $P(A) + P(\\bar{A})$ luôn bằng:', ['$1$', '$0$', '$0,5$', '$2$'], 'A', 'Hai biến cố đối nhau.', 'Chọn <b>A</b>.'),
+          sh('q7', 'NB', 'Cho $P(A) = 0,7$. Tính $P(\\bar{A})$.', 0.3, 'Ví dụ: 0,3', '$1 - 0,7$.', '$0,3$.'),
+          sh('q8', 'NB', 'Cho $P(A) = 0,25$. Tính $P(\\bar{A})$.', 0.75, 'Ví dụ: 0,75', '$1 - 0,25$.', '$0,75$.'),
+          sh('q9', 'TH', 'Cho $P(A) = 0,5;\\ P(B|A) = 0,6;\\ P(B|\\bar{A}) = 0,2$. Tính $P(B)$.', 0.4, 'Ví dụ: 0,4', '$0,5\\cdot 0,6 + 0,5\\cdot 0,2$.', '$0,3 + 0,1 = 0,4$.'),
+          sh('q10', 'TH', 'Cho $P(A) = 0,6;\\ P(B|A) = 0,5;\\ P(B|\\bar{A}) = 0,25$. Tính $P(B)$.', 0.4, 'Ví dụ: 0,4', '$0,6\\cdot 0,5 + 0,4\\cdot 0,25$.', '$0,3 + 0,1 = 0,4$.'),
+          sh('q11', 'TH', 'Cho $P(A) = 0,5;\\ P(B|A) = 0,6;\\ P(B) = 0,4$. Tính $P(A \\mid B)$.', 0.75, 'Ví dụ: 0,75', '$\\dfrac{0,5\\cdot 0,6}{0,4}$.', '$0,3 \\div 0,4 = 0,75$.'),
+          sh('q12', 'TH', 'Cho $P(A) = 0,3;\\ P(B|A) = 0,8;\\ P(B|\\bar{A}) = 0,1$. Tính $P(B)$.', 0.31, 'Ví dụ: 0,31', '$0,3\\cdot 0,8 + 0,7\\cdot 0,1$.', '$0,24 + 0,07 = 0,31$.'),
+          sh('q13', 'TH', 'Cho $P(A) = 0,2;\\ P(B|A) = 0,5;\\ P(B) = 0,4$. Tính $P(A \\mid B)$.', 0.25, 'Ví dụ: 0,25', '$\\dfrac{0,1}{0,4}$.', '$0,25$.'),
+          sh('q14', 'TH', 'Cho $P(A \\mid B) = 0,4$. Tính $P(\\bar{A} \\mid B)$.', 0.6, 'Ví dụ: 0,6', '$1 - 0,4$.', '$0,6$.'),
+          sh('q15', 'VD', 'Cho $P(A) = 0,4;\\ P(B|A) = 0,7;\\ P(B|\\bar{A}) = 0,2$. Tính $P(B)$.', 0.4, 'Ví dụ: 0,4', '$0,4\\cdot 0,7 + 0,6\\cdot 0,2$.', '$0,28 + 0,12 = 0,4$.'),
+          sh('q16', 'VD', 'Với số liệu câu trên ($P(B)=0,4$), tính $P(A \\mid B)$.', 0.7, 'Ví dụ: 0,7', '$\\dfrac{0,28}{0,4}$.', '$0,7$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai với công thức toàn phần & Bayes:', [
+            ['$P(A) + P(\\bar{A}) = 1$.', true, 'Đúng.'],
+            ['$P(B) = P(A\\cap B) + P(\\bar{A}\\cap B)$.', true, 'Đúng.'],
+            ['$P(A\\mid B) + P(\\bar{A}\\mid B) = 1$.', true, 'Đúng.'],
+            ['$P(B)$ có thể lớn hơn $1$.', false, 'Sai! Luôn $\\le 1$.']
+          ], 'Ôn kỹ 2 công thức lõi.'),
+          tf('q18', 'TH', 'Cho $P(A) = 0,5;\\ P(B|A) = 0,8;\\ P(B|\\bar{A}) = 0,2$:', [
+            ['$P(\\bar{A}) = 0,5$.', true, 'Đúng.'],
+            ['$P(A\\cap B) = 0,4$.', true, '$0,5\\cdot 0,8$.'],
+            ['$P(B) = 0,5$.', true, '$0,4 + 0,1 = 0,5$.'],
+            ['$P(A\\mid B) = 0,5$.', false, 'Sai! $0,4 \\div 0,5 = 0,8$.']
+          ], 'Kiểm tra từng bước theo sơ đồ hình cây.'),
+          mt('q19', 'NB', 'Nối đúng mỗi công thức với tên gọi:', [
+            ['$P(A)P(B|A)+P(\\bar{A})P(B|\\bar{A})$', 'Xác suất toàn phần'],
+            ['$P(A)P(B|A)/P(B)$', 'Công thức Bayes'],
+            ['$1 - P(A)$', 'Xác suất biến cố đối'],
+            ['$P(A)·P(B|A)$', 'Xác suất P(A∩B)']
+          ], 'Ôn nhanh 4 công thức Chương VI.'),
+          mt('q20', 'TH', 'Nối đúng bước giải bài toán Bayes trên sơ đồ hình cây:', [
+            ['Bước 1', 'Xác định P(A), P(Ā)'],
+            ['Bước 2', 'Tính P(B|A), P(B|Ā)'],
+            ['Bước 3', 'Tính P(B) toàn phần'],
+            ['Bước 4', 'Lấy nhánh A∩B chia P(B)']
+          ], 'Quy trình 4 bước giải cực gọn.')
+        ]
+      },
+      {
+        id: 'b19', ch: 'c6', kind: 'lesson', num: 'B19',
+        title: 'Bài 19: Công thức xác suất toàn phần và Bayes',
+        desc: 'Sơ đồ hình cây, công thức xác suất toàn phần và công thức Bayes đầy đủ.',
+        theory: [
+          { t: 'Công thức xác suất toàn phần', b: 'Với mọi biến cố $A$ và $B$ ($0 &lt; P(A) &lt; 1$): $$P(B) = P(A)\\cdot P(B \\mid A) + P(\\bar{A})\\cdot P(B \\mid \\bar{A})$$' + SVG_TREE_B19, tip: 'Vẽ nhanh sơ đồ hình cây 2 nhánh rồi cộng các nhánh cùng đi đến $B$!' },
+          { t: 'Công thức Bayes', b: 'Với $P(B) &gt; 0$: $$P(A \\mid B) = \\dfrac{P(A)\\cdot P(B \\mid A)}{P(B)} = \\dfrac{P(A)\\cdot P(B \\mid A)}{P(A)\\cdot P(B \\mid A) + P(\\bar{A})\\cdot P(B \\mid \\bar{A})}$$', tip: 'Trong đề thi TN THPT, công thức Bayes thường hỏi dạng <i>“biết kết quả $B$ đã xảy ra, tính xác suất do nguyên nhân $A$ gây ra”</i>.' }
+        ],
+        questions: [
+          sh('q1', 'TH', 'Cho $P(A) = 0,4;\\ P(B|A) = 0,5;\\ P(B|\\bar{A}) = 0,2$. Tính $P(B)$.', 0.32, 'Ví dụ: 0,32', '$0,4\\cdot 0,5 + 0,6\\cdot 0,2$.', '$0,2 + 0,12 = 0,32$.'),
+          sh('q2', 'VD', 'Với số liệu câu trên ($P(B)=0,32$), tính $P(A \\mid B)$ (làm tròn 3 chữ số).', 0.625, 'Ví dụ: 0,625', '$\\dfrac{0,2}{0,32}$.', '$0,625$.'),
+          mcq('q3', 'NB', 'Biến cố đối $\\bar{A}$ có xác suất $P(\\bar{A}) = 0,35$ thì $P(A)$ bằng:', ['$0,65$', '$0,35$', '$0,75$', '$1,35$'], 'A', '$1 - 0,35$.', 'Chọn <b>A</b>.')
+        ]
+      },
+      {
+        id: 'tx6', ch: 'c6', kind: 'exam', num: 'Đề TX6', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương VI (15 phút)',
+        desc: '6 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          mcq('q1', 'NB', 'Cho $P(B) = 0,4;\\ P(A \\cap B) = 0,1$. Giá trị $P(A \\mid B)$ là:', ['$0,25$', '$0,04$', '$0,4$', '$0,5$'], 'A', '', '$0,1 \\div 0,4 = 0,25$.', 'b18'),
+          sh('q2', 'NB', 'Cho $P(A) = 0,7$. Tính $P(\\bar{A})$.', 0.3, 'Ví dụ: 0,3', '', '$1 - 0,7 = 0,3$.', 'b19'),
+          sh('q3', 'TH', 'Cho $P(A) = 0,5;\\ P(B \\mid A) = 0,6$. Tính $P(A \\cap B)$.', 0.3, 'Ví dụ: 0,3', '', '$0,5 \\times 0,6 = 0,3$.', 'b18'),
+          sh('q4', 'TH', 'Cho $P(A) = 0,5;\\ P(B|A) = 0,4;\\ P(B|\\bar{A}) = 0,2$. Tính $P(B)$.', 0.3, 'Ví dụ: 0,3', '', '$0,2 + 0,1 = 0,3$.', 'b19'),
+          sh('q5', 'VD', 'Cho $P(A)=0,5;\\ P(B|A)=0,4;\\ P(B)=0,3$. Tính $P(A|B)$ (làm tròn 2 chữ số).', 0.67, 'Ví dụ: 0,67', '', '$0,2 \\div 0,3 \\approx 0,67$.', 'b19'),
+          tf('q6', 'NB', 'Xét tính đúng/sai:', [
+            ['$P(A) + P(\\bar{A}) = 1$.', true, 'Đúng.'],
+            ['$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$ với $P(B) &gt; 0$.', true, 'Đúng.'],
+            ['Xác suất toàn phần có thể lớn hơn $1$.', false, 'Sai! Luôn $\\le 1$.'],
+            ['Sơ đồ hình cây giúp trực quan hóa công thức Bayes.', true, 'Đúng.']
+          ], '', 'b19')
+        ]
+      }
+    ];
+
+    /* ==================== TRẠNG THÁI, CHẤM BÀI & RENDER ==================== */
+    let state = loadState(), timerHandle = null, remainingSec = 0, openHints = {};
+    function toggleHint(key) { openHints[key] = !openHints[key]; render(); }
+    function getDefaultState() { return { activeTab: 'catalog', activeId: 'b11', expanded: { c4: true, c5: true, c6: true }, fontSize: 'md', studentName: '', studentClass: '12A1', progress: {}, examHistory: [] }; }
+    function loadState() { try { const r = localStorage.getItem(STORE_KEY); return r ? Object.assign(getDefaultState(), JSON.parse(r)) : getDefaultState(); } catch (e) { return getDefaultState(); } }
+    function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function ensureProg(id) { if (!state.progress[id]) state.progress[id] = { ans: {}, submitted: false, score: 0, right: 0, wrongRefs: [], shuffleMap: {} }; return state.progress[id]; }
+    function getModule(id) { return MODULES.find(m => m.id === id) || MODULES[0]; }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2800); }
+    function cycleFont() { const o = ['sm','md','lg']; state.fontSize = o[(o.indexOf(state.fontSize)+1)%3]; saveState(); showToast('Cỡ chữ: ' + state.fontSize.toUpperCase()); render(); }
+    function fontCls() { return state.fontSize === 'sm' ? 'text-xs' : (state.fontSize === 'lg' ? 'text-[15.5px]' : 'text-[13.5px]'); }
+    function stopExamTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } const b = document.getElementById('examTimerBar'); if (b) b.classList.add('hidden'); }
+    function startExamTimer(min, id) {
+      stopExamTimer(); remainingSec = (min || 15) * 60;
+      const b = document.getElementById('examTimerBar'), t = document.getElementById('examTimerText');
+      if (b) b.classList.remove('hidden');
+      const u = () => { if (t) t.textContent = String(Math.floor(remainingSec/60)).padStart(2,'0') + ':' + String(remainingSec%60).padStart(2,'0'); };
+      u();
+      timerHandle = setInterval(() => { remainingSec--; if (remainingSec <= 0) { stopExamTimer(); showToast('Hết giờ! Hệ thống tự nộp bài.'); submitExam(id); } else u(); }, 1000);
+    }
+    function openModule(id, tab) {
+      const m = getModule(id); state.activeId = id;
+      if (m.kind === 'exam') {
+        const p = ensureProg(id); state.activeTab = 'quiz';
+        if (!p.submitted) {
+          p.ans = {}; p.shuffleMap = {};
+          m.questions.forEach(q => { if (q.type === 'mcq') { const a = q.options.map((_, i) => i); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } p.shuffleMap[q.id] = a; } });
+          startExamTimer(m.durationMin || 15, id);
+        } else stopExamTimer();
+      } else { stopExamTimer(); state.activeTab = tab || 'theory'; }
+      saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goCatalog() { stopExamTimer(); state.activeTab = 'catalog'; saveState(); render(); }
+    function switchTab(t) { if (t !== 'quiz') stopExamTimer(); state.activeTab = t; saveState(); render(); }
+    function toggleCh(cid) { state.expanded[cid] = !state.expanded[cid]; saveState(); render(); }
+    function checkSingle(mid, qid) {
+      const m = getModule(mid), q = m.questions.find(x => x.id === qid); if (!q) return;
+      const p = ensureProg(mid), a = p.ans[qid] || {}; let ratio = 0;
+      if (q.type === 'mcq') { if (!a.val) { showToast('Hãy chọn 1 đáp án nhé!'); return; } ratio = a.val === q.correct ? 1 : 0; }
+      else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'); if (!raw) { showToast('Hãy nhập đáp số!'); return; } const num = Number(raw); ratio = (!isNaN(num) && Math.abs(num - Number(q.answer)) < 0.02) ? 1 : 0; }
+      else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); ratio = ok / q.items.length; }
+      else if (q.type === 'match') { let ok = 0, mm = a.match || {}; q.pairs.forEach((pr,i) => { if (mm[i] === pr[1]) ok++; }); ratio = ok / q.pairs.length; }
+      a.checked = true; a.ratio = ratio; p.ans[qid] = a; saveState();
+      showToast(ratio === 1 ? 'Chính xác tuyệt đối!' : (ratio > 0 ? 'Đúng ' + Math.round(ratio*100) + '%' : 'Chưa đúng — xem gợi ý nhé!'));
+      render();
+    }
+    function submitExam(eid) {
+      stopExamTimer(); const m = getModule(eid), p = ensureProg(eid); let pts = 0; const wr = new Set();
+      m.questions.forEach(q => {
+        const a = p.ans[q.id] || {}; let r = 0;
+        if (q.type === 'mcq') r = a.val === q.correct ? 1 : 0;
+        else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'), n = Number(raw); r = (raw !== '' && !isNaN(n) && Math.abs(n - Number(q.answer)) < 0.02) ? 1 : 0; }
+        else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); r = ok / q.items.length; }
+        a.checked = true; a.ratio = r; p.ans[q.id] = a; pts += r; if (r < 1 && q.ref) wr.add(q.ref);
+      });
+      const sc = Math.round(((pts / m.questions.length) * 10) * 4) / 4;
+      p.submitted = true; p.score = sc; p.right = Math.round(pts*10)/10; p.wrongRefs = Array.from(wr);
+      state.examHistory.unshift({ id: m.id, num: m.num, score: sc, date: new Date().toLocaleDateString('vi-VN') });
+      saveState(); showToast('Đã chấm điểm: ' + sc + ' / 10'); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function retakeExam(eid) { const p = ensureProg(eid); p.submitted = false; p.ans = {}; saveState(); openModule(eid, 'quiz'); }
+    function setMcq(mid, qid, l) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: l }); saveState(); render(); }
+    function setShort(mid, qid, v) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: v }); saveState(); }
+    function setTf(mid, qid, i, b) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.tf = Object.assign({}, a.tf||{}, { [i]: b }); p.ans[qid] = a; saveState(); render(); }
+    function setMatch(mid, qid, i, v) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.match = Object.assign({}, a.match||{}, { [i]: v }); p.ans[qid] = a; saveState(); }
+
+    function renderCatalog() {
+      let tq = 0, te = 0; MODULES.forEach(m => { tq += m.questions.length; if (m.kind === 'exam') te++; });
+      const chHtml = CHAPTERS.map(ch => {
+        const list = MODULES.filter(m => m.ch === ch.id), open = !!state.expanded[ch.id];
+        const items = list.map(m => {
+          const ex = m.kind === 'exam', p = ensureProg(m.id);
+          return '<button type="button" onclick="openModule(\''+m.id+'\')" class="w-full text-left p-3 rounded-2xl border '+(ex?'bg-rose-50 border-rose-200':'bg-white border-slate-200')+' flex items-center gap-3">'
+            + '<div class="w-11 h-11 rounded-xl flex items-center justify-center text-[11px] font-black shrink-0 '+(ex?'bg-rose-600 text-white':'bg-blue-100 text-blue-800')+'">'+m.num.replace('Đề ','')+'</div>'
+            + '<div class="min-w-0 flex-1"><div class="text-[13px] font-extrabold '+(ex?'text-rose-900':'text-slate-900')+'">'+m.title+'</div><div class="text-[11px] text-slate-500 truncate">'+m.questions.length+' câu • '+m.desc+'</div></div>'
+            + (ex && p.submitted ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">'+p.score+' đ</span>' : '<span class="text-slate-400 text-xs font-bold">→</span>')
+            + '</button>';
+        }).join('');
+        return '<div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"><button type="button" onclick="toggleCh(\''+ch.id+'\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between bg-slate-50/70"><div><div class="text-[10.5px] font-black text-blue-700">'+ch.code+'</div><div class="text-[13.5px] font-extrabold text-slate-900">'+ch.title+'</div><div class="text-[11px] text-slate-500">'+ch.sub+'</div></div><span class="text-xs font-black text-slate-500">'+(open?'▲':'▼')+'</span></button>'+(open?'<div class="p-3 space-y-2 border-t border-slate-100">'+items+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in"><div class="grid grid-cols-3 gap-2"><div class="bg-white border border-slate-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-blue-800">9</b><span class="text-[10px] font-bold text-slate-500">Bài học</span></div><div class="bg-white border border-slate-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-rose-600">'+te+'</b><span class="text-[10px] font-bold text-slate-500">Đề TX 15\'</span></div><div class="bg-white border border-slate-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-emerald-700">'+tq+'</b><span class="text-[10px] font-bold text-slate-500">Câu hỏi</span></div></div>'+chHtml+'</div>';
+    }
+    function renderTheory(m) {
+      if (m.kind === 'exam') return '<div class="bg-white rounded-3xl p-5 text-center border border-slate-200 space-y-3 fade-in"><div class="text-3xl">⏱️</div><div class="font-black">'+m.title+'</div><button type="button" onclick="openModule(\''+m.id+'\',\'quiz\')" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-sm font-extrabold">Bắt đầu làm đề ngay</button></div>';
+      return '<div class="space-y-3 fade-in">'+(m.theory||[]).map((t,i)=>'<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2"><div class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10.5px] font-extrabold">Thẻ '+(i+1)+' • '+t.t+'</div><div class="'+fontCls()+' leading-relaxed text-slate-800">'+t.b+'</div>'+(t.tip?'<div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-[11.5px] text-amber-900"><b>💡 Mẹo nhớ:</b> '+t.tip+'</div>':'')+'</div>').join('')+'<button type="button" onclick="switchTab(\'quiz\')" class="w-full py-3.5 rounded-2xl bg-blue-700 text-white text-sm font-extrabold shadow-md">Sang phần Luyện tập ('+m.questions.length+' câu) →</button></div>';
+    }
+    function renderQuiz(m) {
+      const p = ensureProg(m.id), ex = m.kind === 'exam', lock = ex && !p.submitted;
+      const head = (ex && p.submitted)
+        ? '<div class="bg-gradient-to-br from-emerald-700 to-teal-600 text-white rounded-3xl p-4 text-center space-y-2"><div class="text-xs font-bold">KẾT QUẢ KIỂM TRA TX</div><div class="text-4xl font-black">'+p.score+'<span class="text-lg"> / 10</span></div><div class="text-xs">Đạt '+p.right+'/'+m.questions.length+' câu</div>'+(p.wrongRefs.length?'<div class="flex flex-wrap justify-center gap-1.5">'+p.wrongRefs.map(r=>'<button type="button" onclick="openModule(\''+r+'\',\'theory\')" class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">Ôn lại '+r.toUpperCase()+' →</button>').join('')+'</div>':'')+'<button type="button" onclick="retakeExam(\''+m.id+'\')" class="mt-1 px-4 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold">↺ Làm lại đề</button></div>'
+        : (ex ? '<div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs text-rose-900"><b>Chế độ kiểm tra:</b> Đã tạm khóa Gợi ý &amp; xáo đáp án A/B/C/D.</div>' : '');
+      const qs = m.questions.map((q,idx) => {
+        const a = p.ans[q.id]||{}, sc = !!a.checked; let body = '';
+        if (q.type === 'mcq') {
+          const L = ['A','B','C','D'], ord = (p.shuffleMap && p.shuffleMap[q.id]) ? p.shuffleMap[q.id] : q.options.map((_,i)=>i);
+          body = '<div class="space-y-2 mt-2">'+ord.map((oi,di)=>{ const ol=L[oi], sel=a.val===ol; let c='bg-slate-50 border-slate-200 text-slate-800'; if(sc && ol===q.correct) c='bg-emerald-50 border-emerald-500 text-emerald-900 font-bold'; else if(sc && sel) c='bg-rose-50 border-rose-400 text-rose-900'; else if(sel) c='bg-blue-50 border-blue-500 text-blue-900 font-bold'; return '<button type="button" '+(p.submitted?'disabled':'')+' onclick="setMcq(\''+m.id+'\',\''+q.id+'\',\''+ol+'\')" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs flex gap-2 items-center '+c+'"><span class="w-6 h-6 rounded-lg bg-white border flex items-center justify-center font-black shrink-0">'+L[di]+'</span><span>'+q.options[oi]+'</span></button>'; }).join('')+'</div>';
+        } else if (q.type === 'short') {
+          body = '<div class="mt-2"><input type="text" '+(p.submitted?'disabled':'')+' value="'+(a.val||'')+'" oninput="setShort(\''+m.id+'\',\''+q.id+'\',this.value)" placeholder="'+q.placeholder+'" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50"/></div>';
+        } else if (q.type === 'tf') {
+          const tm = a.tf||{};
+          body = '<div class="space-y-2 mt-2">'+q.items.map((it,i)=>{ const v=tm[i]; return '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs"><div><b>'+String.fromCharCode(97+i)+')</b> '+it[0]+'</div><div class="flex gap-2"><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',true)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===true?'bg-blue-600 text-white border-blue-600':'bg-white text-slate-700')+'">Đúng</button><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',false)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===false?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-700')+'">Sai</button></div>'+(sc?'<div class="text-[11px] font-semibold '+(v===it[1]?'text-emerald-700':'text-rose-700')+'">'+(v===it[1]?'✓ ':'✗ ')+it[2]+'</div>':'')+'</div>'; }).join('')+'</div>';
+        } else if (q.type === 'match') {
+          const mm = a.match||{}, rs = q.pairs.map(pr=>pr[1]);
+          body = '<div class="space-y-2 mt-2">'+q.pairs.map((pr,i)=>'<div class="p-2.5 rounded-xl bg-slate-50 border flex flex-col gap-1.5 text-xs"><div class="font-bold">'+pr[0]+'</div><select onchange="setMatch(\''+m.id+'\',\''+q.id+'\','+i+',this.value)" class="px-2.5 py-2 rounded-lg border bg-white text-xs"><option value="">— Chọn —</option>'+rs.map(r=>'<option value="'+r+'" '+(mm[i]===r?'selected':'')+'>'+r+'</option>').join('')+'</select></div>').join('')+'</div>';
+        }
+        const bl = q.level==='NB'?'bg-emerald-100 text-emerald-800':(q.level==='TH'?'bg-blue-100 text-blue-800':'bg-amber-100 text-amber-800');
+        return '<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm"><div class="flex justify-between mb-1.5"><span class="text-[11px] font-black text-slate-500">CÂU '+(idx+1)+'</span><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold '+bl+'">'+q.level+'</span></div><div class="'+fontCls()+' font-semibold text-slate-900 leading-relaxed">'+q.prompt+'</div>'+body+(!ex?'<div class="mt-3 flex gap-2"><button type="button" onclick="checkSingle(\''+m.id+'\',\''+q.id+'\')" class="flex-1 py-2 rounded-xl bg-blue-700 text-white text-xs font-extrabold">Kiểm tra</button>'+(q.hint?'<button type="button" onclick="toggleHint(\''+m.id+'_'+q.id+'\')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">💡 '+(openHints[m.id+'_'+q.id]?'Ẩn gợi ý':'Gợi ý')+'</button>':'')+'</div>':'')+(!ex&&openHints[m.id+'_'+q.id]&&q.hint?'<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-900 leading-relaxed"><b>💡 Gợi ý:</b> '+q.hint+'</div>':'')+(sc&&q.sol?'<div class="mt-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900"><b>Giải nhanh:</b> '+q.sol+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in">'+head+qs+(lock?'<button type="button" onclick="submitExam(\''+m.id+'\')" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-sm font-extrabold shadow-md">📤 Nộp bài &amp; Chấm điểm (thang 10)</button>':'')+'</div>';
+    }
+    function renderResult() {
+      const h = state.examHistory.length===0 ? '<div class="text-xs text-slate-500 text-center py-4">Chưa có lịch sử làm Đề TX.</div>' : state.examHistory.map(x=>'<div class="flex justify-between p-2.5 rounded-xl bg-slate-50 border text-xs"><div><b>'+x.num+'</b> • <span class="text-slate-500">'+x.date+'</span></div><span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-black">'+x.score+' / 10</span></div>').join('');
+      return '<div class="space-y-3 fade-in"><div class="bg-white rounded-3xl p-4 border space-y-2.5"><div class="text-xs font-black text-slate-700">THÔNG TIN HỌC SINH</div><input type="text" value="'+(state.studentName||'')+'" oninput="state.studentName=this.value;saveState();" placeholder="Nhập họ và tên..." class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/><input type="text" value="'+(state.studentClass||'')+'" oninput="state.studentClass=this.value;saveState();" placeholder="Lớp (vd: 12A1)" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/></div><div class="bg-white rounded-3xl p-4 border space-y-2"><div class="text-xs font-black text-slate-700">LỊCH SỬ KIỂM TRA TX 15 PHÚT</div>'+h+'</div><button type="button" onclick="localStorage.removeItem(STORE_KEY);state=getDefaultState();render();showToast(\'Đã đặt lại tiến độ!\');" class="w-full py-2.5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold">↺ Đặt lại tiến độ trên máy</button></div>';
+    }
+    function renderMathIn(el) { if (!el || typeof renderMathInElement !== 'function') return; try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }); } catch (e) {} }
+    function render() {
+      const m = getModule(state.activeId), main = document.getElementById('appMain');
+      document.getElementById('headerTitle').textContent = state.activeTab==='catalog' ? 'Toán 12 — Tập 2 (KNTT)' : m.num+': '+m.title.replace(/^Bài \d+:\s*/,'');
+      document.getElementById('headerSub').textContent = state.activeTab==='catalog' ? 'Toán Thầy Minh • Tự học – Vươn xa' : (m.kind==='exam'?'Phòng kiểm tra TX • Thang 10':'Lý thuyết ngắn & bài tập 4 dạng thức');
+      ['navCatalog','navTheory','navQuiz','navResult'].forEach(id=>document.getElementById(id).classList.remove('active'));
+      if (state.activeTab==='catalog') { document.getElementById('navCatalog').classList.add('active'); main.innerHTML = renderCatalog(); }
+      else if (state.activeTab==='theory') { document.getElementById('navTheory').classList.add('active'); main.innerHTML = renderTheory(m); }
+      else if (state.activeTab==='quiz') { document.getElementById('navQuiz').classList.add('active'); main.innerHTML = renderQuiz(m); }
+      else { document.getElementById('navResult').classList.add('active'); main.innerHTML = renderResult(); }
+      renderMathIn(main);
+    }
+    window.addEventListener('DOMContentLoaded', render);
+    window.addEventListener('load', () => renderMathIn(document.getElementById('appMain')));
+  </script>
+</body>
+</html>
