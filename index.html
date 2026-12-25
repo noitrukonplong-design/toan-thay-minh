@@ -61,10 +61,18 @@
         border: 1px solid rgba(255, 255, 255, 0.8);
       }
     }
-@media (min-width: 1024px) {
-  .app { max-width: 900px; }
-}
-
+    /* Mở rộng full màn hình 100% (tỉ lệ 16:9) khi học trên Laptop / PC */
+    @media (min-width: 1024px) {
+      body { padding: 0; margin: 0; background: #f8fafc; }
+      .app {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
     /* ================= HERO HEADER HIỆN ĐẠI ================= */
     .hero {
       position: relative;
