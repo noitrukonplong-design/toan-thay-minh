@@ -48,7 +48,7 @@
       }
       .bottom-nav { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
     }
-    /* Mở rộng full màn hình khi học trên Laptop / PC */
+    /* Mở rộng full màn hình 100% (tỉ lệ 16:9) khi học trên Laptop / PC */
     @media (min-width: 1024px) {
       body { padding: 0; }
       .app-shell {
@@ -192,7 +192,6 @@
        ========================================================================= */
     const VOLUME_LABEL = 'Toán 12 KNTT — Tập 1';
     const STORE_KEY = 'toan12_tap1_mrminh_v1';
-    const GAS_KEY = 'toan12_gas_url_v1';
 
     const CHAPTERS = [
       { id: 'c1', code: 'CHƯƠNG I', title: 'Ứng dụng đạo hàm để khảo sát & vẽ đồ thị', sub: '5 bài học (Bài 1–5) + Đề kiểm tra TX1 (15 phút)' },
@@ -200,9 +199,6 @@
       { id: 'c3', code: 'CHƯƠNG III', title: 'Các số đặc trưng đo mức độ phân tán', sub: '2 bài học (Bài 9–10) + Đề kiểm tra TX3 (15 phút)' }
     ];
 
-    /* =========================================================================
-       BỘ HÌNH VẼ SVG MINH HỌA LÝ THUYẾT, BẢNG BIẾN THIÊN & ĐỒ THỊ (TOÁN 12 TẬP 1)
-       ========================================================================= */
     const SVG_BBT_B1 = '<div class="svg-box">'
       + '<svg viewBox="0 0 320 112" class="w-full max-w-[310px] h-auto" xmlns="http://www.w3.org/2000/svg">'
       + '<rect x="4" y="4" width="312" height="104" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>'
@@ -357,7 +353,6 @@
       + '<text x="140" y="70" font-size="8" font-weight="700" fill="#64748b" text-anchor="middle">Khoảng biến thiên: R = Max − Min</text>'
       + '</svg></div>';
 
-    /* ===== BỘ BẢNG BIẾN THIÊN VẼ SẴN DÙNG TRONG CÂU HỎI ĐỌC BBT (CHUẨN THI TN THPT) ===== */
     const Q_BBT_1 = '<div class="svg-box"><svg viewBox="0 0 310 98" class="w-full max-w-[295px] h-auto" xmlns="http://www.w3.org/2000/svg">'
       + '<rect x="3" y="3" width="304" height="92" rx="7" fill="#fff" stroke="#334155" stroke-width="1.1"/>'
       + '<line x1="3" y1="26" x2="307" y2="26" stroke="#334155" stroke-width="1"/>'
@@ -407,19 +402,10 @@
       + '<line x1="204" y1="64" x2="274" y2="83" stroke="#1d4ed8" stroke-width="1.4"/>'
       + '</svg></div>';
 
-    /* Hàm tạo nhanh câu hỏi 4 dạng thức chuẩn 2025 */
-    function mcq(id, lvl, prompt, options, correct, hint, sol, ref) {
-      return { id, type: 'mcq', level: lvl, prompt, options, correct, hint: hint || '', sol: sol || '', ref: ref || '' };
-    }
-    function tf(id, lvl, prompt, items, hint, ref) {
-      return { id, type: 'tf', level: lvl, prompt, items, hint: hint || '', ref: ref || '' };
-    }
-    function sh(id, lvl, prompt, answer, placeholder, hint, sol, ref) {
-      return { id, type: 'short', level: lvl, prompt, answer, placeholder: placeholder || 'Nhập số', hint: hint || '', sol: sol || '', ref: ref || '' };
-    }
-    function mt(id, lvl, prompt, pairs, hint, ref) {
-      return { id, type: 'match', level: lvl, prompt, pairs, hint: hint || '', ref: ref || '' };
-    }
+    function mcq(id, lvl, prompt, options, correct, hint, sol, ref) { return { id, type: 'mcq', level: lvl, prompt, options, correct, hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function tf(id, lvl, prompt, items, hint, ref) { return { id, type: 'tf', level: lvl, prompt, items, hint: hint || '', ref: ref || '' }; }
+    function sh(id, lvl, prompt, answer, placeholder, hint, sol, ref) { return { id, type: 'short', level: lvl, prompt, answer, placeholder: placeholder || 'Nhập số', hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function mt(id, lvl, prompt, pairs, hint, ref) { return { id, type: 'match', level: lvl, prompt, pairs, hint: hint || '', ref: ref || '' }; }
 
     const MODULES = [
       /* ==================== CHƯƠNG I ==================== */
@@ -1069,9 +1055,7 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function ensureProg(id) {
@@ -1081,9 +1065,7 @@
       return state.progress[id];
     }
 
-    function getModule(id) {
-      return MODULES.find(m => m.id === id) || MODULES[0];
-    }
+    function getModule(id) { return MODULES.find(m => m.id === id) || MODULES[0]; }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1107,10 +1089,7 @@
     let remainingSec = 0;
     let openHints = {};
 
-    function toggleHint(key) {
-      openHints[key] = !openHints[key];
-      render();
-    }
+    function toggleHint(key) { openHints[key] = !openHints[key]; render(); }
     function fontCls() { return state.fontSize === 'sm' ? 'text-xs' : (state.fontSize === 'lg' ? 'text-[15.5px]' : 'text-[13.5px]'); }
 
     function stopExamTimer() {
@@ -1174,21 +1153,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function goCatalog() { stopExamTimer(); state.activeTab = 'catalog'; saveState(); render(); }
-    function switchTab(t) {
-      if (t !== 'quiz') stopExamTimer();
-      state.activeTab = t;
-      saveState();
-      render();
-    }
-    function toggleCh(cid) {
-      state.expanded[cid] = !state.expanded[cid];
-      saveState();
-      render();
-    }
+    function switchTab(t) { if (t !== 'quiz') stopExamTimer(); state.activeTab = t; saveState(); render(); }
+    function toggleCh(cid) { state.expanded[cid] = !state.expanded[cid]; saveState(); render(); }
 
-    /* =========================================================================
-       3. CHẤM BÀI 4 DẠNG THỨC & PHÒNG THI TX 15 PHÚT (THANG 10, BƯỚC 0.25)
-       ========================================================================= */
     function checkSingle(modId, qId) {
       const mod = getModule(modId);
       const q = mod.questions.find(x => x.id === qId);
@@ -1273,33 +1240,10 @@
       openModule(examId, 'quiz');
     }
 
-    /* =========================================================================
-       4. DỰNG GIAO DIỆN (MỤC LỤC / LÝ THUYẾT / LUYỆN TẬP & THI / KẾT QUẢ)
-       ========================================================================= */
-    function setMcq(modId, qId, letter) {
-      const p = ensureProg(modId);
-      p.ans[qId] = Object.assign(p.ans[qId] || {}, { val: letter });
-      saveState(); render();
-    }
-    function setShort(modId, qId, val) {
-      const p = ensureProg(modId);
-      p.ans[qId] = Object.assign(p.ans[qId] || {}, { val });
-      saveState();
-    }
-    function setTf(modId, qId, idx, boolVal) {
-      const p = ensureProg(modId);
-      const a = p.ans[qId] || {};
-      a.tf = Object.assign({}, a.tf || {}, { [idx]: boolVal });
-      p.ans[qId] = a;
-      saveState(); render();
-    }
-    function setMatch(modId, qId, idx, val) {
-      const p = ensureProg(modId);
-      const a = p.ans[qId] || {};
-      a.match = Object.assign({}, a.match || {}, { [idx]: val });
-      p.ans[qId] = a;
-      saveState();
-    }
+    function setMcq(modId, qId, letter) { const p = ensureProg(modId); p.ans[qId] = Object.assign(p.ans[qId] || {}, { val: letter }); saveState(); render(); }
+    function setShort(modId, qId, val) { const p = ensureProg(modId); p.ans[qId] = Object.assign(p.ans[qId] || {}, { val }); saveState(); }
+    function setTf(modId, qId, idx, boolVal) { const p = ensureProg(modId); const a = p.ans[qId] || {}; a.tf = Object.assign({}, a.tf || {}, { [idx]: boolVal }); p.ans[qId] = a; saveState(); render(); }
+    function setMatch(modId, qId, idx, val) { const p = ensureProg(modId); const a = p.ans[qId] || {}; a.match = Object.assign({}, a.match || {}, { [idx]: val }); p.ans[qId] = a; saveState(); }
 
     function renderCatalog() {
       let totalQ = 0, totalExams = 0;
@@ -1471,7 +1415,6 @@
       else if (state.activeTab === 'quiz') { document.getElementById('navQuiz').classList.add('active'); main.innerHTML = renderQuiz(mod); }
       else { document.getElementById('navResult').classList.add('active'); main.innerHTML = renderResult(); }
 
-      /* Tự động render toàn bộ công thức Toán học bằng KaTeX */
       renderMathIn(main);
     }
 
