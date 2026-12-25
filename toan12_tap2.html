@@ -238,7 +238,8 @@
         theory: [
           { t: 'Định nghĩa & Tính chất nguyên hàm', b: '• <b>Định nghĩa:</b> Hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ nếu <b>$F\'(x) = f(x)$</b> với mọi $x \\in K$.<br/>• <b>Họ nguyên hàm:</b> $\\int f(x)\\,dx = F(x) + C$ ($C \\in \\mathbb{R}$).<br/>• <b>Tính chất 1 (Hằng số):</b> $\\int k\\,f(x)\\,dx = k\\int f(x)\\,dx\\ (k \\ne 0)$.<br/>• <b>Tính chất 2 (Tổng/Hiệu):</b> $\\int [f(x) \\pm g(x)]\\,dx = \\int f(x)\\,dx \\pm \\int g(x)\\,dx$.', tip: 'Luôn kiểm tra lại kết quả bằng cách <b>lấy đạo hàm</b> của đáp án xem có ra đúng hàm trong dấu tích phân không!' },
           { t: 'Bảng nguyên hàm cơ bản (đầy đủ SGK)', b: '• $\\int 0\\,dx = C$; &nbsp; $\\int k\\,dx = kx + C$.<br/>• $\\int x^\\alpha\\,dx = \\dfrac{x^{\\alpha+1}}{\\alpha+1} + C\\ (\\alpha \\ne -1)$.<br/>• $\\int \\dfrac{1}{x}\\,dx = \\ln|x| + C$; &nbsp; $\\int \\dfrac{1}{x^2}\\,dx = -\\dfrac{1}{x} + C$.<br/>• $\\int e^x\\,dx = e^x + C$; &nbsp; $\\int a^x\\,dx = \\dfrac{a^x}{\\ln a} + C\\ (a&gt;0, a\\ne 1)$.<br/>• $\\int \\sin x\\,dx = -\\cos x + C$; &nbsp; $\\int \\cos x\\,dx = \\sin x + C$.<br/>• $\\int \\dfrac{1}{\\cos^2 x}\\,dx = \\tan x + C$; &nbsp; $\\int \\dfrac{1}{\\sin^2 x}\\,dx = -\\cot x + C$.', tip: 'Phân biệt dấu: nguyên hàm của <b>$\\sin x$</b> có dấu trừ (<b>$-\\cos x$</b>), còn của <b>$\\cos x$</b> mang dấu cộng (<b>$\\sin x$</b>).' },
-          { t: 'Nguyên hàm hàm hợp bậc nhất', b: '• $\\int f(ax+b)\\,dx = \\dfrac{1}{a}F(ax+b) + C\\ (a \\ne 0)$.<br/>• Ví dụ: $\\int e^{2x}\\,dx = \\dfrac{1}{2}e^{2x} + C$; &nbsp; $\\int \\cos(3x+1)\\,dx = \\dfrac{1}{3}\\sin(3x+1) + C$; &nbsp; $\\int \\dfrac{1}{2x-1}\\,dx = \\dfrac{1}{2}\\ln|2x-1| + C$.', tip: 'Học sinh rất hay quên <b>chia cho hệ số $a$</b> đứng trước $x$!' }
+          { t: 'Nguyên hàm hàm hợp bậc nhất', b: '• $\\int f(ax+b)\\,dx = \\dfrac{1}{a}F(ax+b) + C\\ (a \\ne 0)$.<br/>• Ví dụ: $\\int e^{2x}\\,dx = \\dfrac{1}{2}e^{2x} + C$; &nbsp; $\\int \\cos(3x+1)\\,dx = \\dfrac{1}{3}\\sin(3x+1) + C$; &nbsp; $\\int \\dfrac{1}{2x-1}\\,dx = \\dfrac{1}{2}\\ln|2x-1| + C$.', tip: 'Học sinh rất hay quên <b>chia cho hệ số $a$</b> đứng trước $x$!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tìm nguyên hàm $F(x)$ của $f(x) = 4x^3 + 2x$ thỏa $F(1) = 5$.<br/><i>Giải:</i> $F(x) = x^4 + x^2 + C$. Vì $F(1) = 5 \\Rightarrow 1 + 1 + C = 5 \\Rightarrow C = 3$.<br/>Vậy $F(x) = x^4 + x^2 + 3$.', tip: 'Đừng quên thay điều kiện $F(x_0) = y_0$ để tìm hằng số $C$!' }
         ],
         questions: [
           mcq('q1', 'NB', 'Họ nguyên hàm của hàm số $f(x) = 3x^2$ là:', ['$x^3 + C$', '$6x + C$', '$3x^3 + C$', '$\\dfrac{x^3}{3} + C$'], 'A', 'Đạo hàm của $x^3$ bằng $3x^2$.', 'Chọn <b>A</b>.'),
@@ -289,7 +290,8 @@
         desc: 'Định nghĩa, công thức Newton – Leibniz và đầy đủ 4 tính chất chuẩn SGK.',
         theory: [
           { t: 'Định nghĩa & Công thức Newton – Leibniz', b: 'Cho $f(x)$ liên tục trên $[a; b]$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $[a; b]$:$$\\int_a^b f(x)\\,dx = F(x)\\Big|_a^b = F(b) - F(a)$$<br/>• Tích phân chỉ phụ thuộc vào hàm $f$ và 2 cận $a, b$ — <b>không phụ thuộc tên biến</b> ($\\int_a^b f(x)\\,dx = \\int_a^b f(t)\\,dt$).', tip: 'Luôn lấy <b>cận trên $b$ trừ cận dưới $a$</b>!' },
-          { t: '4 tính chất tích phân chuẩn SGK', b: '1. $\\int_a^a f(x)\\,dx = 0$.<br/>2. $\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$ (đổi cận thêm dấu trừ).<br/>3. $\\int_a^b k\\,f(x)\\,dx = k\\int_a^b f(x)\\,dx$; &nbsp; $\\int_a^b [f(x) \\pm g(x)]\\,dx = \\int_a^b f(x)\\,dx \\pm \\int_a^b g(x)\\,dx$.<br/>4. $\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$ (tính chất chèn cận).', tip: 'Với hàm chứa dấu trị tuyệt đối $|f(x)|$, tìm nghiệm $f(x) = 0$ trong $(a; b)$ để tách cận!' }
+          { t: '4 tính chất tích phân chuẩn SGK', b: '1. $\\int_a^a f(x)\\,dx = 0$.<br/>2. $\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$ (đổi cận thêm dấu trừ).<br/>3. $\\int_a^b k\\,f(x)\\,dx = k\\int_a^b f(x)\\,dx$; &nbsp; $\\int_a^b [f(x) \\pm g(x)]\\,dx = \\int_a^b f(x)\\,dx \\pm \\int_a^b g(x)\\,dx$.<br/>4. $\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$ (tính chất chèn cận).', tip: 'Với hàm chứa dấu trị tuyệt đối $|f(x)|$, tìm nghiệm $f(x) = 0$ trong $(a; b)$ để tách cận!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính tích phân $I = \\int_1^3 (3x^2 + 2)\\,dx$.<br/><i>Giải:</i> $I = (x^3 + 2x)\\Big|_1^3 = (27 + 6) - (1 + 2) = 33 - 3 = 30$.', tip: 'Tính cẩn thận từng ngoặc $F(b)$ và $F(a)$ rồi mới trừ!' }
         ],
         questions: [
           sh('q1', 'NB', 'Tính tích phân $I = \\int_0^2 2x\\,dx$.', 4, 'Nhập số', '$F(x) = x^2$.', '$2^2 - 0^2 = 4$.'),
@@ -622,59 +624,6 @@
         ]
       },
       {
-        id: 'b15', ch: 'c5', kind: 'lesson', num: 'B15',
-        title: 'Bài 15: Phương trình đường thẳng trong không gian',
-        desc: 'VTCP, phương trình tham số, chính tắc và vị trí tương đối 2 đường thẳng.',
-        theory: [
-          { t: 'Phương trình tham số & chính tắc', b: 'Đường thẳng $d$ đi qua $M(x_0; y_0; z_0)$ và có VTCP $\\vec{u} = (a; b; c)$:<br/>• <b>Tham số:</b> $\\begin{cases}x = x_0 + at\\\\ y = y_0 + bt\\\\ z = z_0 + ct\\end{cases}$ ($t \\in \\mathbb{R}$).<br/>• <b>Chính tắc:</b> $\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$ (khi $a,b,c \\ne 0$).', tip: 'Đọc nhanh: <b>tham số</b> nhìn hệ số của $t$; <b>chính tắc</b> nhìn 3 số ở mẫu!' },
-          { t: 'Vị trí tương đối 2 đường thẳng', b: 'Cho $d_1$ qua $M_1$, VTCP $\\vec{u}_1$ và $d_2$ qua $M_2$, VTCP $\\vec{u}_2$:<br/>• <b>Song song:</b> $\\vec{u}_1, \\vec{u}_2$ cùng phương và $M_1 \\notin d_2$.<br/>• <b>Trùng nhau:</b> $\\vec{u}_1, \\vec{u}_2$ cùng phương và $M_1 \\in d_2$.<br/>• <b>Cắt nhau:</b> $[\\vec{u}_1, \\vec{u}_2] \\ne \\vec{0}$ và hệ phương trình có nghiệm duy nhất.<br/>• <b>Chéo nhau:</b> Không cùng phương và không cắt nhau ($[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{M_1M_2} \\ne 0$).', tip: 'Hai đường thẳng vuông góc nhau khi và chỉ khi <b>$\\vec{u}_1 \\cdot \\vec{u}_2 = 0$</b>.' }
-        ],
-        questions: [
-          mcq('q1', 'NB', 'Đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 2}{-1} = \\dfrac{z}{3}$ có một VTCP là:', ['$(2; -1; 3)$', '$(1; -2; 0)$', '$(-1; 2; 0)$', '$(2; 1; 3)$'], 'A', 'Đọc 3 số ở mẫu.', 'Chọn <b>A</b>.'),
-          mcq('q2', 'NB', 'Điểm nào thuộc đường thẳng $d: \\dfrac{x - 1}{2} = \\dfrac{y + 3}{1} = \\dfrac{z - 2}{-1}$?', ['$M(1; -3; 2)$', '$N(-1; 3; -2)$', '$P(2; 1; -1)$', '$Q(1; 3; 2)$'], 'A', 'Thay để cả 3 phân số bằng $0$.', 'Chọn <b>A</b>.'),
-          sh('q3', 'TH', 'Đường thẳng $d: x = 1 + 2t,\\ y = -t,\\ z = 3 + t$. Tìm tung độ điểm trên $d$ ứng với $t = -2$.', 2, 'Nhập số', 'Thay $t = -2$ vào $y = -t$.', '$y = -(-2) = 2$.'),
-          tf('q4', 'TH', 'Cho $d: \\dfrac{x}{1} = \\dfrac{y - 2}{2} = \\dfrac{z + 1}{-2}$:', [
-            ['Một VTCP là $\\vec{u} = (1; 2; -2)$.', true, 'Đúng.'],
-            ['$|\\vec{u}| = 3$.', true, '$\\sqrt{1+4+4}=3$.'],
-            ['Điểm $A(0; 2; -1)$ thuộc $d$.', true, 'Thay vào đều bằng $0$.'],
-            ['Điểm $B(1; 2; 1)$ thuộc $d$.', false, 'Sai! Thay vào không bằng nhau.']
-          ], 'Kiểm tra tỉ số.')
-        ]
-      },
-      {
-        id: 'b16', ch: 'c5', kind: 'lesson', num: 'B16',
-        title: 'Bài 16: Góc và khoảng cách trong không gian',
-        desc: 'Công thức sin góc (đường thẳng – mặt phẳng) và cos góc (2 đường thẳng / 2 mặt phẳng).',
-        theory: [
-          { t: '3 công thức góc cần thuộc lòng', b: '• <b>Giữa 2 đường thẳng:</b> $\\cos(d_1, d_2) = \\dfrac{|\\vec{u}_1\\cdot\\vec{u}_2|}{|\\vec{u}_1|\\cdot|\\vec{u}_2|}$.<br/>• <b>Giữa 2 mặt phẳng:</b> $\\cos((P), (Q)) = \\dfrac{|\\vec{n}_P\\cdot\\vec{n}_Q|}{|\\vec{n}_P|\\cdot|\\vec{n}_Q|}$.<br/>• <b>Giữa đường thẳng & mặt phẳng:</b> <b>$\\sin(d, (P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$</b>.', tip: 'Nhớ mẹo: <i>Cùng loại dùng <b>cos</b>, khác loại (đường – mặt) dùng <b>sin</b></i>!' }
-        ],
-        questions: [
-          mcq('q1', 'NB', 'Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ được tính bằng công thức nào?', ['$\\sin(d,(P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$', '$\\cos(d,(P)) = \\dfrac{|\\vec{u}_d\\cdot\\vec{n}_P|}{|\\vec{u}_d|\\cdot|\\vec{n}_P|}$', '$\\tan(d,(P)) = \\dfrac{\\vec{u}_d\\cdot\\vec{n}_P}{|\\vec{u}_d|}$', '$\\sin = \\vec{u}_d\\cdot\\vec{n}_P$'], 'A', 'Khác loại dùng $\\sin$.', 'Chọn <b>A</b>.'),
-          sh('q2', 'TH', 'Góc giữa hai mặt phẳng $(Oxy)$ và $(Oyz)$ bằng bao nhiêu độ?', 90, 'Nhập số', 'Hai mặt phẳng tọa độ vuông góc nhau.', '$90^\\circ$.'),
-          sh('q3', 'TH', 'Đường thẳng $d$ có VTCP $\\vec{u} = (1; 0; 0)$ song song với $(Oxy)$. Góc $(d, (Oxy))$ bằng bao nhiêu độ?', 0, 'Nhập số', '$\\vec{u} \\perp \\vec{k} \\Rightarrow \\sin = 0$.', '$0^\\circ$.')
-        ]
-      },
-      {
-        id: 'b17', ch: 'c5', kind: 'lesson', num: 'B17',
-        title: 'Bài 17: Phương trình mặt cầu',
-        desc: 'Tâm I(a; b; c), bán kính R, điều kiện tồn tại mặt cầu và vị trí tương đối.',
-        theory: [
-          { t: 'Hai dạng phương trình mặt cầu', b: '• <b>Dạng chính tắc:</b> $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$ có tâm $I(a; b; c)$, bán kính $R &gt; 0$.<br/>• <b>Dạng khai triển:</b> $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ là mặt cầu khi <b>$a^2 + b^2 + c^2 - d &gt; 0$</b>.<br/>• Khi đó tâm $I(a; b; c)$ và bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.' + SVG_SPHERE_B16, tip: 'Tìm tâm dạng khai triển: lấy hệ số $x, y, z$ <b>chia cho $-2$</b>!' },
-          { t: 'Vị trí tương đối mặt phẳng & mặt cầu', b: 'So sánh khoảng cách $h = d(I, (P))$ với bán kính $R$:<br/>• $h &gt; R \\Rightarrow (P)$ không cắt $(S)$.<br/>• $h = R \\Rightarrow (P)$ <b>tiếp xúc</b> $(S)$ (gọi là tiếp diện).<br/>• $h &lt; R \\Rightarrow (P)$ cắt $(S)$ theo đường tròn bán kính $r = \\sqrt{R^2 - h^2}$.', tip: 'Bẫy đề hay gặp: cho $R^2 = 16$ nhưng học sinh lại ghi $R = 16$ thay vì $R = 4$!' }
-        ],
-        questions: [
-          mcq('q1', 'NB', 'Mặt cầu $(x - 1)^2 + (y + 2)^2 + z^2 = 9$ có tâm và bán kính là:', ['$I(1; -2; 0),\\ R = 3$', '$I(-1; 2; 0),\\ R = 3$', '$I(1; -2; 0),\\ R = 9$', '$I(1; 2; 0),\\ R = 3$'], 'A', 'Đổi dấu trong ngoặc; lấy căn của $9$.', 'Chọn <b>A</b>.'),
-          sh('q2', 'TH', 'Mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 4 = 0$ có bán kính $R$ bằng:', 3, 'Nhập số', '$I(1; -2; 0),\\ d = -4 \\Rightarrow R = \\sqrt{1 + 4 - (-4)}$.', '$\\sqrt{9} = 3$.'),
-          sh('q3', 'TH', 'Mặt cầu tâm $O(0; 0; 0)$ đi qua $A(3; 4; 0)$ có bán kính $R$ bằng:', 5, 'Nhập số', '$R = OA = \\sqrt{3^2 + 4^2}$.', '$R = 5$.'),
-          tf('q4', 'NB', 'Cho mặt cầu $(S): (x - 2)^2 + (y - 1)^2 + (z + 3)^2 = 16$:', [
-            ['Tâm mặt cầu là $I(2; 1; -3)$.', true, 'Đúng.'],
-            ['Bán kính mặt cầu là $R = 4$.', true, '$\\sqrt{16} = 4$.'],
-            ['Đường kính mặt cầu bằng $8$.', true, '$2R = 8$.'],
-            ['Điểm $I$ nằm trên mặt cầu.', false, 'Sai! $I$ là tâm mặt cầu.']
-          ], 'Phân biệt $R$ và $R^2$.')
-        ]
-      },
-      {
         id: 'tx5', ch: 'c5', kind: 'exam', num: 'Đề TX5', durationMin: 15,
         title: 'Đề kiểm tra thường xuyên Chương V (15 phút)',
         desc: '8 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
@@ -802,20 +751,6 @@
             ['Bước 3', 'Tính P(B) toàn phần'],
             ['Bước 4', 'Lấy nhánh A∩B chia P(B)']
           ], 'Quy trình 4 bước giải cực gọn.')
-        ]
-      },
-      {
-        id: 'b19', ch: 'c6', kind: 'lesson', num: 'B19',
-        title: 'Bài 19: Công thức xác suất toàn phần và Bayes',
-        desc: 'Sơ đồ hình cây, công thức xác suất toàn phần và công thức Bayes đầy đủ.',
-        theory: [
-          { t: 'Công thức xác suất toàn phần', b: 'Với mọi biến cố $A$ và $B$ ($0 &lt; P(A) &lt; 1$): $$P(B) = P(A)\\cdot P(B \\mid A) + P(\\bar{A})\\cdot P(B \\mid \\bar{A})$$' + SVG_TREE_B19, tip: 'Vẽ nhanh sơ đồ hình cây 2 nhánh rồi cộng các nhánh cùng đi đến $B$!' },
-          { t: 'Công thức Bayes', b: 'Với $P(B) &gt; 0$: $$P(A \\mid B) = \\dfrac{P(A)\\cdot P(B \\mid A)}{P(B)} = \\dfrac{P(A)\\cdot P(B \\mid A)}{P(A)\\cdot P(B \\mid A) + P(\\bar{A})\\cdot P(B \\mid \\bar{A})}$$', tip: 'Trong đề thi TN THPT, công thức Bayes thường hỏi dạng <i>“biết kết quả $B$ đã xảy ra, tính xác suất do nguyên nhân $A$ gây ra”</i>.' }
-        ],
-        questions: [
-          sh('q1', 'TH', 'Cho $P(A) = 0,4;\\ P(B|A) = 0,5;\\ P(B|\\bar{A}) = 0,2$. Tính $P(B)$.', 0.32, 'Ví dụ: 0,32', '$0,4\\cdot 0,5 + 0,6\\cdot 0,2$.', '$0,2 + 0,12 = 0,32$.'),
-          sh('q2', 'VD', 'Với số liệu câu trên ($P(B)=0,32$), tính $P(A \\mid B)$ (làm tròn 3 chữ số).', 0.625, 'Ví dụ: 0,625', '$\\dfrac{0,2}{0,32}$.', '$0,625$.'),
-          mcq('q3', 'NB', 'Biến cố đối $\\bar{A}$ có xác suất $P(\\bar{A}) = 0,35$ thì $P(A)$ bằng:', ['$0,65$', '$0,35$', '$0,75$', '$1,35$'], 'A', '$1 - 0,35$.', 'Chọn <b>A</b>.')
         ]
       },
       {
