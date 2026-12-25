@@ -48,6 +48,21 @@
       }
       .bottom-nav { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
     }
+    /* Mở rộng full màn hình 100% (tỉ lệ 16:9) khi học trên Laptop / PC */
+    @media (min-width: 1024px) {
+      body { padding: 0; }
+      .app-shell {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .bottom-nav {
+        max-width: 100%;
+        border-radius: 0;
+      }
+    }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .katex { font-size: 1.04em; }
