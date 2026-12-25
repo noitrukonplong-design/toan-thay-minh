@@ -6,23 +6,19 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Toán Mr. Minh" />
+  <meta name="apple-mobile-web-app-title" content="Toán THPT" />
   <title>Toán Mr. Minh — THPT 10, 11, 12 (KNTT)</title>
 
-  <!-- Khai báo PWA & Biểu tượng ứng dụng -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
 
-  <!-- Font Inter sắc nét cho tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-top: #e2e8f0;
-      --bg-bot: #f8fafc;
       --surface: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
@@ -61,7 +57,6 @@
         border: 1px solid rgba(255, 255, 255, 0.8);
       }
     }
-    /* Mở rộng full màn hình 100% (tỉ lệ 16:9) khi học trên Laptop / PC */
     @media (min-width: 1024px) {
       body { padding: 0; margin: 0; background: #f8fafc; }
       .app {
@@ -73,7 +68,7 @@
         box-shadow: none;
       }
     }
-    /* ================= HERO HEADER HIỆN ĐẠI ================= */
+
     .hero {
       position: relative;
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 42%, #0f766e 100%);
@@ -84,618 +79,184 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
       overflow: hidden;
     }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
-      top: -80px;
-      right: -60px;
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(167, 139, 250, 0.22) 0%, transparent 70%);
-      bottom: -70px;
-      left: -40px;
-      pointer-events: none;
-    }
-
-    .hero-top {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
+    .hero-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 13px; }
     .brand-logo {
-      width: 60px;
-      height: 60px;
-      border-radius: 17px;
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      padding: 6px;
+      width: 60px; height: 60px; border-radius: 17px; overflow: hidden;
+      background: #ffffff; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 6px;
     }
-
-    .brand-logo svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
+    .brand-logo svg { width: 100%; height: 100%; display: block; }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.45px;
-      color: #e0f2fe;
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.45px; color: #e0f2fe;
     }
-
-    .hero h1 {
-      margin: 5px 0 2px;
-      font-size: 23px;
-      line-height: 1.15;
-      font-weight: 900;
-      letter-spacing: -0.3px;
-    }
-
-    .hero-sub {
-      position: relative;
-      z-index: 1;
-      margin: 12px 0 0;
-      font-size: 12.5px;
-      color: #e2e8f0;
-      line-height: 1.48;
-    }
-
-    .status-row {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
+    .hero h1 { margin: 5px 0 2px; font-size: 23px; line-height: 1.15; font-weight: 900; }
+    .hero-sub { position: relative; z-index: 1; margin: 12px 0 0; font-size: 12.5px; color: #e2e8f0; line-height: 1.48; }
+    .status-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #d1fae5;
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 10.5px; font-weight: 700; color: #d1fae5;
     }
+    .status-pill.soft { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.2); color: #f1f5f9; }
 
-    .status-pill.soft {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #f1f5f9;
-    }
-
-    /* ================= THỐNG KÊ 3 CỘT NỔI ================= */
-    .stats-wrap {
-      margin: -14px 14px 0;
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .stats-wrap { margin: -14px 14px 0; position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 11px 6px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      background: var(--surface); border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 11px 6px; text-align: center; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     }
+    .stat-card b { display: block; font-size: 17px; font-weight: 900; color: #1e3a8a; line-height: 1.15; }
+    .stat-card span { display: block; margin-top: 2px; font-size: 10px; font-weight: 700; color: var(--muted); }
 
-    .stat-card b {
-      display: block;
-      font-size: 17px;
-      font-weight: 900;
-      color: #1e3a8a;
-      line-height: 1.15;
-    }
-
-    .stat-card span {
-      display: block;
-      margin-top: 2px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    /* ================= NỘI DUNG CHÍNH ================= */
-    main {
-      flex: 1;
-      padding: 14px 14px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    main { flex: 1; padding: 14px 14px 24px; display: flex; flex-direction: column; gap: 12px; }
 
     .zalo-warn {
-      display: none;
-      background: #fef2f2;
-      border: 1.5px solid #fca5a5;
-      border-radius: 18px;
-      padding: 12px 14px;
-      font-size: 12px;
-      color: #991b1b;
-      line-height: 1.48;
+      display: none; background: #fef2f2; border: 1.5px solid #fca5a5;
+      border-radius: 18px; padding: 12px 14px; font-size: 12px; color: #991b1b; line-height: 1.48;
     }
     .zalo-warn.show { display: block; }
 
     .install-box {
-      display: none;
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1.5px solid #fcd34d;
-      border-radius: 18px;
-      padding: 12px 14px;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
+      display: none; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d; border-radius: 18px; padding: 12px 14px; gap: 10px;
+      align-items: center; justify-content: space-between;
     }
     .install-box.show { display: flex; }
     .install-box .txt { font-size: 12px; color: #78350f; line-height: 1.4; }
     .btn-install {
-      border: none;
-      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 10px 14px;
-      border-radius: 12px;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
+      border: none; background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff; font-size: 12px; font-weight: 800; padding: 10px 14px; border-radius: 12px;
+      white-space: nowrap; cursor: pointer;
     }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2px 4px 0;
-    }
-    .section-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.65px;
-      color: #475569;
-    }
-    .section-note {
-      font-size: 11px;
-      font-weight: 600;
-      color: #94a3b8;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 0; }
+    .section-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.65px; color: #475569; }
+    .section-note { font-size: 11px; font-weight: 600; color: #94a3b8; }
 
-    /* ================= THẺ KHỐI 12 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
-    .g12-card {
-      background: linear-gradient(135deg, #312e81 0%, #4338ca 58%, #6366f1 100%);
-      border-radius: 22px;
-      padding: 15px 15px;
-      color: #ffffff;
-      box-shadow: 0 12px 24px rgba(67, 56, 202, 0.28);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .g12-card, .g11-card, .g10-card {
+      border-radius: 22px; padding: 15px; color: #ffffff;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    /* ================= THẺ KHỐI 11 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
-    .g11-card {
-      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 62%, #2563eb 100%);
-      border-radius: 22px;
-      padding: 15px 15px;
-      color: #ffffff;
-      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.26);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    /* ================= THẺ KHỐI 10 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
-    .g10-card {
-      background: linear-gradient(135deg, #0891b2 0%, #06b6d4 62%, #22d3ee 100%);
-      border-radius: 22px;
-      padding: 15px 15px;
-      color: #ffffff;
-      box-shadow: 0 12px 24px rgba(6, 182, 212, 0.26);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    /* ================= THẺ KHỐI 11 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
-    .g11-card {
-      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 65%, #a855f7 100%);
-      border-radius: 22px;
-      padding: 15px 15px;
-      color: #ffffff;
-      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.24);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    /* ================= THẺ KHỐI 10 CÓ 2 NÚT TẬP 1 / TẬP 2 ================= */
-    .g10-card {
-      background: linear-gradient(135deg, #115e59 0%, #0d9488 65%, #14b8a6 100%);
-      border-radius: 22px;
-      padding: 15px 15px;
-      color: #ffffff;
-      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.24);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .g12-head {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-    .g12-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .g12-card { background: linear-gradient(135deg, #312e81 0%, #4338ca 58%, #6366f1 100%); box-shadow: 0 12px 24px rgba(67, 56, 202, 0.28); }
+    .g11-card { background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 65%, #a855f7 100%); box-shadow: 0 12px 24px rgba(124, 58, 237, 0.24); }
+    .g10-card { background: linear-gradient(135deg, #115e59 0%, #0d9488 65%, #14b8a6 100%); box-shadow: 0 12px 24px rgba(13, 148, 136, 0.24); }
+    .g12-head { display: flex; align-items: center; gap: 13px; }
+    .g12-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .g12-btn {
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      border-radius: 14px;
-      padding: 11px 10px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      line-height: 1.25;
-      transition: transform 0.12s ease, background 0.15s ease;
+      border: 1.5px solid rgba(255, 255, 255, 0.45); border-radius: 14px; padding: 11px 10px;
+      background: rgba(255, 255, 255, 0.18); color: #ffffff; font-size: 13px; font-weight: 800;
+      cursor: pointer; text-align: center; line-height: 1.25;
     }
-    .g12-btn:active { transform: scale(0.97); }
-    .g12-btn span {
-      display: block;
-      font-size: 10.2px;
-      font-weight: 600;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    /* ================= THẺ CHỌN KHỐI 10–11 ================= */
-    .grade-card {
-      width: 100%;
-      border: none;
-      border-radius: 22px;
-      padding: 15px 15px;
-      color: #ffffff;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-    .grade-card:active { transform: scale(0.98); }
-
-    .g11 {
-      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 65%, #a855f7 100%);
-      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.24);
-    }
-    .g10 {
-      background: linear-gradient(135deg, #115e59 0%, #0d9488 65%, #14b8a6 100%);
-      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.24);
-    }
-
+    .g12-btn span { display: block; font-size: 10.2px; font-weight: 600; opacity: 0.92; margin-top: 2px; }
     .grade-num {
-      width: 54px;
-      height: 54px;
-      border-radius: 17px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 900;
-      flex-shrink: 0;
-      backdrop-filter: blur(4px);
+      width: 54px; height: 54px; border-radius: 17px; background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.28); display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; flex-shrink: 0;
     }
-
     .grade-info { flex: 1; min-width: 0; }
-    .grade-info h2 {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.2px;
-    }
-    .grade-info p {
-      margin: 3px 0 0;
-      font-size: 11.8px;
-      opacity: 0.92;
-      line-height: 1.38;
-    }
+    .grade-info h2 { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+    .grade-info p { margin: 3px 0 0; font-size: 11.8px; opacity: 0.92; line-height: 1.38; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.18); font-size: 10px; font-weight: 700; color: #f8fafc; }
+    .chip.gold { background: rgba(251, 191, 36, 0.95); color: #451a03; }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 2px; }
+    .feat-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 12px 11px; display: flex; align-items: flex-start; gap: 9px;
     }
-    .chip {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.18);
-      font-size: 10px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-    .chip.gold {
-      background: rgba(251, 191, 36, 0.95);
-      color: #451a03;
-    }
+    .feat-ico { width: 34px; height: 34px; border-radius: 11px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .feat-card b { display: block; font-size: 12px; font-weight: 800; color: #0f172a; }
+    .feat-card span { display: block; font-size: 10.5px; color: #64748b; line-height: 1.32; margin-top: 2px; }
 
-    .grade-arrow {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    /* ================= KHU VỰC GIÁO VIÊN ================= */
+    /* ================= KHU VỰC GIÁO VIÊN (CÓ MÃ PIN & BẢNG) ================= */
     .gv-wrap {
-      margin-top: 2px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-top: 2px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
-
     .gv-toggle {
-      width: 100%;
-      border: none;
-      background: var(--surface);
-      padding: 13px 15px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
+      width: 100%; border: none; background: var(--surface); padding: 13px 15px;
+      font-size: 13px; font-weight: 800; color: #1e293b;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-
     .gv-body {
-      display: none;
-      padding: 0 13px 13px;
-      flex-direction: column;
-      gap: 9px;
+      display: none; padding: 12px 13px 14px; flex-direction: column; gap: 10px;
       border-top: 1px solid #f1f5f9;
-      padding-top: 11px;
     }
     .gv-body.open { display: flex; }
 
-    .gv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+    .pin-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px; text-align: center;
     }
+    .pin-row { display: flex; gap: 8px; justify-content: center; }
+    .pin-input {
+      width: 130px; text-align: center; letter-spacing: 4px; font-size: 16px; font-weight: 900;
+      padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 10px; background: #fff;
+    }
+    .pin-input:focus { outline: none; border-color: #1e3a8a; }
+
+    .gv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
     .gv-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 6px;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease;
+      border: none; border-radius: 12px; padding: 10px 8px; background: #0f172a;
+      color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .gv-btn:active { transform: scale(0.97); }
-    .gv-btn.g10b { background: #0891b2; }
-    .gv-btn.g11b { background: #0284c7; }
+    .gv-btn.g10b { background: #0d9488; }
+    .gv-btn.g11b { background: #7c3aed; }
     .gv-btn.g12b { background: #4338ca; }
     .gv-btn.save { background: #b45309; width: 100%; }
+    .gv-btn.teal { background: #0f766e; width: 100%; }
 
-    .gv-field {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #475569;
-    }
+    .gv-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 700; color: #475569; }
     .gv-field input {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11.5px;
-      color: #0f172a;
-      background: #f8fafc;
-    }
-    .gv-field input:focus {
-      outline: none;
-      border-color: #2563eb;
-      background: #ffffff;
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px;
+      font-size: 11.5px; color: #0f172a; background: #f8fafc;
     }
 
-    /* ================= MẸO CÀI APP ================= */
+    .gv-table-wrap {
+      overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;
+    }
+    .gv-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; min-width: 360px; }
+    .gv-table th { background: #1e3a8a; color: #fff; padding: 7px 8px; font-weight: 700; }
+    .gv-table td { padding: 7px 8px; border-top: 1px solid #f1f5f9; color: #0f172a; }
+    .gv-table tr:nth-child(even) td { background: #f8fafc; }
+
     .tip {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 18px;
-      padding: 12px 13px;
-      font-size: 11.8px;
-      color: #1e3a8a;
-      line-height: 1.5;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 18px;
+      padding: 12px 13px; font-size: 11.8px; color: #1e3a8a; line-height: 1.5;
     }
 
-    /* ================= LƯỚI TÍNH NĂNG NỔI BẬT ================= */
-    .features-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 2px;
-    }
-    .feat-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 12px 11px;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-    .feat-ico {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: #f1f5f9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-    .feat-card b {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.25;
-    }
-    .feat-card span {
-      display: block;
-      font-size: 10.5px;
-      color: #64748b;
-      line-height: 1.32;
-      margin-top: 2px;
-    }
-
-    /* ================= KHUNG MỞ BÀI HỌC (IFRAME) ================= */
-    .viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: #f8fafc;
-      flex-direction: column;
-    }
+    .viewer { display: none; position: fixed; inset: 0; z-index: 50; background: #f8fafc; flex-direction: column; }
     .viewer.show { display: flex; }
     .viewer-bar {
-      height: 48px;
-      padding: 0 10px;
-      background: #0f172a;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
+      height: 48px; padding: 0 10px; background: #0f172a; color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
     }
     .viewer-btn {
-      border: none;
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 10px;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
+      border: none; background: rgba(255, 255, 255, 0.14); color: #ffffff;
+      font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 10px; text-decoration: none; cursor: pointer;
     }
-    .viewer-title {
-      font-size: 13px;
-      font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .viewer iframe {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: #ffffff;
-    }
+    .viewer-title { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .viewer iframe { flex: 1; width: 100%; border: none; background: #ffffff; }
 
-    /* Thông báo nổi */
     .notice {
-      display: none;
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 20px;
-      max-width: 448px;
-      margin: 0 auto;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
-      z-index: 60;
+      display: none; position: fixed; left: 16px; right: 16px; bottom: 20px; max-width: 448px; margin: 0 auto;
+      background: #0f172a; color: #ffffff; padding: 12px 14px; border-radius: 14px;
+      font-size: 12px; font-weight: 700; text-align: center; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28); z-index: 60;
     }
 
-    footer {
-      text-align: center;
-      font-size: 11px;
-      color: #94a3b8;
-      padding: 4px 14px 18px;
-      line-height: 1.45;
-    }
+    footer { text-align: center; font-size: 11px; color: #94a3b8; padding: 4px 14px 18px; line-height: 1.45; }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Hero Header -->
     <header class="hero">
       <div class="hero-top">
-        <div class="brand-logo" id="brandLogo" title="Toán Mr. Minh">
-          <!-- Logo SVG vẽ chuẩn xác 100% theo ảnh gốc Toán Mr. Minh -->
+        <div class="brand-logo" title="Toán Mr. Minh">
           <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Toán Mr. Minh">
-            <!-- Nét trái: Tam giác tím Indigo -->
             <polygon points="8,70 25,38 42,70" fill="#3b28cc"/>
-            <!-- Nét giữa: Thanh chéo xanh dương có mỏ nhọn trái -->
             <polygon points="34,21 53,21 79,70 57,70 36,30 28,30" fill="#0066ff"/>
-            <!-- Nét phải: Thanh chéo xanh Cyan song song, tách đều -->
             <polygon points="68,21 87,21 113,70 91,70 70,30 62,30" fill="#00ccff"/>
           </svg>
         </div>
@@ -712,7 +273,6 @@
       </div>
     </header>
 
-    <!-- Thanh thống kê 3 cột nổi -->
     <section class="stats-wrap">
       <div class="stat-card"><b>79</b><span>Bài học THPT</span></div>
       <div class="stat-card"><b>24</b><span>Chương Tập 1–2</span></div>
@@ -720,13 +280,11 @@
     </section>
 
     <main>
-      <!-- Cảnh báo tự động khi mở trong Zalo -->
       <div id="zaloWarn" class="zalo-warn">
         <b>⚠️ Bạn đang mở trong Zalo nên chưa thấy nút Cài App!</b><br />
         Chạm dấu <b>⋮</b> (3 chấm đứng, góc trên phải) → chọn <b>Mở bằng trình duyệt</b> để cài biểu tượng App và lưu điểm ổn định nhé.
       </div>
 
-      <!-- Nút cài đặt tự động trên Android Chrome -->
       <div id="installBox" class="install-box">
         <div class="txt"><b>Cài lên điện thoại</b> để mở nhanh toàn màn hình như ứng dụng thật.</div>
         <button type="button" id="btnInstall" class="btn-install">Cài App</button>
@@ -737,7 +295,7 @@
         <span class="section-note">Chạm để mở</span>
       </div>
 
-      <!-- Khối 12 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 giống Toán 5) -->
+      <!-- Khối 12 -->
       <div class="g12-card">
         <div class="g12-head">
           <div class="grade-num">12</div>
@@ -752,18 +310,12 @@
           </div>
         </div>
         <div class="g12-actions">
-          <button type="button" class="g12-btn" onclick="openApp('g12t1', false)">
-            Tập 1 • HK 1 →
-            <span>Chương I–III (Bài 1–10)</span>
-          </button>
-          <button type="button" class="g12-btn" onclick="openApp('g12t2', false)">
-            Tập 2 • HK 2 →
-            <span>Chương IV–VI (Bài 11–19)</span>
-          </button>
+          <button type="button" class="g12-btn" onclick="openApp('g12t1', false)">Tập 1 • HK 1 →<span>Chương I–III (Bài 1–10)</span></button>
+          <button type="button" class="g12-btn" onclick="openApp('g12t2', false)">Tập 2 • HK 2 →<span>Chương IV–VI (Bài 11–19)</span></button>
         </div>
       </div>
 
-      <!-- Khối 11 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 đồng bộ Khối 12) -->
+      <!-- Khối 11 -->
       <div class="g11-card">
         <div class="g12-head">
           <div class="grade-num">11</div>
@@ -778,18 +330,12 @@
           </div>
         </div>
         <div class="g12-actions">
-          <button type="button" class="g12-btn" onclick="openApp('g11t1', false)">
-            Tập 1 • HK 1 →
-            <span>Chương I–V (Bài 1–17)</span>
-          </button>
-          <button type="button" class="g12-btn" onclick="openApp('g11t2', false)">
-            Tập 2 • HK 2 →
-            <span>Chương VI–IX (Bài 18–33)</span>
-          </button>
+          <button type="button" class="g12-btn" onclick="openApp('g11t1', false)">Tập 1 • HK 1 →<span>Chương I–V (Bài 1–17)</span></button>
+          <button type="button" class="g12-btn" onclick="openApp('g11t2', false)">Tập 2 • HK 2 →<span>Chương VI–IX (Bài 18–33)</span></button>
         </div>
       </div>
 
-      <!-- Khối 10 (đã tách sẵn 2 nút Tập 1 • HK 1 và Tập 2 • HK 2 đồng bộ Khối 11 & 12) -->
+      <!-- Khối 10 -->
       <div class="g10-card">
         <div class="g12-head">
           <div class="grade-num">10</div>
@@ -804,102 +350,97 @@
           </div>
         </div>
         <div class="g12-actions">
-          <button type="button" class="g12-btn" onclick="openApp('g10t1', false)">
-            Tập 1 • HK 1 →
-            <span>Chương I–V (Bài 1–14)</span>
-          </button>
-          <button type="button" class="g12-btn" onclick="openApp('g10t2', false)">
-            Tập 2 • HK 2 →
-            <span>Chương VI–IX (Bài 15–27)</span>
-          </button>
+          <button type="button" class="g12-btn" onclick="openApp('g10t1', false)">Tập 1 • HK 1 →<span>Chương I–V (Bài 1–14)</span></button>
+          <button type="button" class="g12-btn" onclick="openApp('g10t2', false)">Tập 2 • HK 2 →<span>Chương VI–IX (Bài 15–27)</span></button>
         </div>
       </div>
 
-      <!-- Lưới 4 điểm nổi bật -->
-      <section class="features-grid">
-        <div class="feat-card">
-          <div class="feat-ico">📖</div>
-          <div>
-            <b>Lý thuyết ngắn</b>
-            <span>Thẻ kiến thức cô đọng, dễ nhớ công thức</span>
-          </div>
-        </div>
-        <div class="feat-card">
-          <div class="feat-ico">✍️</div>
-          <div>
-            <b>4 dạng bài tập</b>
-            <span>TN, Đúng/Sai, Trả lời ngắn &amp; Nối cặp</span>
-          </div>
-        </div>
-        <div class="feat-card">
-          <div class="feat-ico">⏱️</div>
-          <div>
-            <b>Kiểm tra TX 15'</b>
-            <span>Đếm ngược, xáo đáp án &amp; chấm điểm</span>
-          </div>
-        </div>
-        <div class="feat-card">
-          <div class="feat-ico">📊</div>
-          <div>
-            <b>Lưu điểm tự động</b>
-            <span>Phân tích câu sai về Google Sheets</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Khu vực Giáo viên -->
+      <!-- Khu vực Giáo viên (ĐÃ CÓ KHÓA MÃ PIN & BẢNG THEO DÕI LỊCH SỬ HỌC) -->
       <div class="gv-wrap">
         <button type="button" class="gv-toggle" onclick="toggleGv()">
-          <span>🔒 Khu vực Giáo viên (mã PIN &amp; link /exec)</span>
+          <span>🔒 Khu vực Giáo viên (mã PIN &amp; Bảng điểm)</span>
           <span id="gvArrow">▼</span>
         </button>
+
         <div id="gvBody" class="gv-body">
-          <div class="gv-grid">
-            <button type="button" class="gv-btn g12b" onclick="openApp('g12t1', true)">Toán 12 Tập 1 (GV)</button>
-            <button type="button" class="gv-btn g12b" onclick="openApp('g12t2', true)">Toán 12 Tập 2 (GV)</button>
-            <button type="button" class="gv-btn g11b" onclick="openApp('g11t1', true)">Toán 11 Tập 1 (GV)</button>
-            <button type="button" class="gv-btn g11b" onclick="openApp('g11t2', true)">Toán 11 Tập 2 (GV)</button>
-            <button type="button" class="gv-btn g10b" onclick="openApp('g10t1', true)">Toán 10 Tập 1 (GV)</button>
-            <button type="button" class="gv-btn g10b" onclick="openApp('g10t2', true)">Toán 10 Tập 2 (GV)</button>
+          <!-- Bước 1: Xác thực mã PIN -->
+          <div id="gvPinGate" class="pin-box">
+            <div style="font-size:12px;font-weight:800;color:#1e3a8a;">🔐 Nhập mã PIN Giáo viên để mở khóa</div>
+            <div class="pin-row">
+              <input id="gvPinInput" type="password" inputmode="numeric" maxlength="8" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') unlockGv();" />
+              <button type="button" class="gv-btn g12b" style="padding:8px 14px;" onclick="unlockGv()">Mở khóa</button>
+            </div>
+            <div style="font-size:10.5px;color:#64748b;">Mã mặc định lần đầu: <b>0606</b> (đổi được sau khi mở khóa)</div>
           </div>
-          <div class="gv-field">
-            <label for="u10t1">Link Toán 10 Tập 1 (mặc định <code>./toan10_tap1.html</code>)</label>
-            <input id="u10t1" type="text" placeholder="./toan10_tap1.html" />
+
+          <!-- Bước 2: Nội dung quản trị chỉ hiện sau khi nhập đúng PIN -->
+          <div id="gvPanel" style="display:none;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11.5px;font-weight:800;color:#0f766e;">✓ Đã mở khóa Giáo viên</span>
+              <button type="button" onclick="lockGv()" style="border:none;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer;">Khóa lại</button>
+            </div>
+
+            <!-- Bảng theo dõi lịch sử học & điểm TX -->
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-size:12px;font-weight:800;color:#0f172a;">📊 Bảng theo dõi lịch sử học &amp; điểm TX</div>
+              <button type="button" onclick="loadTeacherHistory()" style="border:none;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;cursor:pointer;">↻ Làm mới</button>
+            </div>
+            <div id="gvSummaryStats" style="font-size:11px;color:#475569;"></div>
+            <div id="gvHistoryBox" class="gv-table-wrap"></div>
+
+            <!-- Mở nhanh từng khối chế độ GV -->
+            <div style="font-size:11.5px;font-weight:800;color:#475569;margin-top:4px;">Mở nhanh từng khối (chế độ GV)</div>
+            <div class="gv-grid">
+              <button type="button" class="gv-btn g12b" onclick="openApp('g12t1', true)">Toán 12 Tập 1</button>
+              <button type="button" class="gv-btn g12b" onclick="openApp('g12t2', true)">Toán 12 Tập 2</button>
+              <button type="button" class="gv-btn g11b" onclick="openApp('g11t1', true)">Toán 11 Tập 1</button>
+              <button type="button" class="gv-btn g11b" onclick="openApp('g11t2', true)">Toán 11 Tập 2</button>
+              <button type="button" class="gv-btn g10b" onclick="openApp('g10t1', true)">Toán 10 Tập 1</button>
+              <button type="button" class="gv-btn g10b" onclick="openApp('g10t2', true)">Toán 10 Tập 2</button>
+            </div>
+
+            <!-- Đổi mã PIN -->
+            <div class="gv-field" style="border-top:1px dashed #cbd5e1;padding-top:8px;">
+              <label for="newPinInput">Đổi mã PIN Giáo viên trên máy này</label>
+              <div style="display:flex;gap:6px;">
+                <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Nhập PIN mới (ít nhất 4 số)" />
+                <button type="button" class="gv-btn save" style="width:auto;padding:0 12px;" onclick="changePin()">Lưu PIN</button>
+              </div>
+            </div>
+
+            <!-- Cấu hình link từng khối -->
+            <div class="gv-field">
+              <label for="u12t1">Link Toán 12 Tập 1</label>
+              <input id="u12t1" type="text" placeholder="./toan12_tap1.html" />
+            </div>
+            <div class="gv-field">
+              <label for="u12t2">Link Toán 12 Tập 2</label>
+              <input id="u12t2" type="text" placeholder="./toan12_tap2.html" />
+            </div>
+            <div class="gv-field">
+              <label for="u11t1">Link Toán 11 Tập 1</label>
+              <input id="u11t1" type="text" placeholder="./toan11_tap1.html" />
+            </div>
+            <div class="gv-field">
+              <label for="u11t2">Link Toán 11 Tập 2</label>
+              <input id="u11t2" type="text" placeholder="./toan11_tap2.html" />
+            </div>
+            <div class="gv-field">
+              <label for="u10t1">Link Toán 10 Tập 1</label>
+              <input id="u10t1" type="text" placeholder="./toan10_tap1.html" />
+            </div>
+            <div class="gv-field">
+              <label for="u10t2">Link Toán 10 Tập 2</label>
+              <input id="u10t2" type="text" placeholder="./toan10_tap2.html" />
+            </div>
+            <button type="button" class="gv-btn save" onclick="saveLinks()">💾 Lưu cấu hình đường link</button>
           </div>
-          <div class="gv-field">
-            <label for="u10t2">Link Toán 10 Tập 2 (mặc định <code>./toan10_tap2.html</code>)</label>
-            <input id="u10t2" type="text" placeholder="./toan10_tap2.html" />
-          </div>
-          <div class="gv-field">
-            <label for="u10">Link Web App Toán 10 (<code>.../exec</code> hoặc <code>./toan10.html</code>)</label>
-            <input id="u10" type="text" placeholder="DAN_LINK_EXEC_TOAN_10" />
-          </div>
-          <div class="gv-field">
-            <label for="u11t1">Link Toán 11 Tập 1 (mặc định <code>./toan11_tap1.html</code>)</label>
-            <input id="u11t1" type="text" placeholder="./toan11_tap1.html" />
-          </div>
-          <div class="gv-field">
-            <label for="u11t2">Link Toán 11 Tập 2 (mặc định <code>./toan11_tap2.html</code>)</label>
-            <input id="u11t2" type="text" placeholder="./toan11_tap2.html" />
-          </div>
-          <div class="gv-field">
-            <label for="u12t1">Link Toán 12 Tập 1 (mặc định <code>./toan12_tap1.html</code>)</label>
-            <input id="u12t1" type="text" placeholder="./toan12_tap1.html" />
-          </div>
-          <div class="gv-field">
-            <label for="u12t2">Link Toán 12 Tập 2 (mặc định <code>./toan12_tap2.html</code>)</label>
-            <input id="u12t2" type="text" placeholder="./toan12_tap2.html" />
-          </div>
-          <button type="button" class="gv-btn save" onclick="saveLinks()">💾 Lưu link trên máy này</button>
-          <button type="button" class="gv-btn" style="background:#0f766e;width:100%;" onclick="loadTeacherHistory()">📊 Xem lịch sử học &amp; điểm TX trên máy</button>
-          <div id="gvHistoryBox" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font-size:11.5px;color:#0f172a;max-height:240px;overflow-y:auto;"></div>
         </div>
       </div>
 
-      <!-- Mẹo cài App trên điện thoại -->
       <div id="iosTip" class="tip">
         <b>Mẹo cài App trên điện thoại:</b><br />
-        • <b>Nếu mở từ Zalo:</b> Chạm dấu <b>⋮</b> (3 chấm đứng, góc trên phải) → <b>Mở bằng trình duyệt</b>.<br />
+        • <b>Nếu mở từ Zalo:</b> Chạm dấu <b>⋮</b> → <b>Mở bằng trình duyệt</b>.<br />
         • <b>Android (Chrome):</b> Bấm nút vàng <b>Cài App</b> hoặc <b>⋮</b> → <b>Cài đặt ứng dụng</b>.<br />
         • <b>iPhone (Safari):</b> Chạm <b>Chia sẻ</b> → <b>Thêm vào Màn hình chính</b>.
       </div>
@@ -911,7 +452,6 @@
     </footer>
   </div>
 
-  <!-- Khung mở bài học (giữ nguyên nút quay về Chọn khối & Mở ngoài cho iPhone) -->
   <div id="viewer" class="viewer">
     <div class="viewer-bar">
       <button type="button" class="viewer-btn" onclick="closeViewer()">← Chọn khối</button>
@@ -924,10 +464,6 @@
   <div id="notice" class="notice"></div>
 
   <script>
-    /* =====================================================================
-       TOÁN 12 ĐÃ NỐI SẴN 2 TỆP SẠCH ./toan12_tap1.html & ./toan12_tap2.html
-       Còn Khối 10, 11 thầy dán link /exec thật (hoặc dán trong Khu vực GV)
-       ===================================================================== */
     const DEFAULT_APPS = {
       g10t1: { title: 'Toán 10 — Tập 1 (HK 1)', url: './toan10_tap1.html' },
       g10t2: { title: 'Toán 10 — Tập 2 (HK 2)', url: './toan10_tap2.html' },
@@ -937,20 +473,19 @@
       g12t2: { title: 'Toán 12 — Tập 2 (HK 2)', url: './toan12_tap2.html' }
     };
     const LINK_STORE_KEY = 'toan_thay_minh_links_v3';
-    function getSavedLinks() {
-      try {
-        const raw = localStorage.getItem(LINK_STORE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
+    const PIN_STORE_KEY = 'toan_thay_minh_gv_pin_v1';
+    const DEFAULT_PIN = '0606';
+    let gvUnlocked = false;
 
+    function getGvPin() {
+      try { return localStorage.getItem(PIN_STORE_KEY) || DEFAULT_PIN; } catch (e) { return DEFAULT_PIN; }
+    }
+    function getSavedLinks() {
+      try { const raw = localStorage.getItem(LINK_STORE_KEY); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+    }
     function getAppUrl(key) {
       const saved = getSavedLinks();
-      const sUrl = (saved[key] || '').trim();
-      if (sUrl) return sUrl;
-      return (DEFAULT_APPS[key] ? DEFAULT_APPS[key].url : '').trim();
+      return (saved[key] || (DEFAULT_APPS[key] ? DEFAULT_APPS[key].url : '')).trim();
     }
 
     if (/Zalo/i.test(navigator.userAgent || '')) {
@@ -974,13 +509,51 @@
       const arrow = document.getElementById('gvArrow');
       const open = body.classList.toggle('open');
       arrow.textContent = open ? '▲' : '▼';
-      if (open) {
-        document.getElementById('u10t1').value = getAppUrl('g10t1');
-        document.getElementById('u10t2').value = getAppUrl('g10t2');
-        document.getElementById('u11t1').value = getAppUrl('g11t1');
-        document.getElementById('u11t2').value = getAppUrl('g11t2');
-        document.getElementById('u12t1').value = getAppUrl('g12t1');
-        document.getElementById('u12t2').value = getAppUrl('g12t2');
+      if (open && !gvUnlocked) {
+        const pinIn = document.getElementById('gvPinInput');
+        if (pinIn) { pinIn.value = ''; setTimeout(() => pinIn.focus(), 100); }
+      }
+    }
+
+    function unlockGv() {
+      const val = (document.getElementById('gvPinInput').value || '').trim();
+      if (val !== getGvPin()) {
+        showNotice('Mã PIN chưa đúng! (Mặc định: 0606)', true);
+        return;
+      }
+      gvUnlocked = true;
+      document.getElementById('gvPinGate').style.display = 'none';
+      document.getElementById('gvPanel').style.display = 'flex';
+      document.getElementById('u10t1').value = getAppUrl('g10t1');
+      document.getElementById('u10t2').value = getAppUrl('g10t2');
+      document.getElementById('u11t1').value = getAppUrl('g11t1');
+      document.getElementById('u11t2').value = getAppUrl('g11t2');
+      document.getElementById('u12t1').value = getAppUrl('g12t1');
+      document.getElementById('u12t2').value = getAppUrl('g12t2');
+      loadTeacherHistory();
+      showNotice('Đã mở khóa Khu vực Giáo viên!');
+    }
+
+    function lockGv() {
+      gvUnlocked = false;
+      document.getElementById('gvPanel').style.display = 'none';
+      document.getElementById('gvPinGate').style.display = 'flex';
+      document.getElementById('gvPinInput').value = '';
+      showNotice('Đã khóa Khu vực Giáo viên.');
+    }
+
+    function changePin() {
+      const np = (document.getElementById('newPinInput').value || '').trim();
+      if (np.length < 4) {
+        showNotice('Mã PIN mới cần ít nhất 4 ký tự!', true);
+        return;
+      }
+      try {
+        localStorage.setItem(PIN_STORE_KEY, np);
+        document.getElementById('newPinInput').value = '';
+        showNotice('Đã đổi mã PIN Giáo viên thành công!');
+      } catch (e) {
+        showNotice('Không lưu được mã PIN.', true);
       }
     }
 
@@ -995,27 +568,29 @@
           g12t2: (document.getElementById('u12t2').value || './toan12_tap2.html').trim()
         };
         localStorage.setItem(LINK_STORE_KEY, JSON.stringify(obj));
-        showNotice('Đã lưu đường link cho máy này!');
+        showNotice('Đã lưu cấu hình đường link!');
       } catch (e) {
         showNotice('Không lưu được link trên trình duyệt này.', true);
       }
     }
 
-    /**
-     * Đọc & tổng hợp lịch sử học / điểm kiểm tra TX đã lưu trên máy này (theo từng khối lớp)
-     */
     function loadTeacherHistory() {
       const box = document.getElementById('gvHistoryBox');
+      const stats = document.getElementById('gvSummaryStats');
       if (!box) return;
+
       const keys = [
-        { k: 'toan12_tap1_mrminh_v1', label: 'Toán 12 — Tập 1' },
-        { k: 'toan12_tap2_mrminh_v1', label: 'Toán 12 — Tập 2' },
-        { k: 'toan11_tap1_mrminh_v1', label: 'Toán 11 — Tập 1' },
-        { k: 'toan11_tap2_mrminh_v1', label: 'Toán 11 — Tập 2' },
-        { k: 'toan10_tap1_mrminh_v1', label: 'Toán 10 — Tập 1' },
-        { k: 'toan10_tap2_mrminh_v1', label: 'Toán 10 — Tập 2' }
+        { k: 'toan12_tap1_mrminh_v1', label: '12 T1' },
+        { k: 'toan12_tap2_mrminh_v1', label: '12 T2' },
+        { k: 'toan11_tap1_mrminh_v1', label: '11 T1' },
+        { k: 'toan11_tap2_mrminh_v1', label: '11 T2' },
+        { k: 'toan10_tap1_mrminh_v1', label: '10 T1' },
+        { k: 'toan10_tap2_mrminh_v1', label: '10 T2' }
       ];
-      let html = '';
+
+      let rows = [];
+      let totalLessonsDone = 0;
+
       keys.forEach((it) => {
         let data = null;
         try {
@@ -1023,43 +598,60 @@
           if (raw) data = JSON.parse(raw);
         } catch (e) {}
         if (!data) return;
-        const name = (data.studentName || 'Chưa ghi tên') + (data.studentClass ? ' (' + data.studentClass + ')' : '');
-        const hist = Array.isArray(data.examHistory) ? data.examHistory : [];
-        const rows = hist.length
-          ? hist.map((h) => '<div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #e2e8f0;"><span>' + (h.num || 'Đề TX') + ' • ' + (h.date || '') + '</span><b>' + h.score + '/10</b></div>').join('')
-          : '<div style="color:#64748b;font-style:italic;">Chưa có bài kiểm tra TX</div>';
-        html += '<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;">'
-          + '<div style="font-weight:800;color:#1e3a8a;">' + it.label + '</div>'
-          + '<div style="font-size:11px;color:#475569;margin-bottom:3px;">HS: ' + name + '</div>'
-          + rows + '</div>';
-      });
-      box.innerHTML = html || '<div style="color:#64748b;text-align:center;">Chưa có dữ liệu lịch sử học trên thiết bị này.</div>';
-      box.style.display = 'block';
-    }
 
-    function buildTargetUrl(baseUrl, gvMode) {
-      if (!gvMode) return baseUrl;
-      return baseUrl + (baseUrl.includes('?') ? '&' : '?') + 'mode=gv';
+        const name = (data.studentName || '').trim() || 'Chưa ghi tên';
+        const cls = (data.studentClass || '').trim() || '—';
+        if (data.progress) {
+          totalLessonsDone += Object.keys(data.progress).filter(id => data.progress[id] && Object.keys(data.progress[id].ans || {}).length > 0).length;
+        }
+        const hist = Array.isArray(data.examHistory) ? data.examHistory : [];
+        hist.forEach((h) => {
+          rows.push({
+            name: name,
+            cls: cls,
+            vol: it.label,
+            exam: h.num || 'Đề TX',
+            date: h.date || '—',
+            score: h.score
+          });
+        });
+      });
+
+      if (stats) {
+        stats.innerHTML = 'Tổng lượt bài có luyện tập: <b>' + totalLessonsDone + '</b> • Tổng lượt nộp Đề TX: <b>' + rows.length + '</b>';
+      }
+
+      if (rows.length === 0) {
+        box.innerHTML = '<div style="padding:12px;text-align:center;color:#64748b;font-size:11.5px;">Chưa có dữ liệu bài kiểm tra TX nào trên thiết bị này.</div>';
+        return;
+      }
+
+      const bodyHtml = rows.map((r) => '<tr>'
+        + '<td><b>' + r.name + '</b><br/><span style="color:#64748b;font-size:10px;">Lớp ' + r.cls + '</span></td>'
+        + '<td>' + r.vol + ' • ' + r.exam + '</td>'
+        + '<td>' + r.date + '</td>'
+        + '<td style="text-align:right;font-weight:900;color:#1e3a8a;">' + r.score + '/10</td>'
+        + '</tr>').join('');
+
+      box.innerHTML = '<table class="gv-table">'
+        + '<thead><tr><th>Học sinh</th><th>Mục / Đề</th><th>Ngày</th><th style="text-align:right;">Điểm</th></tr></thead>'
+        + '<tbody>' + bodyHtml + '</tbody></table>';
     }
 
     function openApp(key, gvMode) {
       const item = DEFAULT_APPS[key];
       const rawUrl = getAppUrl(key);
       if (!rawUrl || rawUrl.startsWith('DAN_LINK_')) {
-        showNotice('Thầy chưa dán link /exec của ' + (item ? item.title : key) + ' (vào Khu vực Giáo viên để dán nhanh!).', true);
+        showNotice('Thầy chưa dán link của ' + (item ? item.title : key), true);
         return;
       }
-      const target = buildTargetUrl(rawUrl, gvMode);
+      const target = gvMode ? rawUrl + (rawUrl.includes('?') ? '&' : '?') + 'mode=gv' : rawUrl;
       if (target.startsWith('./')) {
         if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') {
           showNotice('Chế độ Preview không mở trực tiếp tệp rời ' + target + '. Khi tải lên GitHub Pages sẽ mở bình thường!');
           return;
         }
-        try {
-          window.location.href = target;
-        } catch (err) {
-          showNotice('Không mở được đường dẫn: ' + target, true);
-        }
+        window.location.href = target;
         return;
       }
       document.getElementById('viewerTitle').textContent = (gvMode ? 'GV • ' : '') + item.title;
@@ -1085,7 +677,6 @@
       deferredPrompt = e;
       document.getElementById('installBox').classList.add('show');
     });
-
     document.getElementById('btnInstall').addEventListener('click', async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -1093,7 +684,6 @@
       deferredPrompt = null;
       document.getElementById('installBox').classList.remove('show');
     });
-
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
       const tip = document.getElementById('iosTip');
       if (tip) tip.style.display = 'none';
