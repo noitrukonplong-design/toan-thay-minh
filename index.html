@@ -891,6 +891,8 @@
             <input id="u12t2" type="text" placeholder="./toan12_tap2.html" />
           </div>
           <button type="button" class="gv-btn save" onclick="saveLinks()">💾 Lưu link trên máy này</button>
+          <button type="button" class="gv-btn" style="background:#0f766e;width:100%;" onclick="loadTeacherHistory()">📊 Xem lịch sử học &amp; điểm TX trên máy</button>
+          <div id="gvHistoryBox" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font-size:11.5px;color:#0f172a;max-height:240px;overflow-y:auto;"></div>
         </div>
       </div>
 
@@ -999,6 +1001,42 @@
       }
     }
 
+    /**
+     * Đọc & tổng hợp lịch sử học / điểm kiểm tra TX đã lưu trên máy này (theo từng khối lớp)
+     */
+    function loadTeacherHistory() {
+      const box = document.getElementById('gvHistoryBox');
+      if (!box) return;
+      const keys = [
+        { k: 'toan12_tap1_mrminh_v1', label: 'Toán 12 — Tập 1' },
+        { k: 'toan12_tap2_mrminh_v1', label: 'Toán 12 — Tập 2' },
+        { k: 'toan11_tap1_mrminh_v1', label: 'Toán 11 — Tập 1' },
+        { k: 'toan11_tap2_mrminh_v1', label: 'Toán 11 — Tập 2' },
+        { k: 'toan10_tap1_mrminh_v1', label: 'Toán 10 — Tập 1' },
+        { k: 'toan10_tap2_mrminh_v1', label: 'Toán 10 — Tập 2' }
+      ];
+      let html = '';
+      keys.forEach((it) => {
+        let data = null;
+        try {
+          const raw = localStorage.getItem(it.k);
+          if (raw) data = JSON.parse(raw);
+        } catch (e) {}
+        if (!data) return;
+        const name = (data.studentName || 'Chưa ghi tên') + (data.studentClass ? ' (' + data.studentClass + ')' : '');
+        const hist = Array.isArray(data.examHistory) ? data.examHistory : [];
+        const rows = hist.length
+          ? hist.map((h) => '<div style="display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #e2e8f0;"><span>' + (h.num || 'Đề TX') + ' • ' + (h.date || '') + '</span><b>' + h.score + '/10</b></div>').join('')
+          : '<div style="color:#64748b;font-style:italic;">Chưa có bài kiểm tra TX</div>';
+        html += '<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;">'
+          + '<div style="font-weight:800;color:#1e3a8a;">' + it.label + '</div>'
+          + '<div style="font-size:11px;color:#475569;margin-bottom:3px;">HS: ' + name + '</div>'
+          + rows + '</div>';
+      });
+      box.innerHTML = html || '<div style="color:#64748b;text-align:center;">Chưa có dữ liệu lịch sử học trên thiết bị này.</div>';
+      box.style.display = 'block';
+    }
+
     function buildTargetUrl(baseUrl, gvMode) {
       if (!gvMode) return baseUrl;
       return baseUrl + (baseUrl.includes('?') ? '&' : '?') + 'mode=gv';
@@ -1013,7 +1051,15 @@
       }
       const target = buildTargetUrl(rawUrl, gvMode);
       if (target.startsWith('./')) {
-        window.location.href = target;
+        if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') {
+          showNotice('Chế độ Preview không mở trực tiếp tệp rời ' + target + '. Khi tải lên GitHub Pages sẽ mở bình thường!');
+          return;
+        }
+        try {
+          window.location.href = target;
+        } catch (err) {
+          showNotice('Không mở được đường dẫn: ' + target, true);
+        }
         return;
       }
       document.getElementById('viewerTitle').textContent = (gvMode ? 'GV • ' : '') + item.title;
