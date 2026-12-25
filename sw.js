@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toan-de-hieu-v20';
+const CACHE_NAME = 'toan-de-hieu-v21';
 const CORE_ASSETS = [
   './',
   './index.html',
